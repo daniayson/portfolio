@@ -25,6 +25,16 @@
   margin-inline: auto;
 }
 
+/* With the sidebar (1280 and up), the sections and next-project block narrow,
+   still centred, so the text keeps 56px+ clear of the sidebar. The first
+   screen (.cs-hero) has its own layout; the sidebar hides over it. */
+@container page (min-width: 1280px) {
+  .cs-sections,
+  .cs-next {
+    width: min(var(--cs-w), 100cqw - 2 * var(--sb-lane));
+  }
+}
+
 .case-study strong {
   font-weight: 700;
 }
@@ -561,7 +571,7 @@
 
 .icon-card {
   --card-border: var(--color-pink-petal);
-  --card-tile: var(--color-pink-soft);
+  --card-tile: var(--color-pink-whisper); /* lighter than Figma's pink-soft, so the icon stands out */
   --card-title: var(--color-pink-petal);
   --card-body: var(--color-ink-secondary);
   display: flex;
@@ -574,7 +584,7 @@
 
 .icon-card--green {
   --card-border: var(--color-green-moss);
-  --card-tile: var(--color-green-leaf);
+  --card-tile: var(--color-green-pale); /* moss icon on it: 5:1 (was 3:1 on green-leaf) */
   --card-title: var(--color-green-moss);
 }
 
@@ -588,13 +598,13 @@
 
 .icon-card--pink.icon-card--principles {
   --card-border: var(--color-pink-rose);
-  --card-tile: var(--color-pink-mist);
+  --card-tile: var(--color-pink-whisper);
   --card-title: var(--color-pink-crimson);
 }
 
 .icon-card--green.icon-card--principles {
   --card-border: var(--color-green-fern);
-  --card-tile: var(--color-green-sprig);
+  --card-tile: var(--color-green-pale);
   --card-title: var(--color-green-fern);
 }
 
@@ -840,7 +850,7 @@
 .takeaway__body p {
   margin: 0;
   font-size: var(--cs-body-size);
-  line-height: var(--cs-body-lh); /* 35px: 1.75 at 20px, 2.06 at 17px */
+  line-height: var(--cs-body-lh);
   color: var(--color-ink-secondary);
 }
 

@@ -23,6 +23,7 @@
   --color-pink-blush: #ffe0e7;
   --color-pink-rose: #e0607a;    /* Campus Rec "Ideation" card outlines */
   --color-pink-mist: #fadfe6;    /* Campus Rec "Ideation" icon tiles */
+  --color-pink-whisper: #fff0f3; /* case study icon tiles: lightest pink behind pink icons */
   --color-pink-crimson: #c73657; /* Campus Rec "Ideation" card titles */
 
   --color-green-moss: #476b1d;
@@ -265,16 +266,25 @@
   --cs-final-gap: calc(24px + 8 * var(--pp) + 23 * var(--pt));    /* 24 / 32 / 55 */
   --cs-split-gap: calc(24px + 6 * var(--pp));                     /* 24 phone, 30 wider */
 
-  /* Type: phone / tablet / desktop */
-  --cs-name-size: calc(17px + 1 * var(--pp) + 2 * var(--pt));      /* 17 / 18 / 20 */
-  --cs-heading-size: calc(25px + 3 * var(--pp) + 2 * var(--pt));   /* 25 / 28 / 30 */
-  --cs-heading-lh: 39px;
-  --cs-body-size: calc(17px + 1 * var(--pp) + 2 * var(--pt));      /* 17 / 18 / 20 */
-  --cs-body-lh: 35px;
-  --cs-card-title-size: calc(19px + 1 * var(--pp) + 1 * var(--pt)); /* 19 / 20 / 21 */
-  --cs-card-body-size: calc(16px + 1 * var(--pt));                 /* 16 / 16 / 17 */
+  /* Type: phone / tablet / desktop (a step smaller than Figma, for denser reading) */
+  --cs-name-size: calc(16px + 1 * var(--pp) + 1 * var(--pt));      /* 16 / 17 / 18 */
+  --cs-heading-size: calc(23px + 2 * var(--pp) + 1 * var(--pt));   /* 23 / 25 / 26 */
+  --cs-heading-lh: 1.3;
+  --cs-body-size: calc(16px + 1 * var(--pp) + 1 * var(--pt));      /* 16 / 17 / 18 */
+  --cs-body-lh: 1.75;
+  --cs-card-title-size: calc(17px + 1 * var(--pp) + 1 * var(--pt)); /* 17 / 18 / 19 */
+  --cs-card-body-size: calc(15px + 1 * var(--pt));                 /* 15 / 15 / 16 */
   --cs-next-name-size: 24px;
   --cs-next-name-lh: 30px;
+}
+
+:root {
+  /* Case study sidebar (CaseStudySidebar.css) and the lane the content keeps
+     clear for it (case-study.css). gutter = the page's own side margin. */
+  --sb-gutter: max(min(200px, 64px + (100vw - 768px) * 0.202381), (100vw - 1040px) / 2);
+  --sb-w: clamp(150px, var(--sb-gutter) - 40px, 220px);
+  --sb-left: max(32px, (var(--sb-gutter) - var(--sb-w)) / 2);
+  --sb-lane: calc(var(--sb-left) + var(--sb-w) + 56px); /* sidebar + 56px of air */
 }
 
 :root {

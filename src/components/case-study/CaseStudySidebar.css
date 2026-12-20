@@ -1,15 +1,12 @@
 /*
- * Case study sidebar (1280 and up), centred in the left gutter beside the
- * content column. It lives in <body>, so the column's width is recomputed
- * from the case study tokens (tokens.css, .case-study):
- *   1280..1440  gutter = --cs-pad = 64 + 136 * (vw - 768) / 672
- *   1440 up     gutter = (vw - 1040) / 2, at least 200
- * Width: the gutter minus 40px of air, 96..220px. Text 13px at 1280, 15px
- * at 1440, 16px from 1920; item spacing 12 / 14 / 16px.
+ * Case study sidebar (1280 and up), in the left gutter beside the content
+ * column. Its size and the lane it keeps clear are shared tokens (--sb-* on
+ * :root in tokens.css), so the content column (case-study.css) narrows to
+ * keep at least 56px between the sidebar and the text:
+ *   width  clamp(150px, gutter - 40px, 220px); left edge at least 32px
+ * Text 13px at 1280, 15px at 1440, 16px from 1920; item spacing 12 / 14 / 16px.
  */
 .cs-sidebar {
-  --sb-gutter: max(min(200px, 64px + (100vw - 768px) * 0.202381), (100vw - 1040px) / 2);
-  --sb-w: clamp(96px, var(--sb-gutter) - 40px, 220px);
   --sb-a: clamp(0px, (100vw - 1280px) / 160, 1px); /* 0 at 1280, 1px at 1440 */
   --sb-b: clamp(0px, (100vw - 1440px) / 480, 1px); /* 0 at 1440, 1px at 1920 */
   --sb-size: calc(13px + 2 * var(--sb-a) + 1 * var(--sb-b));
@@ -20,7 +17,7 @@
   z-index: calc(var(--z-nav, 100) - 1);
   top: calc(var(--nav-height) + 40px);
   bottom: 40px;
-  left: calc((var(--sb-gutter) - var(--sb-w)) / 2);
+  left: var(--sb-left);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
