@@ -187,6 +187,15 @@ html.is-nav-open {
   overflow: hidden;
 }
 
+/* While the phone menu is open, the host reaches the bottom of the screen so
+   the menu (hanging below the bar) is inside its box. iOS Safari clips a fixed
+   element's layer to its box (with overflow-x: clip), which hid the menu: the
+   icon turned to the close cross but no links showed. The host still lets
+   clicks through (pointer-events: none), so this covers nothing. */
+html.is-nav-open .site-nav {
+  bottom: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navbar,
   .navbar__menu:not([hidden]) {
