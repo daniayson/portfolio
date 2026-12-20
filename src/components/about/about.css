@@ -62,6 +62,10 @@
    follows the browser's font-size setting. Change it here. */
 .photo-card {
   --about-card-text: 1rem; /* 16px */
+  /* Space between the photo and the card's top and side edges (design px;
+     Figma had 20 top, 21 sides). The photo's corners stay concentric with
+     the card's: card radius 20 - inset = photo radius. */
+  --photo-inset: 8;
 }
 
 /* The card keeps its Figma ratio; the content gives way (the photo shrinks)
@@ -88,7 +92,7 @@
 
 .photo-card__front {
   gap: calc(22 * var(--cu));
-  padding: calc(20 * var(--cu)) calc(21 * var(--cu)) calc(26 * var(--cu));
+  padding: calc(var(--photo-inset) * var(--cu)) calc(var(--photo-inset) * var(--cu)) calc(26 * var(--cu));
 }
 
 .photo-card__back {
@@ -103,9 +107,10 @@
   flex: 0 1 auto;
   min-height: 0;
   width: 100%;
-  height: calc(302 * var(--cu));
+  /* Figma 302, plus the top inset given back by the smaller --photo-inset */
+  height: calc((302 + 20 - var(--photo-inset)) * var(--cu));
   overflow: hidden;
-  border-radius: calc(10 * var(--cu));
+  border-radius: calc((20 - var(--photo-inset)) * var(--cu));
 }
 
 .photo-card__photo img {
@@ -130,4 +135,10 @@
   color: var(--color-ink-secondary);
   text-align: center;
   overflow-wrap: break-word;
+}
+
+/* The front caption keeps Figma's 21px side margin. */
+.photo-card__front .photo-card__text {
+  padding-inline: calc((21 - var(--photo-inset)) * var(--cu));
+  box-sizing: border-box;
 }
