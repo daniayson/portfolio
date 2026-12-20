@@ -1,0 +1,195 @@
+/* Fixed host (rendered by App before .page). Its own "page" size container,
+   so the bar's container queries and fluid units work as in the page. Lets
+   clicks through the gaps around the floating bar. */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  container-type: inline-size;
+  container-name: page;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+/* The page keeps the bar's height free (where the bar used to sit). */
+.navbar-spacer {
+  flex: none;
+  height: var(--nav-height);
+}
+
+@container page (max-width: 767.98px) {
+  .navbar-spacer {
+    height: var(--nav-height-mobile);
+  }
+}
+
+/*
+ * One bar, three states (data-nav, set on scroll by NavBar.jsx):
+ *   top       full width, flush; bottom line only (Figma 398:7389)
+ *   floating  floats --nav-gap below the top, centred, min(1040px, 100% - 2 gaps),
+ *             radius 20, 1.5px line all round, no shadow (Figma 316:4772)
+ *   hidden    the floating bar faded out and 10px higher; can't be clicked,
+ *             and leaves the tab order once the fade ends
+ * The border is always 1.5px on every side (transparent where Top has none),
+ * so the box never changes size; only colours, width, padding, radius
+ * and the lift animate. Padding counts the border, so the content
+ * sits where Figma puts it (Figma strokes don't take layout space).
+ */
+.navbar {
+  --bw: 1.5px;
+  --nav-gap: var(--nav-gap-float);
+  --nav-r: 0px;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--nav-height);
+  margin-inline: auto;
+  padding: 0 calc(var(--nav-pad-x) - var(--bw));
+  background: var(--nav-bg);
+  border: var(--bw) solid transparent;
+  border-bottom-color: var(--color-border-sand);
+  border-radius: var(--nav-r);
+  pointer-events: auto;
+  /* Shows at once (visibility with no delay); fades in over 0.3s. */
+  transition-property: width, translate, padding, border-radius, border-color, opacity, visibility;
+  transition-duration:
+    var(--dur-nav-morph), var(--dur-nav-morph), var(--dur-nav-morph), var(--dur-nav-morph),
+    var(--dur-nav-morph), var(--dur-nav-fade), 0s;
+  transition-timing-function: var(--ease-nav);
+}
+
+.navbar:is([data-nav='floating'], [data-nav='hidden']) {
+  --nav-r: var(--radius-lg);
+  width: min(1040px, 100% - 2 * var(--nav-gap));
+  padding-inline: calc(var(--nav-pad-x-float) - var(--bw));
+  translate: 0 var(--nav-gap);
+  border-color: var(--color-border-sand);
+}
+
+/* Fade out and rise 10px over 0.3s; visibility flips only after the fade,
+   which takes the links out of the tab order. */
+.navbar[data-nav='hidden'] {
+  translate: 0 calc(var(--nav-gap) - 10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-duration:
+    var(--dur-nav-morph), var(--dur-nav-fade), var(--dur-nav-morph), var(--dur-nav-morph),
+    var(--dur-nav-morph), var(--dur-nav-fade), 0s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s, var(--dur-nav-fade);
+}
+
+.navbar[data-instant],
+.navbar[data-instant] .navbar__menu {
+  transition: none;
+}
+
+.navbar__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navbar__logo {
+  display: block;
+  flex: none;
+  width: 45px;
+  height: 45px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-link-gap);
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.navbar__menu {
+  display: none;
+}
+
+/* Desktop (1440) and tablet (768). Top: padding 64 -> 100 (Figma Top).
+   Scroll: 40 -> 55 (Figma Scroll is 55 at 1040 wide). */
+@container page (min-width: 768px) {
+  .navbar {
+    --nav-pad-x: calc(64px + 36 * var(--pt));
+    --nav-pad-x-float: calc(40px + 15 * var(--pt));
+  }
+}
+
+/* Phone (390): logo + hamburger. Top: padding 28 -> 64 toward tablet.
+   Scroll: 16 -> 40, so the floating bar keeps the logo and icon in. */
+@container page (max-width: 767.98px) {
+  .navbar {
+    --nav-pad-x: calc(28px + 36 * var(--pp) + 28 * var(--under));
+    --nav-pad-x-float: calc(16px + 24 * var(--pp));
+    height: var(--nav-height-mobile);
+  }
+
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar--open {
+    border-bottom-color: transparent;
+  }
+
+  /* Open: the bar's bottom corners square off so the menu hangs from it. */
+  .navbar--open:is([data-nav='floating'], [data-nav='hidden']) {
+    border-radius: var(--nav-r) var(--nav-r) 0 0;
+    border-bottom-color: transparent;
+  }
+
+  /* Open state: the menu continues the bar (324px tall in Figma), with the
+     same side lines and corners as the bar it hangs from. */
+  .navbar__menu:not([hidden]) {
+    position: absolute;
+    top: 100%;
+    left: calc(-1 * var(--bw));
+    right: calc(-1 * var(--bw));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 5.5px var(--nav-pad-x) 40.5px;
+    background: var(--nav-bg);
+    border: var(--bw) solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--color-border-sand);
+    border-radius: 0 0 var(--nav-r) var(--nav-r);
+    transition-property: padding, border-radius, border-color;
+    transition-duration: var(--dur-nav-morph);
+    transition-timing-function: var(--ease-nav);
+  }
+
+  .navbar:is([data-nav='floating'], [data-nav='hidden']) .navbar__menu:not([hidden]) {
+    padding-inline: var(--nav-pad-x-float);
+    border-color: var(--color-border-sand);
+  }
+}
+
+/* Page scroll is locked while the phone menu is open. */
+html.is-nav-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar__menu:not([hidden]) {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,85 @@
+/* Sprout pop page transition. All values come from lib/transitionConfig.js
+   as --pt-* variables set on .page-transition. */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-transition);
+  display: grid;
+  place-items: center;
+  pointer-events: auto; /* swallows clicks while it plays */
+}
+
+.page-transition__cover {
+  position: absolute;
+  inset: 0;
+  background: var(--pt-cover);
+  /* In, hold, out. The out animation has no backwards fill, so the "in"
+     animation's end (opacity 1) holds until it starts. */
+  animation:
+    pt-fade-in var(--pt-cover-in-dur) var(--pt-cover-in-ease) both,
+    pt-fade-out var(--pt-cover-out-dur) var(--pt-cover-out-ease) var(--pt-cover-out-delay) forwards;
+}
+
+.page-transition__sprout {
+  position: relative;
+  display: block;
+  overflow: visible;
+  animation: pt-fade-out var(--pt-sprout-out-dur) var(--pt-sprout-out-ease) var(--pt-sprout-out-delay) forwards;
+}
+
+.page-transition__stem {
+  fill: var(--pt-stem);
+  transform-box: fill-box;
+  transform-origin: 50% 100%; /* grows up from its base */
+  animation: pt-grow-y var(--pt-stem-dur) var(--pt-stem-ease) var(--pt-stem-delay) both;
+}
+
+.page-transition__leaf {
+  transform-box: fill-box;
+}
+
+.page-transition__leaf--right {
+  fill: var(--pt-leaf-right);
+  transform-origin: 0% 50%; /* its tip, on the stem top */
+  animation:
+    pt-pop var(--pt-leaf-right-dur) var(--pt-leaf-right-ease) var(--pt-leaf-right-delay) both,
+    pt-fade-in var(--pt-leaf-right-fade) ease-out var(--pt-leaf-right-delay) both;
+}
+
+.page-transition__leaf--left {
+  fill: var(--pt-leaf-left);
+  transform-origin: 100% 50%;
+  animation:
+    pt-pop var(--pt-leaf-left-dur) var(--pt-leaf-left-ease) var(--pt-leaf-left-delay) both,
+    pt-fade-in var(--pt-leaf-left-fade) ease-out var(--pt-leaf-left-delay) both;
+}
+
+@keyframes pt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes pt-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes pt-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* The new page's own CSS animations wait, paused at their start, until the
+   cover begins to fade (lib/navigation.js removes is-page-held then). */
+html.is-page-held .page *,
+html.is-page-held .page *::before,
+html.is-page-held .page *::after,
+html.is-page-held .site-nav * {
+  animation-play-state: paused !important;
+}

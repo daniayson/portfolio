@@ -1,0 +1,85 @@
+/* Layer over the hills, under the hero text, blocks, pill and nav (DOM order).
+   Never takes the pointer; clipped to the hero. */
+.sprout-garden {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* One sprout unit: 0.5px on phone, 0.8 at 768, 1 at 1440 (the Figma leaf
+     sizes), growing past 1440 and shrinking below 390, like the hero decor. */
+  --su: calc((0.5px + 0.3 * var(--pp) + 0.2 * var(--pt) + var(--over) + 0.5 * var(--under)) * var(--fit));
+}
+
+/* A box over each hill (positioned by the hill's own classes). Sprouts are
+   placed in % of it. Not clipped: sprouts grow above the hill's box. */
+.sprout-garden__hill {
+  position: absolute;
+}
+
+/* Base (bottom centre) of the sprout sits on the click point. */
+.sprout {
+  position: absolute;
+  width: calc(var(--w) * var(--k) * var(--su));
+  height: calc(var(--h) * var(--k) * var(--su));
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+}
+
+.sprout__body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-sprout);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  animation:
+    sprout-pop var(--dur-sprout-pop) both,
+    sprout-fade 200ms ease-out both;
+}
+
+.sprout__body.is-settled {
+  will-change: auto;
+}
+
+/* Grows up out of the ground: overshoot to 1.15, a slight squash, settle. */
+@keyframes sprout-pop {
+  0% {
+    transform: scale(0);
+    animation-timing-function: var(--ease-sprout);
+  }
+  55% {
+    transform: scale(1.15);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scale(1.02, 0.92);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sprout-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Past the limit, the oldest sprout fades out quickly, then is removed. */
+.sprout.is-leaving {
+  animation: sprout-leave 200ms ease-in forwards;
+}
+
+@keyframes sprout-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout__body {
+    animation: sprout-fade 200ms ease-out both;
+  }
+}

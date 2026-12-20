@@ -1,0 +1,18 @@
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-cocoa);
+  white-space: nowrap;
+  transition: color var(--dur-link) var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: var(--color-pink-petal);
+}

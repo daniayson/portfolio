@@ -1,0 +1,1084 @@
+/*
+ * Case study template and parts.
+ * Desktop values: Figma 435:3359 and the 4 case study frames (1440).
+ * Tablet / phone: the "<Project> - Tablet / Phone" frames (768 / 390).
+ * Sizes and spacing are tokens in styles/tokens.css (.case-study block).
+ * Structure switches: below 1024 the banner stacks and 3-card rows stack;
+ * below 768 everything is one column.
+ */
+
+.case-study {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-page-gap);
+  background: var(--color-surface-canvas);
+}
+
+.case-study__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-content-gap);
+}
+
+.cs-block {
+  width: var(--cs-w);
+  margin-inline: auto;
+}
+
+.case-study strong {
+  font-weight: 700;
+}
+
+/* ---- Intro ---- */
+.cs-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cs-intro-gap);
+}
+
+.cs-intro__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-intro-text-gap);
+}
+
+.cs-intro__name {
+  margin: 0;
+  font-size: var(--cs-name-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-muted);
+}
+
+.cs-intro__title,
+.cs-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--cs-heading-size);
+  line-height: var(--cs-heading-lh);
+  color: var(--color-ink-cocoa);
+}
+
+/* ---- Banner + details ---- */
+.cs-banner-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-banner-gap);
+  width: var(--cs-w);
+  margin-inline: auto;
+}
+
+.cs-banner {
+  aspect-ratio: var(--banner-ar, 941 / 579);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+}
+
+.cs-banner > img,
+.cs-banner > .img-missing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 0;
+}
+
+.cs-details dt {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-lh);
+  color: var(--color-ink-muted);
+}
+
+.cs-details dd {
+  margin: 0;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+/* Desktop: banner flush with the left edge, details in a column beside it. */
+@container page (min-width: 1024px) {
+  .cs-banner-row {
+    flex-direction: row;
+    align-items: flex-start;
+    width: auto;
+    margin: 0 calc((100cqw - var(--cs-w)) / 2) 0 0;
+  }
+  .cs-banner {
+    flex: 1 1 941px;
+    min-width: 0;
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+  .cs-details {
+    display: flex;
+    flex: 0 1 206px;
+    flex-direction: column;
+    min-width: 150px;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .cs-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+  }
+}
+
+/* ---- Hero (intro + banner row) ----
+ * One block, so the sidebar can keep clear of all of it (data-sidebar-avoid).
+ * 768..1440: the Figma layouts above. From 1440 up the whole hero scales
+ * with the window width like the Figma frame scaled up, and the banner runs
+ * past the bottom of the first screen:
+ *   --hero-l  layout unit (left edge, column width, banner, details column,
+ *             nav -> name and button -> banner spacing): 1px at 1440,
+ *             100vw / 1440 above, capped at --hero-max-layout
+ *   --hero-t  type unit (name, title, button, details text and their
+ *             gaps): the same, capped at --hero-max-type
+ * At 2380 the target screenshot is the Figma hero at 1.65x: layout reaches it
+ * (cap 1.8), and type reaches it too (cap 1.65).
+ */
+.case-study {
+  --hero-max-layout: 1.8;
+  --hero-max-type: 1.65;
+}
+
+.cs-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-content-gap);
+}
+
+@container page (min-width: 1440px) {
+  .case-study {
+    --hero-l: clamp(1px, 100cqw / 1440, var(--hero-max-layout) * 1px);
+    --hero-t: clamp(1px, 100cqw / 1440, var(--hero-max-type) * 1px);
+  }
+  .cs-hero {
+    gap: calc(70 * var(--hero-l)); /* button -> banner (Figma 70) */
+  }
+  /* nav -> project name: Figma 100 (the page gap), scaled */
+  .case-study__content {
+    margin-top: calc(100 * var(--hero-l) - var(--cs-page-gap));
+  }
+
+  .cs-hero .cs-intro {
+    width: calc(1040 * var(--hero-l));
+    margin-left: calc(200 * var(--hero-l));
+    gap: calc(22 * var(--hero-t));
+  }
+  .cs-hero .cs-intro__text {
+    gap: calc(11 * var(--hero-t));
+  }
+  .cs-hero .cs-intro__name {
+    font-size: calc(20 * var(--hero-t));
+    line-height: 1.75;
+  }
+  /* Two lines, wrapping where Figma wraps them: the measure follows the type. */
+  .cs-hero .cs-intro__title {
+    max-width: 34.7em;
+    font-size: calc(30 * var(--hero-t));
+    line-height: 1.3;
+  }
+  .cs-hero .solution-button {
+    gap: calc(100 * var(--hero-t));
+    padding: calc(8 * var(--hero-t)) calc(20 * var(--hero-t));
+    font-size: calc(20 * var(--hero-t));
+    line-height: 1.75;
+  }
+  .cs-hero .solution-button img {
+    width: calc(17 * var(--hero-t));
+    height: auto;
+  }
+
+  /* Banner from the left edge at its natural shape, details beside it. */
+  .cs-hero .cs-banner-row {
+    gap: calc(93 * var(--hero-l));
+    margin-right: 0;
+  }
+  .cs-hero .cs-banner {
+    flex: none;
+    width: calc(941 * var(--hero-l));
+  }
+  .cs-hero .cs-details {
+    flex: none;
+    width: calc(206 * var(--hero-l));
+    min-width: 0;
+    gap: calc(20 * var(--hero-t));
+  }
+  .cs-hero .cs-details dt {
+    font-size: calc(16 * var(--hero-t));
+    line-height: 1.75;
+  }
+  .cs-hero .cs-details dd {
+    font-size: calc(20 * var(--hero-t));
+    line-height: 1.75;
+  }
+}
+
+/* ---- Sections ---- */
+.cs-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-section-gap);
+}
+
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-section-inner);
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.cs-section:focus {
+  outline: none;
+}
+
+.cs-section__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-heading-gap);
+}
+
+.cs-eyebrow {
+  margin: 0;
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-lh);
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.cs-text,
+.cs-list {
+  margin: 0;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+/* ---- Lists (BulletList): Figma list values, in em so they scale with
+   the text at every width. Font, size, line height and colour are inherited.
+     indent      text starts 0.9em in (Figma: 15px at 17px, 18px at 20px)
+     bullet      a 0.18em dot centred 0.2em in, on the first line's middle,
+                 in the text colour (--color-list-bullet)
+     nested      each level 1.5em further in (Figma: 30px at 20px)
+     items       no extra space between items (Figma list spacing 0)
+   Wrapped lines hang under the text, not under the bullet. */
+.bullet-list {
+  --bullet-indent: 0.9em;
+  --bullet-x: 0.2em;
+  --bullet-size: 0.18em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullet-list > li {
+  position: relative;
+  padding-left: var(--bullet-indent);
+}
+
+.bullet-list > li::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--bullet-x) - var(--bullet-size) / 2);
+  top: calc(0.5lh - var(--bullet-size) / 2 + 0.06em);
+  width: var(--bullet-size);
+  height: var(--bullet-size);
+  border-radius: 50%;
+  background: var(--color-list-bullet);
+}
+
+/* Numbered: "1." at the left edge, text 0.93em in (Figma), numbering from
+   the start attribute. */
+.bullet-list--ordered > li {
+  padding-left: 0.93em;
+}
+
+.bullet-list--ordered > li::before {
+  content: counter(list-item) '.';
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--color-list-bullet);
+}
+
+/* Figma indents a list that follows a paragraph in the same text box. */
+.bullet-list--wide {
+  --bullet-indent: 1.5em;
+  --bullet-x: 0.72em;
+}
+
+.bullet-list .bullet-list {
+  --bullet-indent: 1.5em;
+  --bullet-x: 0.72em;
+}
+
+.cs-subheading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-heading-gap);
+}
+
+.cs-subheading__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-cocoa);
+}
+
+.cs-next {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+/* ---- Figures ---- */
+.cs-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-caption-gap);
+  min-width: 0;
+  margin: 0;
+}
+
+.cs-figure__frame,
+.final-card__media {
+  aspect-ratio: var(--ar);
+  overflow: hidden;
+  border-radius: var(--fig-radius, var(--radius-lg));
+}
+
+@container page (max-width: 1023.98px) {
+  .cs-figure__frame,
+  .final-card__media {
+    aspect-ratio: var(--ar-t, var(--ar));
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .cs-figure__frame,
+  .final-card__media {
+    aspect-ratio: var(--ar-p, var(--ar-t, var(--ar)));
+  }
+}
+
+.cs-figure--border .cs-figure__frame {
+  border: 1.5px solid var(--color-border-sand);
+}
+
+.cs-figure__frame > img,
+.cs-figure__frame > .img-missing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cs-caption {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-lh);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.cs-caption--left {
+  text-align: left;
+}
+
+/* A row of figures at their Figma widths, shrinking together when narrower. */
+.cs-images {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: min(100%, var(--group-w, 100%));
+  margin-inline: auto;
+}
+
+.cs-images > .cs-figure {
+  flex: 0 1 calc(var(--fig-w) * 1px);
+}
+
+@container page (max-width: 1023.98px) {
+  .cs-images--equal > .cs-figure {
+    flex: 1 1 0;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .cs-images--phone {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .cs-images--phone > .cs-figure {
+    flex: none;
+    width: 100%;
+  }
+  /* Three phone screens: two per row, the third centred below. */
+  .cs-images--wrap {
+    flex-wrap: wrap;
+  }
+  .cs-images--wrap > .cs-figure {
+    flex: 0 0 calc(50% - 10px);
+  }
+}
+
+/* Images on one side, text on the other (Mellow). */
+.cs-split {
+  display: flex;
+  align-items: center;
+  gap: var(--split-gap-d, 20px);
+}
+
+.cs-split > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cs-split__media {
+  display: flex;
+  gap: 20px;
+}
+
+@container page (min-width: 1024px) {
+  .cs-split--fixed > .cs-split__media {
+    flex: 0 1 var(--split-media-w);
+  }
+}
+
+.cs-split__media > .cs-figure {
+  flex: 1 1 0;
+}
+
+.cs-split__text {
+  display: flex;
+  flex-direction: column; /* one text block in Figma: no gap between paragraph and list */
+}
+
+@container page (max-width: 1023.98px) {
+  .cs-split {
+    gap: 30px;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .cs-split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cs-split-gap);
+  }
+}
+
+/* ---- Solution button (398:7363) ---- */
+.solution-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 100px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-green-leaf);
+  color: var(--color-surface-canvas);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  cursor: pointer;
+  transition: background-color var(--dur-link) var(--ease-out);
+}
+
+.solution-button:hover {
+  background: var(--color-pink-bloom);
+}
+
+/* ---- Design question ---- */
+.design-question {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px;
+  border: 1px solid var(--color-pink-petal);
+  border-radius: var(--radius-lg);
+}
+
+@container page (min-width: 1024px) {
+  .design-question {
+    min-height: 194px; /* Figma fixes the content at 142px */
+  }
+}
+
+.design-question__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  color: var(--color-pink-petal);
+}
+
+/* ---- Icon ("insight") cards ---- */
+.icon-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.icon-grid__row {
+  display: flex;
+  gap: 20px;
+}
+
+.icon-grid__row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@container page (max-width: 1023.98px) {
+  .icon-grid__row--3 {
+    flex-direction: column;
+    gap: var(--cs-card-gap);
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .icon-grid__row {
+    flex-direction: column;
+    gap: var(--cs-card-gap);
+  }
+}
+
+.icon-card {
+  --card-border: var(--color-pink-petal);
+  --card-tile: var(--color-pink-soft);
+  --card-title: var(--color-pink-petal);
+  --card-body: var(--color-ink-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-lg);
+}
+
+.icon-card--green {
+  --card-border: var(--color-green-moss);
+  --card-tile: var(--color-green-leaf);
+  --card-title: var(--color-green-moss);
+}
+
+.icon-card--pink.icon-card--deep {
+  --card-title: var(--color-pink-deep);
+}
+
+.icon-card--principles {
+  --card-body: var(--color-ink-cocoa);
+}
+
+.icon-card--pink.icon-card--principles {
+  --card-border: var(--color-pink-rose);
+  --card-tile: var(--color-pink-mist);
+  --card-title: var(--color-pink-crimson);
+}
+
+.icon-card--green.icon-card--principles {
+  --card-border: var(--color-green-fern);
+  --card-tile: var(--color-green-sprig);
+  --card-title: var(--color-green-fern);
+}
+
+.icon-card--compact {
+  padding: 22px 22px 24px;
+}
+
+.icon-card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-card__tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--card-tile);
+}
+
+.icon-card__title {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--cs-card-title-size);
+  line-height: 1.25;
+  color: var(--card-title);
+}
+
+.icon-card__body {
+  margin: 0;
+  font-size: var(--cs-card-body-size);
+  line-height: 1.5;
+  color: var(--card-body);
+}
+
+/* Wide card: image beside the text (CodeLab design process). */
+.wide-card {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(28px + 2 * var(--pt));
+}
+
+.wide-card__text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wide-card__media {
+  flex: 0 1 calc(230px + (var(--img-w) - 230) * var(--pt));
+  min-width: 0;
+}
+
+@container page (min-width: 1024px) {
+  .wide-card__text {
+    max-width: 541px;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .wide-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .wide-card__media {
+    flex: none;
+  }
+}
+
+/* ---- Final product card (382:7216) ---- */
+.final-card {
+  padding: 50px var(--cs-final-pad-x);
+  border: 1.5px solid var(--color-border-sand);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+}
+
+.final-card__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.final-card__media > img,
+.final-card__media > .img-missing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Phone screen beside its description. */
+.final-card--phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cs-final-gap);
+}
+
+.final-card__text {
+  display: flex;
+  flex: 0 1 525px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.final-card--phone .final-card__media {
+  flex: none;
+  width: calc(240px - 10 * var(--pp) + 128 * var(--pt)); /* 240 / 230 / 358 */
+}
+
+@container page (max-width: 767.98px) {
+  .final-card--phone {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .final-card__text {
+    flex: none;
+  }
+  .final-card--phone .final-card__media {
+    align-self: center;
+  }
+}
+
+/* Screen recording with its title, description below. */
+.final-card--video {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-final-gap);
+}
+
+.final-card__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.final-card--video .final-card__media {
+  width: 100%;
+}
+
+@container page (min-width: 1024px) {
+  .final-card__row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .final-card--video .final-card__media {
+    flex: 0 0 61.2%; /* 573 of 937 */
+  }
+}
+
+/* ---- Takeaway (395:7278, 397:7290) ---- */
+.takeaway-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.takeaway {
+  --tk-color: var(--color-green-moss);
+  /* Figma: 25px padding all round, 10px between the title row and the text. */
+  padding-bottom: 25px;
+  border: 1px solid var(--tk-color);
+  border-radius: var(--radius-lg);
+}
+
+.takeaway--pink {
+  --tk-color: var(--color-pink-petal);
+}
+
+.takeaway__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.takeaway__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 25px 25px 0;
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--tk-color);
+  text-align: left;
+  cursor: pointer;
+}
+
+.takeaway__title > img:first-child {
+  flex: none;
+}
+
+.takeaway__label {
+  flex: 1;
+  margin-right: 2px;
+}
+
+.takeaway__chevron {
+  flex: none;
+}
+
+/* Closed: row 0fr (no height). Open: 1fr (the text's full height). */
+.takeaway__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-link) var(--ease-nav);
+}
+
+.takeaway--open .takeaway__panel {
+  grid-template-rows: 1fr;
+}
+
+/* Only this wrapper clips, and it has no padding: the spacing lives on the child. */
+.takeaway__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.takeaway__body {
+  padding: 10px 25px 0;
+}
+
+.takeaway__body p {
+  margin: 0;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh); /* 35px: 1.75 at 20px, 2.06 at 17px */
+  color: var(--color-ink-secondary);
+}
+
+/* ---- Next project (439:1182) ---- */
+.next-project {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.next-project__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.next-project__flower {
+  position: relative;
+  width: 46px;
+  height: 46px;
+}
+
+.next-project__flower img {
+  position: absolute;
+  inset: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.next-project__flower-hover {
+  opacity: 0;
+}
+
+.next-project:hover .next-project__flower-hover {
+  opacity: 1;
+}
+
+.next-project__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--cs-heading-size);
+  line-height: var(--cs-heading-lh);
+  color: var(--color-ink-cocoa);
+  transition: color 200ms var(--ease-out);
+}
+
+.next-project:hover .next-project__title {
+  color: var(--color-pink-petal);
+}
+
+.next-project__name {
+  font-style: italic;
+  font-size: var(--cs-next-name-size);
+  line-height: var(--cs-next-name-lh);
+  color: var(--color-pink-petal);
+}
+
+/* ---- Slideshow (589:2079) ---- */
+.slideshow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.slideshow__frame {
+  position: relative;
+  aspect-ratio: 1040 / 585;
+  border-radius: var(--radius-lg);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.slideshow__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.slideshow__slide.is-active {
+  opacity: 1;
+}
+
+.slideshow__bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+}
+
+.slideshow__caption {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--cs-body-size);
+  line-height: var(--cs-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+.slideshow__controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.slideshow__count {
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-lh);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+}
+
+.slideshow__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 16px;
+  border: 1px solid var(--color-border-sand);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-canvas);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-mini-size);
+  line-height: var(--text-mini-lh);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.slideshow__btn--next {
+  border-color: var(--color-green-moss);
+  background: var(--color-green-moss);
+  color: var(--color-utility-white);
+}
+
+@container page (max-width: 767.98px) {
+  .slideshow__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .slideshow__caption {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ---- Focus rings ---- */
+.solution-button:focus-visible,
+.takeaway__title:focus-visible,
+.slideshow__btn:focus-visible,
+.slideshow:focus-visible,
+.next-project:focus-visible {
+  outline: 2px solid var(--color-pink-deep);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solution-button,
+  .takeaway__panel,
+  .next-project__flower img,
+  .next-project__title,
+  .slideshow__slide,
+  .media-video__toggle {
+    transition: none;
+  }
+}
+
+/* ---- Missing image: a cream block in the image's place, never a broken icon ---- */
+.img-missing {
+  display: block;
+  width: 100%;
+  background: var(--color-surface-warm-cream);
+  border-radius: inherit;
+}
+
+/* ---- Video (Figma video fills). Fills its frame like an image. ---- */
+.media-video {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.media-video__poster,
+.media-video__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.media-video[data-ready='true'] .media-video__poster {
+  visibility: hidden;
+}
+
+.media-video__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(36 26 20 / 0.7);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+/* Shown on hover, on keyboard focus, and whenever the video is paused (e.g. reduced motion). */
+.media-video:hover .media-video__toggle,
+.media-video__toggle:focus-visible,
+.media-video[data-state='paused'] .media-video__toggle {
+  opacity: 1;
+}
+
+.media-video__toggle:focus-visible {
+  outline: 2px solid var(--color-pink-deep);
+  outline-offset: 3px;
+}

@@ -1,0 +1,122 @@
+/* Hide the system pointer only while the custom cursor is running, and only
+   for a real mouse. Text fields keep their text cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor :is(input, textarea, [contenteditable='true'], [contenteditable='']) {
+    cursor: text !important;
+  }
+}
+
+/* One element is the dot and the label pill. JS sets
+     transform: translate3d(x, y, 0) translate(-50%, -50%)
+   on every mousemove, so its center is always the pointer. transform is
+   never transitioned (no lag); only the size and shape animate, and because
+   of the -50% they grow and shrink evenly from the center. */
+.custom-cursor {
+  --size: var(--cursor-size);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  overflow: hidden;
+  border-radius: calc(var(--size) / 2);
+  background: var(--cursor-color);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition-property: width, height, padding, border-radius, background-color, opacity;
+  transition-duration: var(--dur-cursor-morph);
+  transition-timing-function: var(--ease-cursor);
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-grow {
+  --size: calc(var(--cursor-size) * var(--cursor-grow));
+}
+
+/* No press effect: clicking never scales or moves the dot. (A separate
+   `scale` would also scale the translate in `transform`, pulling the dot
+   toward the window corner.) */
+
+.custom-cursor.is-green {
+  background: var(--cursor-color-on-green);
+}
+
+.custom-cursor.is-text {
+  opacity: 0;
+}
+
+/* Label pill, sized to its text (--label-w / --label-h are measured in JS). */
+.custom-cursor.is-label {
+  width: var(--label-w);
+  height: var(--label-h);
+  padding: var(--cursor-label-pad-y) var(--cursor-label-pad-x);
+  border-radius: calc(var(--label-h) / 2);
+}
+
+/* Shrinking back: the text fades out first, then the pill shrinks. */
+.custom-cursor.is-unlabeling {
+  transition-delay: var(--dur-cursor-text-out);
+}
+
+.custom-cursor__text,
+.custom-cursor__measure {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--cursor-label-size);
+  line-height: var(--cursor-label-lh);
+  color: var(--color-surface-canvas); /* #fffcf7 */
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Leaving (or swapping labels): the text goes out right away. */
+.custom-cursor__text {
+  opacity: 0;
+  transition: opacity var(--dur-cursor-text-out) var(--ease-cursor);
+}
+
+/* Growing: the text fades in during the second half of the grow. */
+.custom-cursor.is-label .custom-cursor__text {
+  opacity: 1;
+  transition: opacity calc(var(--dur-cursor-morph) / 2) var(--ease-cursor) calc(var(--dur-cursor-morph) / 2);
+}
+
+.custom-cursor.is-label.is-swap .custom-cursor__text {
+  opacity: 0;
+  transition: none;
+}
+
+/* Off-screen copy with the pill's padding, for measuring its size. */
+.custom-cursor__measure {
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  padding: var(--cursor-label-pad-y) var(--cursor-label-pad-x);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor,
+  .custom-cursor.is-unlabeling,
+  .custom-cursor__text,
+  .custom-cursor.is-label .custom-cursor__text {
+    transition: none !important;
+  }
+}

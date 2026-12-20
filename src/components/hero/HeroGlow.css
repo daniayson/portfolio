@@ -1,0 +1,110 @@
+/* The top-right corner glow, animated. Three nested boxes so each motion
+   has its own transform and none fight; they add up:
+     .hero-glow        mouse response (JS: translate away from the pointer,
+                       plus a little brighter and bigger near the corner)
+     .hero-glow__x     idle drift: x + opacity breathing
+     .hero-glow__y     idle drift: y + swell (scale); paints the glow
+   Durations differ and aren't multiples of each other, so the path wanders
+   along a down-left / up-right diagonal without visibly repeating.
+   Only transform properties and opacity move; the blur is baked into the
+   gradient stops, so nothing repaints per frame.
+   The parent .hero__gradient runs from the top of the page and clips; the
+   glow is centred on its right edge at the nav's bottom (--glow-cy), and
+   the solid nav sits above it.
+
+   Tune here:
+     --glow-drift     how far the idle drift travels (x; y is 0.75 of it)
+     --glow-scale     how much it swells at the top of a breath
+     --glow-dim       opacity at the bottom of a breath (1 = no breathing)
+     --glow-speed     multiplies every drift duration (1 = 11 / 14 / 9 / 13s)
+     --glow-parallax  max mouse offset, at the hero's edges (read by JS) */
+.hero-glow {
+  --glow-drift: clamp(80px, 6vw, 140px);
+  --glow-scale: 1.18;
+  --glow-dim: 0.7;
+  --glow-speed: 1;
+  --glow-parallax: clamp(40px, 3vw, 60px);
+}
+
+.hero-glow,
+.hero-glow__x {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-glow {
+  transform-origin: 100% var(--nav-h); /* the mouse swell grows from the corner */
+  will-change: transform, opacity;
+}
+
+/* Larger than the clip box by --glow-pad on every side (more than the drift
+   plus the mouse offset), so moving it never shows an edge. The glow is
+   still centred on the clip box's top-right corner. */
+.hero-glow__y {
+  --glow-pad: calc(var(--glow-drift) + var(--glow-parallax) + 48px);
+  --glow-cy: calc(var(--glow-pad) + var(--nav-h)); /* just below the nav */
+  position: absolute;
+  inset: calc(-1 * var(--glow-pad));
+  transform-origin: calc(100% - var(--glow-pad)) var(--glow-cy); /* swells from the corner */
+  background:
+    radial-gradient(
+      circle calc(488.4 * var(--g)) at calc(100% - var(--glow-pad)) var(--glow-cy),
+      rgba(var(--sun), 0.195) calc(280.1 * var(--g)),
+      rgba(var(--sun), 0.168) calc(321.7 * var(--g)),
+      rgba(var(--sun), 0.1) calc(363.2 * var(--g)),
+      rgba(var(--sun), 0.032) calc(404.8 * var(--g)),
+      rgba(var(--sun), 0.005) calc(446.4 * var(--g)),
+      rgba(var(--sun), 0)
+    ),
+    radial-gradient(
+      circle calc(583.2 * var(--g)) at calc(100% - var(--glow-pad)) var(--glow-cy),
+      rgba(var(--amber), 0.098) calc(374.9 * var(--g)),
+      rgba(var(--amber), 0.084) calc(416.4 * var(--g)),
+      rgba(var(--amber), 0.05) calc(458 * var(--g)),
+      rgba(var(--amber), 0.016) calc(499.6 * var(--g)),
+      rgba(var(--amber), 0.002) calc(541.1 * var(--g)),
+      rgba(var(--amber), 0)
+    );
+}
+
+/* Idle drift: only after the hero intro, only with motion allowed. Starts
+   from the resting position (the Figma still), so there is no jump when it
+   begins. Paused while the tab is hidden or the hero is off screen
+   (--glow-play). Slowest change: opacity 1 -> 0.7 over 6.5s, under 0.08 a
+   second, far below the 25%-a-second limit. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.is-intro) .hero-glow__x,
+  .hero:not(.is-intro) .hero-glow__y {
+    will-change: translate, scale, opacity;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-play-state: var(--glow-play, running);
+  }
+
+  .hero:not(.is-intro) .hero-glow__x {
+    animation-name: glow-x, glow-breathe;
+    animation-duration: calc(11s * var(--glow-speed)), calc(13s * var(--glow-speed));
+  }
+
+  .hero:not(.is-intro) .hero-glow__y {
+    animation-name: glow-y, glow-scale;
+    animation-duration: calc(14s * var(--glow-speed)), calc(9s * var(--glow-speed));
+  }
+}
+
+@keyframes glow-x {
+  to { translate: calc(-1 * var(--glow-drift)) 0; }
+}
+
+@keyframes glow-y {
+  to { translate: 0 calc(0.75 * var(--glow-drift)); }
+}
+
+@keyframes glow-scale {
+  to { scale: var(--glow-scale); }
+}
+
+@keyframes glow-breathe {
+  to { opacity: var(--glow-dim); }
+}

@@ -1,0 +1,282 @@
+/*
+ * Design tokens from the Figma "Portfolio" file.
+ * Color names mirror the Figma variables (Portfolio/<Group>/<Name>).
+ */
+:root {
+  /* ---------- Colors ---------- */
+  --color-surface-canvas: #fffcf7;
+  --color-surface-warm-cream: #fcf1dc;
+  --color-surface-card: #faf5eb;
+  --color-surface-tag: #f0eadf;
+  --color-border-sand: #e3dcc8;
+
+  --color-ink-cocoa: #6e5037;
+  --color-ink-secondary: #8a7262;
+  --color-list-bullet: #8a7262; /* Figma list bullets: the body text colour */
+  --color-ink-muted: #b39f92;
+  --color-ink-tag: #a8a297;
+
+  --color-pink-petal: #ea657b;
+  --color-pink-deep: #d94a66;
+  --color-pink-bloom: #ffa3b9;
+  --color-pink-soft: #ffc9d3;
+  --color-pink-blush: #ffe0e7;
+  --color-pink-rose: #e0607a;    /* Campus Rec "Ideation" card outlines */
+  --color-pink-mist: #fadfe6;    /* Campus Rec "Ideation" icon tiles */
+  --color-pink-crimson: #c73657; /* Campus Rec "Ideation" card titles */
+
+  --color-green-moss: #476b1d;
+  --color-green-fern: #46691f;   /* Campus Rec "Ideation" card outlines and titles */
+  --color-green-sprig: #9fbe7a;  /* Campus Rec "Ideation" icon tiles */
+  --color-green: var(--color-green-moss); /* Figma Portfolio/Green/Moss #476b1d: sprouts, "creativity" block */
+  --color-sprout: var(--color-green); /* Figma hero "Leaf" layers 302:4321, 302:4381 */
+  --color-green-forest: #2f4a17;
+  --color-green-leaf: #9cbf76;
+  --color-green-meadow: #b3cd83;
+  --color-green-spring: #c5d99a;
+  --color-green-pale: #ddeebc;
+  --color-green-sage: #8db596;
+
+  --color-gold-amber: #f0a000;
+  --color-gold-sunshine: #ffca5e;
+  --color-gold-butter: #ffdd9c;
+
+  --color-accent-orchid: #be80ba;
+  --color-accent-lavender: #c6c6e0;
+  --color-accent-sky: #44aaf7;
+
+  --color-utility-white: #ffffff;
+  --color-utility-light-gray: #e6e6e6;
+  --color-utility-charcoal: #19191c;
+  --color-utility-red: #e60509;
+
+  /* ---------- Fonts ---------- */
+  --font-serif: 'Averia Serif Libre', Georgia, serif;
+  --font-sans: 'Raleway', system-ui, sans-serif;
+
+  /* Text styles (desktop values; size / line-height) */
+  --text-title-size: 60px;        /* Title */
+  --text-title-lh: 80px;
+  --text-hero-lh-ratio: 1.6109;   /* Portfolio/Hero/Home: 60 / 96.654 */
+  --text-h1-size: 45px;           /* Header 1 */
+  --text-h1-lh: 48px;
+  --text-h2-size: 30px;           /* Header 2 */
+  --text-h2-lh: 39px;
+  --text-body-size: 20px;         /* Body, Body/Emphasis */
+  --text-body-lh: 35px;
+  --text-small-size: 16px;        /* Smaller Body */
+  --text-small-lh: 28px;
+  --text-mini-size: 18px;         /* Mini Body */
+  --text-mini-lh: 21.6px;
+
+  /* ---------- Spacing ---------- */
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 20px;
+  --space-7: 24px;
+  --space-8: 28px;
+  --space-9: 40px;
+  --space-10: 64px;
+  --space-11: 100px;
+
+  --nav-bg: var(--color-surface-warm-cream); /* Figma Navigation Bar - Top: Surface/Warm cream #fcf1dc */
+  --nav-height: 97px;
+  --z-nav: 1000; /* fixed nav: above the page, below the loader and cursor */
+  --dur-nav-morph: 400ms; /* Top bar <-> floating Scroll bar */
+  --dur-nav-fade: 300ms; /* floating bar hiding / showing on scroll */
+  --ease-nav: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft finish, no bounce */
+  --nav-gap-float: clamp(12px, 1.5vw, 20px); /* floating bar's gap from the top and sides */
+  --nav-height-mobile: 72px;
+  --nav-pad-desktop: 100px;
+  --nav-pad-tablet: 64px;
+  --nav-pad-phone: 28px;
+  --nav-link-gap: 47px;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --radius-pill: 100px;
+
+  /* ---------- Motion (from Figma prototype transitions) ---------- */
+  --ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --dur-link: 300ms;     /* nav links, icons, buttons */
+  --dur-card: 250ms;     /* project image hover */
+  --dur-block: 220ms;    /* decorative block lift */
+  --dur-tile: 160ms;     /* icon tiles */
+  /* Intro motion (Figma "Loading - Home" timeline). Motion's named easings: */
+  --ease-intro-out: cubic-bezier(0, 0, 0.58, 1);       /* easeOut */
+  --ease-intro-in: cubic-bezier(0.42, 0, 1, 1);        /* easeIn */
+  --ease-intro-in-out: cubic-bezier(0.42, 0, 0.58, 1); /* easeInOut */
+  --ease-intro-pop: cubic-bezier(0.45, 1.45, 0.8, 1);  /* slight overshoot */
+  /* Home hero intro speed (pages/hero-intro.css; lib/intro.js reads them).
+     The Figma times are multiplied: durations by --intro-duration-scale,
+     every delay in the sequence by --intro-delay-scale. 1 = Figma speed. */
+  --intro-duration-scale: 0.7;
+  --intro-delay-scale: 0.62;
+  --intro-nav-duration: 300ms; /* nav: in from the very start */
+  --intro-nav-shift: -8px; /* slides down from here */
+  --dur-sprout-pop: 500ms; /* planted sprout: grow, overshoot to 1.15, squash, settle */
+  --ease-sprout: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-loader: 9000; /* below the custom cursor */
+
+  /* Play page (Figma "Play" 330:5110 and the project popups) */
+  --play-grid-w: 1440;  /* garden frame, desktop px */
+  --play-grid-h: 831; /* 824 + --play-top-room above the top row */
+  --play-grid-max: 2160px; /* never past 1.5x the Figma size */
+  --play-tile-hover-scale: 0.9; /* Figma hover: tile inset 5%, radius 18, icon at 90% */
+  --dur-play-tile: 250ms;
+  --ease-play-tile: var(--ease-out);
+  --ease-bloom: cubic-bezier(0.34, 1.56, 0.64, 1); /* ease-out-back: overshoot, settle */
+  /* Play page bloom (all in ms; Play.jsx reads them). Done within ~1.05s. */
+  --bloom-pop-duration: 250ms; /* one tile: scale 0 -> 1 */
+  --bloom-fade-duration: 100ms; /* ...fading in over its first 0.1s */
+  --bloom-step: 15ms; /* stagger per tile, outward from the centre */
+  --bloom-max-delay: 800ms; /* the farthest tile starts by then, however many */
+  --bloom-welcome-delay: 0ms;
+  --bloom-welcome-duration: 350ms;
+  --bloom-words-delay: 550ms; /* welcome card text settles in last */
+  --bloom-words-duration: 450ms;
+  /* Space kept above the top row (Figma px x the grid scale --u), so the layout stays as it was. */
+  --play-top-room: 7;
+  /* Shine on the 4 project tiles (Tile.css, Play.css). Widths are fractions of the tile's width. */
+  --shine-angle: 60deg; /* streaks run top-left to bottom-right, as in the reference */
+  --shine-rgb: 255 255 255; /* streak and flash colour */
+  --shine-opacity: 0.8; /* wide band */
+  --shine-opacity-thin: 0.6; /* thin band */
+  --shine-width: 0.3; /* wide band */
+  --shine-width-thin: 0.1; /* thin band */
+  --shine-gap: 0.04; /* between the two bands */
+  --shine-feather: 0.025; /* soft edge on each side of a band */
+  --shine-flash: 0.15; /* white over the whole tile at the middle of a pass */
+  --shine-rgb-pink: 255 253 242; /* CodeLab and Hobbies: warm white #fffdf2 */
+  --shine-opacity-pink: 0.65; /* over the icon: higher hides the pink icons mid-pass */
+  --shine-opacity-thin-pink: 0.48;
+  --shine-flash-pink: 0.12;
+  --shine-opacity-amber: 0.5; /* HackDavis: its pale icon needs the stripe softer */
+  --shine-opacity-thin-amber: 0.38;
+  --shine-opacity-green: 0.7; /* DWIB: keeps the cream lettering on the logo readable */
+  --shine-opacity-thin-green: 0.5;
+  --shine-duration: 0.8s; /* one pass across a tile */
+  --shine-pause: 0.3s; /* off the tile between passes (1.1s cycle); see the keyframes in Play.css */
+  --shine-stagger: 0.08s; /* between neighbours, CodeLab to Hobbies; 0 = all at once */
+  --shine-travel: 38%; /* of the 3x-wide layer: both streaks fully off the tile at each end */
+  --shine-start: 300ms; /* after the bloom */
+  --shine-static-opacity: 1; /* reduced motion: the streaks at full strength, still */
+  --tile-hover-duration: 0.2s;
+  --tile-hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-popup-dim: rgb(25 25 28 / 0.6); /* Utility/Charcoal #19191c */
+  --shadow-popup: 0 16px 40px rgb(0 0 0 / 0.28); /* Figma: 0 16 40 #00000047 */
+  --dur-popup-dim: 250ms;
+  --dur-popup: 380ms;
+  --ease-popup: cubic-bezier(0.22, 1, 0.36, 1);
+  --popup-scale-from: 0.96;
+  --popup-lift: 12px;
+  --z-popup: 5000; /* above the nav, below the cursor */
+
+  /* Custom cursor (matches the Framer site: 15px pink dot, moss over grass) */
+  --cursor-size: 15px;
+  --cursor-color: var(--color-pink-petal); /* #ea657b, also the label pill */
+  --cursor-color-on-green: var(--color-green); /* data-cursor-color="green": dot and label pill */
+  --cursor-grow: 2;      /* size over links and buttons */
+  --cursor-label-size: 14px;
+  --cursor-label-lh: 1.2;
+  --cursor-label-pad-x: 12px;
+  --cursor-label-pad-y: 6px;
+  --dur-cursor-morph: 280ms;          /* dot <-> label pill; text fades in over its second half */
+  --dur-cursor-text-out: 80ms;       /* text fades out before the pill shrinks */
+  --ease-cursor: cubic-bezier(0.22, 1, 0.36, 1); /* quick start, soft finish, no overshoot */
+  --z-cursor: 9999;
+  --dur-flip: 600ms;     /* hero block 3D card flip */
+  --ease-flip: cubic-bezier(0.4, 0.2, 0.2, 1);
+  --flip-lift: -4;       /* px (desktop) the block rises at mid-flip */
+  --flip-scale: 0.03;    /* extra scale at mid-flip */
+  --dur-flip-fade: 200ms; /* reduced-motion cross-fade */
+
+  /* About photo cards (TiltFlipCard). Read by JS, tune here. */
+  --flip-duration: 400ms;                     /* a full turn */
+  --flip-ease: cubic-bezier(0.3, 0.7, 0.2, 1); /* fast start, soft landing, no bounce */
+  --flip-lift: 0.03;                          /* extra scale at mid-turn */
+  --tilt-lerp: 0.3;                           /* share of the way to the pointer per 60 fps frame */
+  --tilt-return: 200ms;                       /* back to flat after the mouse leaves */
+
+  /* ---------- Breakpoints (frames in Figma) ---------- */
+  --bp-phone: 390px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1440px;
+}
+
+/*
+ * Fluid scaling.
+ * `.page` is a size container, so 100cqw is the page width. These progress
+ * values are lengths between 0px and 1px, so `N * var(--pt)` is a length.
+ *
+ *   --pp     0px at 390  -> 1px at 768   (phone -> tablet)
+ *   --pt     0px at 768  -> 1px at 1440  (tablet -> desktop)
+ *   --over   grows past 1440 (width / 1440 - 1), used to stretch backgrounds
+ *   --under  negative below 390 (width / 390 - 1), used to shrink everything
+ *
+ * A value that is P on phone, T on tablet and D on desktop is written as
+ *   phone range (<768):  calc(P * 1px + (T - P) * var(--pp) + P * var(--under))
+ *   wider range (>=768): calc(T * 1px + (D - T) * var(--pt))
+ */
+.page {
+  container-type: inline-size;
+  container-name: page;
+}
+
+/* .site-nav: the fixed nav host, also a "page" container (NavBar.css). */
+.page__inner,
+.site-nav {
+  --pp: clamp(0px, (100cqw - 390px) / 378, 1px);
+  --pt: clamp(0px, (100cqw - 768px) / 672, 1px);
+  --over: max(0px, (100cqw - 1440px) / 1440);
+  --under: min(0px, (100cqw - 390px) / 390);
+}
+
+/*
+ * Case studies (Figma 421:7748 / 7924 / 8100 / 8276 and their Tablet and Phone frames).
+ * Each size is phone / tablet / desktop, interpolated between 390, 768 and 1440:
+ *   calc(P * 1px + (T - P) * var(--pp) + (D - T) * var(--pt))
+ * Declared on .case-study because --pp and --pt live on .page__inner.
+ */
+.case-study {
+  --cs-pad: calc(28px + 36 * var(--pp) + 136 * var(--pt));   /* 28 / 64 / 200 */
+  --cs-max: 1040px;
+  --cs-w: min(var(--cs-max), 100cqw - 2 * var(--cs-pad));
+
+  /* Spacing */
+  --cs-page-gap: 100px;        /* nav -> content, content -> footer */
+  --cs-content-gap: 70px;      /* intro, banner, sections, next project */
+  --cs-section-gap: 80px;      /* between sections */
+  --cs-section-inner: 20px;    /* between blocks inside a section */
+  --cs-heading-gap: 4px;       /* eyebrow -> heading, sub-heading -> text */
+  --cs-intro-gap: 22px;        /* intro text -> solution button */
+  --cs-intro-text-gap: 11px;   /* project name -> h1 */
+  --cs-caption-gap: 8px;       /* image -> caption */
+  --cs-card-gap: 16px;         /* stacked cards (a row that became a column) */
+  --cs-banner-gap: calc(24px + 4 * var(--pp) + 65 * var(--pt)); /* 24 / 28 / 93 */
+  --cs-final-pad-x: calc(20px + 12 * var(--pp) + 18 * var(--pt)); /* 20 / 32 / 50 */
+  --cs-final-gap: calc(24px + 8 * var(--pp) + 23 * var(--pt));    /* 24 / 32 / 55 */
+  --cs-split-gap: calc(24px + 6 * var(--pp));                     /* 24 phone, 30 wider */
+
+  /* Type: phone / tablet / desktop */
+  --cs-name-size: calc(17px + 1 * var(--pp) + 2 * var(--pt));      /* 17 / 18 / 20 */
+  --cs-heading-size: calc(25px + 3 * var(--pp) + 2 * var(--pt));   /* 25 / 28 / 30 */
+  --cs-heading-lh: 39px;
+  --cs-body-size: calc(17px + 1 * var(--pp) + 2 * var(--pt));      /* 17 / 18 / 20 */
+  --cs-body-lh: 35px;
+  --cs-card-title-size: calc(19px + 1 * var(--pp) + 1 * var(--pt)); /* 19 / 20 / 21 */
+  --cs-card-body-size: calc(16px + 1 * var(--pt));                 /* 16 / 16 / 17 */
+  --cs-next-name-size: 24px;
+  --cs-next-name-lh: 30px;
+}
+
+:root {
+  --z-transition: 9500; /* page transition overlay: above the nav and loader, below the cursor */
+}

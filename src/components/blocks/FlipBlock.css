@@ -1,0 +1,117 @@
+/* 3D card flip. The rotation is a plain transform transition, so leaving
+   mid-flip reverses from wherever the card is. The midpoint lift reads the
+   same progress from --flip (0 front, 1 back) through sin(), so it peaks
+   halfway and settles at both ends. */
+
+@property --flip {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.flip-block {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: calc(var(--w) * var(--bu, 1px));
+  height: calc(var(--h) * var(--bu, 1px));
+  vertical-align: middle;
+  perspective: calc(900 * var(--bu, 1px));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-block__lift,
+.flip-block__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flip-block__lift {
+  --flip: 0;
+  transform:
+    translateY(calc(sin(var(--flip) * 180deg) * var(--flip-lift) * var(--bu, 1px)))
+    scale(calc(1 + sin(var(--flip) * 180deg) * var(--flip-scale)));
+  transition: --flip var(--dur-flip) var(--ease-flip);
+}
+
+.flip-block__inner {
+  position: relative;
+  transition: transform var(--dur-flip) var(--ease-flip);
+}
+
+/* Hover is read on the wrapper, which never moves, so the turning card can't
+   slip out from under the cursor and flicker. Touch uses .is-flipped. */
+@media (hover: hover) {
+  .flip-block:hover .flip-block__inner {
+    transform: rotateX(180deg);
+  }
+  .flip-block:hover .flip-block__lift {
+    --flip: 1;
+  }
+}
+
+.flip-block.is-flipped .flip-block__inner {
+  transform: rotateX(180deg);
+}
+
+.flip-block.is-flipped .flip-block__lift {
+  --flip: 1;
+}
+
+.flip-block__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: calc(var(--r) * var(--bu, 1px));
+  background: var(--block-color);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-block__face--back {
+  transform: rotateX(180deg);
+}
+
+.flip-block__label {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(var(--fs) * var(--bu, 1px));
+  line-height: calc(var(--lh) * var(--bu, 1px));
+  color: var(--color-surface-warm-cream);
+  white-space: nowrap;
+}
+
+.flip-block__photo {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  max-width: none;
+}
+
+/* Reduced motion: no turning, just a quick cross-fade between the faces. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-block__lift,
+  .flip-block__inner,
+  .flip-block:hover .flip-block__inner,
+  .flip-block.is-flipped .flip-block__inner,
+  .flip-block__face--back {
+    transform: none;
+  }
+
+  .flip-block__face--back {
+    opacity: 0;
+    /* !important to beat the global reduced-motion rule, which zeroes transitions */
+    transition: opacity var(--dur-flip-fade) var(--ease-out) !important;
+  }
+
+  .flip-block:hover .flip-block__face--back,
+  .flip-block.is-flipped .flip-block__face--back {
+    opacity: 1;
+  }
+}

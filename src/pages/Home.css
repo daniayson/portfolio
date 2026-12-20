@@ -1,0 +1,432 @@
+/* ---------------- Hero ---------------- */
+.hero {
+  /* Exactly one screen tall; svh keeps mobile toolbars from cutting it off. */
+  --hero-h: 100vh;
+  --fit: 1;
+  position: relative;
+  height: var(--hero-h);
+  overflow: hidden;
+  background: var(--color-surface-warm-cream);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    --hero-h: 100svh;
+  }
+}
+
+/* Shrink factor for short screens: min(1, room below the nav / room needed).
+   tan(atan2(a, b)) is a / b as a plain number. --nav-h and --hero-need are
+   set per range in hero-fluid.css. */
+@supports (scale: tan(atan2(1px, 1px))) {
+  .hero {
+    --fit: min(1, tan(atan2(var(--hero-h) - var(--nav-h), var(--hero-need))));
+  }
+}
+
+/* Peach light from the top-right and bottom-left corners. Each glow is the
+   Figma pair of blurred circles (amber 10% and sunshine 20%) redrawn as
+   radial gradients: full strength to R - 2 sigma, half at R, gone by R + 3 sigma,
+   like a Gaussian blur of a disc. Sizes follow the Figma frames: x0.55 on phone
+   and tablet, x1 at 1440, growing past it (--g), but never wider than 75% of
+   the screen, so the left side always stays plain cream.
+
+   The layer runs from the very top of the page (behind the nav), so while
+   the nav fades in during the intro the light carries on up to the top
+   edge with no hard line. The top-right glow stays centred on the corner
+   just below the nav, and the solid nav sits above it, so the final look
+   is the same. Behind all hero content. */
+.hero__gradient {
+  --g: min(calc(0.55px + 0.45 * var(--pt) + var(--over)), calc(75cqw / 583.2));
+  --amber: 240, 160, 0;
+  --sun: 255, 202, 94;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Eases the glow in over the first 48px under the nav border, so the bar
+     reads as sitting over the light. 1 = full strength right at the border. */
+  --glow-top: 0.45;
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / var(--glow-top)) var(--nav-h),
+    #000 calc(var(--nav-h) + 48px)
+  );
+  overflow: hidden; /* clips the drift at the page edges; the nav sits above */
+  /* Top-right glow: its own drifting layer (HeroGlow). Bottom-left: static. */
+  background:
+    radial-gradient(
+      circle calc(543.9 * var(--g)) at 0% 100%,
+      rgba(var(--sun), 0.195) calc(312.2 * var(--g)),
+      rgba(var(--sun), 0.168) calc(358.6 * var(--g)),
+      rgba(var(--sun), 0.1) calc(404.9 * var(--g)),
+      rgba(var(--sun), 0.032) calc(451.2 * var(--g)),
+      rgba(var(--sun), 0.005) calc(497.5 * var(--g)),
+      rgba(var(--sun), 0)
+    ),
+    radial-gradient(
+      circle calc(649.5 * var(--g)) at 0% 100%,
+      rgba(var(--amber), 0.098) calc(417.9 * var(--g)),
+      rgba(var(--amber), 0.084) calc(464.2 * var(--g)),
+      rgba(var(--amber), 0.05) calc(510.5 * var(--g)),
+      rgba(var(--amber), 0.016) calc(556.8 * var(--g)),
+      rgba(var(--amber), 0.002) calc(603.1 * var(--g)),
+      rgba(var(--amber), 0)
+    );
+}
+
+.hero__scenery,
+.hero__leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__scenery img,
+.hero__leaves img,
+.hero__hill {
+  position: absolute;
+  max-width: none;
+}
+
+.hero__hill {
+  display: block;
+}
+
+/* Only the painted hill takes the pointer (the scenery layer ignores it). */
+.hero__hill-shape {
+  pointer-events: visiblePainted;
+}
+
+.hero__pill {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--ps));
+  padding: calc(10 * var(--ps)) calc(20 * var(--ps));
+  border-radius: 500px;
+  background: var(--color-green-pale);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: calc(20 * var(--pf));
+  line-height: calc(35 * var(--ps));
+  color: var(--color-green-moss);
+  white-space: nowrap;
+}
+
+.hero__pill img {
+  width: calc(14 * var(--ps));
+  height: calc(14 * var(--ps));
+}
+
+.hero__blocks {
+  position: absolute;
+  bottom: 0;
+}
+
+.hero__blocks--left {
+  left: 0;
+}
+
+.hero__blocks--right {
+  right: 0;
+}
+
+/* Headline: every size is desktop px times --u (1 / 0.72 / 0.5) */
+.hero__text {
+  position: absolute;
+  --bu: var(--u);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(10 * var(--u));
+}
+
+.hero__name {
+  position: relative;
+  width: calc(350 * var(--u));
+  height: calc(138 * var(--u));
+}
+
+.hero__name-blocks {
+  position: absolute;
+  left: calc(9 * var(--u));
+  top: 0;
+}
+
+.hero__name-block {
+  position: absolute;
+  left: 0;
+  top: calc(63 * var(--u));
+}
+
+.hero__headline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(60 * var(--u));
+  line-height: var(--text-hero-lh-ratio);
+  color: var(--color-ink-cocoa);
+}
+
+/* line-height 0 on the wrapper so each phrase sets its own line box; when
+   the line wraps on phone the second line sits 43px below (Figma: -5px). */
+.hero__line1 {
+  line-height: 0;
+}
+
+.hero__words {
+  display: inline-block;
+  line-height: var(--text-hero-lh-ratio);
+}
+
+.hero__words:first-child {
+  margin-bottom: calc(-10.654 * var(--u));
+}
+
+.hero__line2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(23 * var(--u));
+}
+
+.hero__and {
+  width: calc(106 * var(--u));
+  line-height: calc(80 * var(--u));
+}
+
+.hero__every {
+  line-height: var(--text-hero-lh-ratio);
+  white-space: nowrap;
+}
+
+/* ---------------- Scroll chevron ----------------
+   Bottom of the hero, centred: [hero edge] gap [chevron] gap [status pill].
+   Both gaps are --chevron-gap (24px on short screens, up to 32px on tall
+   ones), so the pill sits higher (still on the hill) to make room. */
+.hero {
+  --chevron-size: 20px; /* drawn width, stroke included; 0.55 of that tall */
+  --chevron-stroke: 2px;
+  --chevron-color: #3d2a18;
+  --chevron-opacity: 0.7;
+  --chevron-travel: 6px; /* total bob, centred on its resting place */
+  --chevron-duration: 1.6s; /* one bob down and back */
+  --chevron-fade: 400ms; /* fading in and out */
+  --chevron-gap: clamp(24px, 2.6svh, 32px);
+  --chevron-h: calc(var(--chevron-size) * 0.55);
+  --chevron-pad: 10px; /* invisible hit area around it */
+}
+
+/* A real button: the hit area is padded, the drawing keeps the gaps. */
+.hero__chevron {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--chevron-gap) - var(--chevron-pad));
+  translate: -50% 0;
+  display: block;
+  padding: var(--chevron-pad);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--chevron-color);
+  cursor: pointer;
+  /* Hidden until the hero intro is done, and once scrolled past 80px. The
+     visibility flip waits for the fade, so a hidden chevron can't be tabbed to. */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--chevron-fade) ease-out,
+    visibility 0s linear var(--chevron-fade);
+}
+
+.hero__chevron.is-shown {
+  opacity: var(--chevron-opacity);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--chevron-fade) ease-out,
+    visibility 0s;
+}
+
+.hero__chevron:focus-visible {
+  outline: 2px solid var(--color-pink-crimson);
+  outline-offset: 2px;
+}
+
+/* Its own wrapper, so the bob's transform never meets another one. */
+.hero__chevron-bob {
+  display: block;
+  animation: chevron-bob var(--chevron-duration) ease-in-out infinite;
+}
+
+.hero__chevron path {
+  stroke-width: var(--chevron-stroke);
+}
+
+.hero__chevron svg {
+  display: block;
+  width: var(--chevron-size);
+  height: var(--chevron-h);
+  overflow: visible;
+}
+
+@keyframes chevron-bob {
+  0%,
+  100% {
+    transform: translateY(calc(var(--chevron-travel) / -2));
+  }
+  50% {
+    transform: translateY(calc(var(--chevron-travel) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__chevron-bob {
+    animation: none;
+  }
+}
+
+@container page (min-width: 768px) {
+  /* Tablet scales the pill box by 0.7666 but its text by 0.6763 */
+  /* Bottom-anchored and centered (tablet sits 8.3px right of center).
+     Tablet scales the pill box by 0.7666 but its text by 0.6763. */
+  .hero__pill {
+    --ps: calc((0.7666px + 0.2334 * var(--pt) + var(--over)) * var(--fit));
+    --pf: calc((0.6763px + 0.3237 * var(--pt) + var(--over)) * var(--fit));
+    /* Above the scroll chevron: gap, chevron, gap (was Figma's 20 -> 30px). */
+    bottom: calc(2 * var(--chevron-gap) + var(--chevron-h));
+    margin-left: calc((8.3px - 8.3 * var(--pt)) * var(--fit));
+  }
+
+  .hero__line2 {
+    row-gap: calc((7px + 2.72 * var(--pt) + 9.72 * var(--over)) * var(--fit));
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .hero__pill {
+    display: none;
+  }
+
+  /* Phone stacks line 1, line 2 and "in every screen" 5px apart */
+  .hero__line2 {
+    margin-top: calc((5px - 5 * var(--pp) + 5 * var(--under)) * var(--fit));
+    row-gap: calc((10px - 3 * var(--pp) + 10 * var(--under)) * var(--fit));
+  }
+
+  .hero__every {
+    margin-top: calc((-5px + 5 * var(--pp) - 5 * var(--under)) * var(--fit));
+  }
+}
+
+/* ---------------- Projects ---------------- */
+.projects {
+  display: flex;
+  justify-content: center;
+  background: var(--color-surface-canvas);
+  /* "Work" scrolls here (lib/navigation.js). The section lands just below the
+     floating nav (still showing, since the pointer is on it after the click),
+     and its own top padding is the gap above the heading. */
+  scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height));
+}
+
+@container page (max-width: 767.98px) {
+  .projects {
+    scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height-mobile));
+  }
+}
+
+.projects__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1037px;
+  padding-block: 10px;
+}
+
+.projects__heading {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: var(--text-h1-lh);
+  text-align: center;
+  color: var(--color-ink-cocoa);
+  /* Lands 24px below the floating nav bar (fixed over the page). */
+  scroll-margin-top: calc(var(--nav-height) + var(--nav-gap-float) + 24px);
+}
+
+.projects__accent {
+  color: var(--color-pink-petal);
+}
+
+.projects__grid {
+  display: grid;
+  width: 100%;
+}
+
+@container page (min-width: 768px) {
+  .projects {
+    padding: calc(56px + 4 * var(--pt)) calc(64px + 136 * var(--pt)) calc(96px + 64 * var(--pt));
+  }
+
+  .projects__inner {
+    gap: calc(40px + 24 * var(--pt));
+  }
+
+  .projects__heading {
+    font-size: calc(40px + 5 * var(--pt));
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(24px + 53 * var(--pt));
+    row-gap: calc(44px + 14 * var(--pt));
+    --project-image-h: calc(231px + 147 * var(--pt));
+    --project-title-size: calc(26px + 4 * var(--pt));
+    --project-body-size: calc(17px + 3 * var(--pt));
+    --tag-size: calc(16px + 2 * var(--pt));
+    /* Figma keeps tags on one row (they overhang the column at 768) */
+    --tags-wrap: nowrap;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .projects {
+    padding: calc(40px + 16 * var(--pp)) calc(28px + 36 * var(--pp) + 28 * var(--under))
+      calc(72px + 24 * var(--pp));
+  }
+
+  .projects__inner {
+    gap: calc(32px + 8 * var(--pp));
+  }
+
+  .projects__heading {
+    font-size: calc(32px + 8 * var(--pp));
+  }
+
+  .projects__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 48px;
+    --project-title-size: calc(24px + 2 * var(--pp));
+    --project-body-size: calc(16px + 1 * var(--pp));
+    --tag-size: calc(15px + 1 * var(--pp));
+  }
+
+  .projects__grid .project-image {
+    height: auto;
+    aspect-ratio: 334 / 251;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .projects__heading {
+    scroll-margin-top: calc(var(--nav-height-mobile) + var(--nav-gap-float) + 24px);
+  }
+}

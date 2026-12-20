@@ -1,0 +1,14 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tag);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--tag-size, var(--text-mini-size));
+  line-height: var(--text-mini-lh);
+  color: var(--color-ink-tag);
+  white-space: nowrap;
+}

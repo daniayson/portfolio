@@ -1,0 +1,147 @@
+/* Garden tile: fills its box; --u (set by the parent, default 1px) is px
+   per Figma desktop px. */
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: calc(20 * var(--u, 1px));
+}
+
+.tile__bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: var(--tile-bg);
+}
+
+.tile__icon,
+.tile__mask {
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--u, 1px));
+  height: calc(var(--h) * var(--u, 1px));
+}
+
+.tile__mask {
+  background: var(--fg);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Every tile (project, decorative, side columns): the Figma hover state
+   (State=Hover keeps the 166 x 150 slot; the tile inside is ~149 x 135,
+   centred, radius 18), which is the inner layer at 90% around its centre.
+   :hover is on the slot, which never moves or shrinks, so the edges don't
+   flicker and the neighbours never shift. Pure CSS: no re-render. */
+.tile--button {
+  cursor: pointer;
+}
+
+.tile__bg {
+  transform-origin: center;
+  transition: transform var(--tile-hover-duration) var(--tile-hover-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .tile__bg {
+    transform: scale(var(--play-tile-hover-scale));
+  }
+}
+
+.tile--button:focus-visible {
+  outline: 3px solid var(--color-gold-butter);
+  outline-offset: 2px;
+}
+
+.tile--button:focus-visible .tile__bg {
+  transform: scale(var(--play-tile-hover-scale));
+}
+
+/* Reduced motion: the shrink is instant. */
+@media (prefers-reduced-motion: reduce) {
+  .tile__bg {
+    transition: none;
+  }
+}
+
+/* Project tiles only: each has its own shine, two crisp diagonal light
+   streaks (a wide band, --shine-width of the tile's width, and a thin one
+   beside it, --shine-width-thin), clipped to its face's rounded corners and
+   drawn over the icon art (edge to edge, logos included), plus a faint white flash over the whole tile while
+   the streaks pass (::before, --shine-flash). The streak layer is 3x the
+   tile's width, centred, so the streaks can start and end fully off the
+   tile; Play.css sweeps it with translateX (--shine-travel) and fades the
+   flash in and out in step. Band widths are in tile widths: --k turns one
+   tile width (across) into % of the gradient line (~3.05 tile widths at
+   60deg for these tiles). --shine-rgb and the opacities can be set per tile
+   (Play.css does for some, so each icon stays readable). Decorative tiles have none. */
+.tile--button .tile__bg {
+  overflow: hidden;
+}
+
+.tile--button .tile__bg::after {
+  --k: 28.4%;
+  --w: calc(var(--shine-width) * var(--k));
+  --t: calc(var(--shine-width-thin) * var(--k));
+  --g: calc(var(--shine-gap) * var(--k));
+  --f: calc(var(--shine-feather) * var(--k));
+  --s: calc(50% - (var(--w) + var(--g) + var(--t)) / 2); /* the pair is centred */
+  --c: rgb(var(--shine-rgb) / var(--shine-opacity));
+  --c-thin: rgb(var(--shine-rgb) / var(--shine-opacity-thin));
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(
+    var(--shine-angle),
+    transparent var(--s),
+    var(--c) calc(var(--s) + var(--f)),
+    var(--c) calc(var(--s) + var(--w) - var(--f)),
+    transparent calc(var(--s) + var(--w)),
+    transparent calc(var(--s) + var(--w) + var(--g)),
+    var(--c-thin) calc(var(--s) + var(--w) + var(--g) + var(--f)),
+    var(--c-thin) calc(var(--s) + var(--w) + var(--g) + var(--t) - var(--f)),
+    transparent calc(var(--s) + var(--w) + var(--g) + var(--t))
+  );
+  pointer-events: none;
+}
+
+/* The flash: the whole face lifts a little while the streaks pass. */
+.tile--button .tile__bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--shine-rgb) / var(--shine-flash));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Motion allowed: off the tile until the garden starts the sweeps (after the
+   bloom). will-change only on the two layers that change. */
+@media (prefers-reduced-motion: no-preference) {
+  .tile--button .tile__bg::after {
+    transform: translateX(calc(var(--shine-travel) * -1));
+    will-change: transform;
+  }
+
+  .tile--button .tile__bg::before {
+    will-change: opacity;
+  }
+}
+
+/* Reduced motion: no movement and no flash; the streaks stay still across
+   the tile (--shine-static-opacity of their full strength). */
+@media (prefers-reduced-motion: reduce) {
+  .tile--button .tile__bg::after {
+    opacity: var(--shine-static-opacity);
+  }
+}

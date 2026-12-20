@@ -1,0 +1,23 @@
+.navbar-scroll {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1040px, 100%);
+  height: var(--nav-height);
+  padding: 25px 55px;
+  background: var(--nav-bg);
+  border: 1.5px solid var(--color-border-sand);
+  border-radius: var(--radius-lg);
+}
+
+.navbar-scroll__logo {
+  display: block;
+  width: 45px;
+  height: 45px;
+}
+
+.navbar-scroll__links {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-link-gap);
+}

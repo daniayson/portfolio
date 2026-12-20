@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Leaves:mask" clip-path="url(#clip0_0_8)">
+<g id="image" clip-path="url(#clip1_0_8)">
+<g id="Group">
+<path id="Vector" d="M50 50C50 22.3881 72.3643 0 99.9762 0C99.9762 27.6119 77.5905 50 49.9762 50H50ZM50 50C50 22.3881 27.6119 0 0 0C0 27.6119 22.3881 50 50 50ZM0 50C0 77.6119 22.3881 100 50 100C50 72.3881 27.6119 50 0 50ZM50 99.9762C77.6119 99.9762 100 77.5905 100 49.9762C72.3881 49.9762 50 72.3643 50 99.9762Z" fill="#8DB596"/>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="100" height="100" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_8">
+<rect width="100" height="100" fill="white"/>
+</clipPath>
+</defs>
+</svg>

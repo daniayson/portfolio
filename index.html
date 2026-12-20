@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danica Ayson — Product Designer</title>
+    <!-- The page's background before the CSS loads, so nothing flashes white or
+         in another colour. data-page picks --page-bg in global.css; these hex
+         values mirror it (Home #fcf1dc, About and case studies #fffcf7,
+         Play #2f4a17). -->
+    <script>
+      (function () {
+        var p = location.pathname.replace(/\/+$/, '') || '/'
+        document.documentElement.dataset.page =
+          p === '/about' ? 'about' : p === '/play' ? 'play' : p.indexOf('/work/') === 0 ? 'work' : 'home'
+      })()
+    </script>
+    <style>
+      html { background: #fcf1dc; }
+      html[data-page='about'], html[data-page='work'] { background: #fffcf7; }
+      html[data-page='play'] { background: #2f4a17; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+/*
+ * TiltFlipCard (see TiltFlipCard.jsx for the layers).
+ *
+ * The flip is one number, --tfc-flip (0 front, 1 back), tweened by JS
+ * (TiltFlipCard.jsx: --flip-ease over --flip-duration, and a speed-keeping
+ * curve when a click reverses it mid-turn). Timing lives in tokens.css. The rotation and
+ * the mid-turn lift are both read from it here, so they always agree.
+ *
+ * Nothing between .tfc__scene and the faces may set overflow, filter,
+ * opacity or mix-blend-mode: they flatten the 3D (wrong face or flicker in
+ * Safari). Clipping happens inside the faces.
+ */
+
+@property --tfc-flip {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.tfc {
+  --tilt-max: 9;            /* degrees, each axis */
+  --tfc-perspective: 1000;  /* design px, scales with the card */
+  --tfc-lift: var(--flip-lift); /* extra scale at mid-turn */
+  --tfc-fade: 200ms;        /* reduced motion cross-fade */
+
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tfc__scene {
+  --cu: calc(100cqw / var(--tfc-w)); /* one design px */
+  perspective: calc(var(--tfc-perspective) * var(--cu));
+}
+
+.tfc__tilt,
+.tfc__flip {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tfc__flip {
+  --tfc-flip: 0;
+  --tfc-turn: calc(var(--tfc-flip) * 180deg);
+  --tfc-scale: calc(1 + sin(var(--tfc-turn)) * var(--tfc-lift));
+  display: grid;
+  aspect-ratio: var(--tfc-ratio);
+  transform: rotateY(var(--tfc-turn)) scale(var(--tfc-scale));
+}
+
+.tfc--x .tfc__flip {
+  transform: rotateX(var(--tfc-turn)) scale(var(--tfc-scale));
+}
+
+/* Both faces share one grid cell: same size, the taller one sets the height. */
+.tfc__face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0.1px); /* no z-fighting with the back */
+}
+
+.tfc__face--back {
+  transform: rotateY(180deg) translateZ(0.1px); /* upright once the card has turned */
+}
+
+.tfc--x .tfc__face--back {
+  transform: rotateX(180deg) translateZ(0.1px);
+}
+
+/* The ring is drawn on the faces, so it tilts and turns with the card. */
+.tfc:focus-visible .tfc__face {
+  outline: 3px solid var(--color-green-moss);
+  outline-offset: 4px;
+}
+
+.tfc__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: no tilt (JS), no turn, a quick cross-fade between the faces. */
+@media (prefers-reduced-motion: reduce) {
+  .tfc__flip,
+  .tfc--x .tfc__flip,
+  .tfc__face,
+  .tfc__face--back,
+  .tfc--x .tfc__face--back {
+    transform: none;
+  }
+
+  .tfc__face {
+    /* !important beats the global reduced-motion rule that zeroes transitions */
+    transition: opacity var(--tfc-fade) var(--ease-out) !important;
+  }
+
+  .tfc__face--back,
+  .tfc.is-flipped .tfc__face--front {
+    opacity: 0;
+  }
+
+  .tfc.is-flipped .tfc__face--back {
+    opacity: 1;
+  }
+}

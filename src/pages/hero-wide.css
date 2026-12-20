@@ -1,0 +1,113 @@
+/*
+ * Home hero on wide, short screens (aspect ratio past 16:9, desktop only).
+ *
+ * On those screens the hero shrinks to fit its height (--fit), which leaves the
+ * right side mostly empty. So, gradually from 16:9 up to 2.4:1 (--wide-f 0 -> 1):
+ *   - the right (front) hill grows taller, by up to --hill-max of the hero
+ *     height (25%; useHeroTitleFit in Home.jsx lowers it towards 18% only when
+ *     the title wouldn't otherwise keep its old size), with the same dome: its
+ *     SVG stretches up from the hero's bottom edge, its straight cut stays
+ *     exactly on that edge, and the leaves and sprouts on it move up with its
+ *     surface;
+ *   - the title group (name tag, headline, pills: everything sized by --u)
+ *     grows by up to 20%, capped by the width and by the height between the
+ *     nav and the left hill, and by --title-fit, which Home.jsx computes from
+ *     the right hill's real surface so the last line keeps its gap above it;
+ *   - the title block moves to the middle of the space between the nav and
+ *     the left hill's top.
+ * The title stays 3 lines, as in Figma. Below 16:9, and on tablet and phone,
+ * nothing here applies.
+ *
+ * Every hero size is a Figma 1440 size times one scale,
+ * S = (0.8px + 0.2 * --pt + --over) * --fit (see hero-fluid.css), so a point
+ * y px above the hero bottom on the front hill (whose visible height is 278 S)
+ * moves up by y / 278 times the raise: a linear add-on, no division by lengths.
+ */
+.hero {
+  container: hero / size;
+}
+
+/* Registered so Home.jsx can read their resolved values. */
+@property --wide-f {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --u-base {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@container hero (min-width: 1024px) and (min-aspect-ratio: 16 / 9) {
+  .hero > * {
+    /* 0 at 16:9, 1 at 2.4:1 and wider; smooth in between. */
+    --wide-f: clamp(0, (tan(atan2(100cqw, 100cqh)) - 1.7778) / 0.6222, 1);
+    /* How much higher the front hill's peak gets. */
+    --hill-raise: calc(var(--wide-f) * var(--hill-max, 0.25) * 100cqh);
+  }
+
+  /* Taller box, lower bottom: the cut at path y = 278 stays on the hero's
+     bottom edge and the dome above it grows by --hill-raise. The sprout box
+     over this hill has the same class, so planted sprouts move with it. */
+  .hero__grass-front {
+    height: calc((455.06px + 113.764 * var(--pt) + 568.824 * var(--over)) * var(--fit) + 2.04613 * var(--hill-raise));
+    bottom: calc((-232.66px + -58.164 * var(--pt) + -290.824 * var(--over)) * var(--fit) - 1.04613 * var(--hill-raise));
+  }
+
+  /* Leaves on the front hill ride up with its surface (y / 278 of the raise). */
+  .hero__leaf-big {
+    translate: 0 calc(-123 / 278 * var(--hill-raise));
+  }
+
+  .hero__leaf-a {
+    translate: 0 calc(-211.203 / 278 * var(--hill-raise));
+  }
+
+  .hero__leaf-c {
+    translate: 0 calc(-146 / 278 * var(--hill-raise));
+  }
+
+  .hero__text {
+    /* The Figma scale for this width (hero-fluid.css), kept for reference. */
+    --u-base: calc((0.72px + 0.28 * var(--pt) + 1 * var(--over)) * var(--fit));
+    /* Between the nav and the left hill's top (312 S above the bottom). */
+    --room: calc(100cqh - var(--nav-h) - (249.6px + 62.4 * var(--pt) + 312 * var(--over)) * var(--fit));
+    /* Up to 20% bigger, capped by the width (the 1245 Figma px last line,
+       margin included, ends by 80% of the width), by the height (the 341 Figma px
+       block keeps 24px above and below it) and by the computed hill fit. */
+    --u: clamp(
+      0.3px,
+      min(
+        var(--u-base) * (1 + 0.2 * var(--wide-f)),
+        0.8 * 100cqw / 1245,
+        (var(--room) - 48px) / 341.3
+      ),
+      var(--title-fit, 100px)
+    );
+    /* Eases from the Figma position (at 16:9) to the middle of the room by
+       2:1, so it never jumps. */
+    --centre: min(1, 2.25 * var(--wide-f));
+    top: calc(
+      (1 - var(--centre)) * (var(--nav-h) + (70px + 17 * var(--pt) + 87 * var(--over)) * var(--fit) + var(--hero-extra)) +
+        var(--centre) * (var(--nav-h) + (var(--room) - 341.3 * var(--u)) / 2)
+    );
+  }
+
+  /* The text box spans to the right, over the taller right hill: only the
+     words and blocks take the pointer, so the hill under the box stays
+     plantable and keeps its cursor label. */
+  .hero__text,
+  .hero__headline,
+  .hero__line1,
+  .hero__line2 {
+    pointer-events: none;
+  }
+
+  .hero__name,
+  .hero__words,
+  .hero__line2 > * {
+    pointer-events: auto;
+  }
+}

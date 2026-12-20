@@ -1,0 +1,160 @@
+/*
+ * Hero build-in, from the Figma "Loading - Home" timeline. Times below are
+ * Figma's, from the start of the hero build (1900ms into the Figma timeline);
+ * they play faster here: every delay times --intro-delay-scale, every
+ * duration times --intro-duration-scale (tokens.css), so about 1.4s in all.
+ * --intro-delay holds everything under the loader on a first visit and is 0
+ * otherwise. fill-mode "both" keeps each element at its start state until it
+ * begins, so nothing flashes. Home.jsx drops .is-intro once the build is done.
+ *
+ *    ms  element                 motion (Figma durations)
+ *     0  nav                     fade + down 8px, --intro-nav-duration
+ *     0  gradient                fade 1100 out
+ *   200  back hill               up 300px, 800 out
+ *   400  front hill              up 300px, 800 out
+ *   600  name                    fade 300 out, down from -50px 600 pop
+ *   900  left blocks             in from -260px, 800 pop
+ *  1000  "a product designer…"   fade + up 24px, 500 out
+ *  1100  big leaf                fade 150 out, scale 0 -> 1 450 pop
+ *  1100  right blocks            in from +260px, 800 pop
+ *  1220  leaf a                  as big leaf
+ *  1300  "color and creativity…" fade + up 24px, 500 out
+ *  1340  leaf b                  as big leaf
+ *  1460  leaf c                  as big leaf
+ *  1700  pill                    fade + up 20px, 500 out (last, = heroIntroMs)
+ */
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-move {
+  from {
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(var(--from-s, 1));
+  }
+}
+
+.hero.is-intro,
+.navbar.is-intro {
+  --at: var(--intro-delay, 0ms);
+  --t: 0ms;
+  --ds: var(--intro-duration-scale, 1);
+  /* When this element starts: the loader hold plus its scaled Figma time. */
+  --start: calc(var(--at) + var(--t) * var(--intro-delay-scale, 1));
+}
+
+.hero.is-intro * {
+  --start: calc(var(--at) + var(--t) * var(--intro-delay-scale, 1));
+}
+
+/* Fade + move together (one duration and easing). */
+.hero.is-intro :is(.hero__words, .hero__line2, .hero__pill) {
+  animation:
+    intro-fade calc(500ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-move calc(500ms * var(--ds)) var(--ease-intro-out) var(--start) both;
+}
+
+.hero.is-intro .hero__words {
+  --t: 1000ms;
+  --from-y: 24px;
+}
+
+.hero.is-intro .hero__line2 {
+  --t: 1300ms;
+  --from-y: 24px;
+}
+
+.hero.is-intro .hero__pill {
+  --t: 1700ms;
+  --from-y: 20px;
+}
+
+/* Fade only. */
+.hero.is-intro .hero__gradient {
+  animation: intro-fade calc(1100ms * var(--ds)) var(--ease-intro-out) var(--start) both;
+}
+
+/* The nav (fixed, outside the hero; Home passes it .is-intro and the delay)
+   comes in right at the start, background and links together, so the glow
+   never shows an empty strip above it. */
+.navbar.is-intro {
+  --from-y: var(--intro-nav-shift);
+  animation:
+    intro-fade var(--intro-nav-duration) var(--ease-intro-out) var(--start) both,
+    intro-move var(--intro-nav-duration) var(--ease-intro-out) var(--start) both;
+}
+
+/* Hills rise from below. */
+.hero.is-intro :is(.hero__grass-back, .hero__grass-front) {
+  --from-y: 300px;
+  animation: intro-move calc(800ms * var(--ds)) var(--ease-intro-out) var(--start) both;
+}
+
+.hero.is-intro .hero__grass-back {
+  --t: 200ms;
+}
+
+.hero.is-intro .hero__grass-front {
+  --t: 400ms;
+}
+
+/* Name drops in: quick fade, longer springy move. */
+.hero.is-intro .hero__name {
+  --t: 600ms;
+  --from-y: -50px;
+  animation:
+    intro-fade calc(300ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-move calc(600ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+/* Corner blocks slide in from the sides. */
+.hero.is-intro .hero__blocks--left {
+  --t: 900ms;
+  --from-x: -260px;
+  animation: intro-move calc(800ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+.hero.is-intro .hero__blocks--right {
+  --t: 1100ms;
+  --from-x: 260px;
+  animation: intro-move calc(800ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+/* Leaves pop up one after another. */
+.hero.is-intro :is(.hero__leaf-big, .hero__leaf-a, .hero__leaf-b, .hero__leaf-c) {
+  --from-s: 0;
+  animation:
+    intro-fade calc(150ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-move calc(450ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+.hero.is-intro .hero__leaf-big {
+  --t: 1100ms;
+}
+
+.hero.is-intro .hero__leaf-a {
+  --t: 1220ms;
+}
+
+.hero.is-intro .hero__leaf-b {
+  --t: 1340ms;
+}
+
+.hero.is-intro .hero__leaf-c {
+  --t: 1460ms;
+}
+
+/* Reduced motion: no loader; the nav and glow are there at once and the
+   hero just fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-intro *,
+  .navbar.is-intro {
+    animation: none !important;
+  }
+
+  .hero.is-intro {
+    animation: intro-fade 400ms ease both;
+  }
+}

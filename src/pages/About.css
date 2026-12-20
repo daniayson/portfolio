@@ -1,0 +1,441 @@
+/*
+ * About (Figma 342:6317 at 1440, "About - Tablet" 729:2929 at 768,
+ * "About - Phone" 729:3141 at 390).
+ *
+ * A size that is P on phone, T on tablet and D on desktop is
+ *   calc(P * 1px + (T - P) * var(--pp) + (D - T) * var(--pt))
+ * so everything slides smoothly between the three frames (--pp and --pt are
+ * set on .page__inner, see tokens.css). Layout switches (columns -> rows)
+ * happen at 768 with the "page" container.
+ *
+ * No overflow: hidden on the sections: it would clip the cards' 3D tilt.
+ */
+
+.about {
+  /* Content box: 334 / 640 / 1042 wide, padding 28 / 64 / 63 + 65 */
+  --about-pad-l: calc(28px + 36 * var(--pp) - 1 * var(--pt));
+  --about-pad-r: calc(28px + 36 * var(--pp) + 1 * var(--pt));
+  --about-max: 1042px;
+  /* Decorative blocks and leaves: 0.6x on phone, Figma size from tablet up */
+  --bu: calc(0.6px + 0.4 * var(--pp));
+
+  display: block;
+  background: var(--color-surface-canvas);
+}
+
+.about-intro__content,
+.about-cards__row {
+  box-sizing: content-box;
+  max-width: var(--about-max);
+  margin-inline: auto;
+  padding-inline: var(--about-pad-l) var(--about-pad-r);
+}
+
+/* ---- Introduction ---- */
+.about-intro {
+  position: relative;
+  z-index: 2; /* blocks overlap the green band by 3px, as in Figma */
+  margin-bottom: -3px;
+  padding-top: calc(40px + 16 * var(--pp) + 44 * var(--pt)); /* 40 / 56 / 100 */
+}
+
+.about-intro__content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: calc(23 * var(--pt)); /* desktop: 515 content in a 538 box */
+}
+
+.about-intro__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 30px;
+  min-width: 0;
+}
+
+.about-intro__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(36px + 24 * var(--pt)); /* 36 / 36 / 60 */
+  line-height: var(--text-title-lh);
+  color: var(--color-green-moss);
+}
+
+.about-intro__title-accent {
+  color: var(--color-pink-petal);
+}
+
+.about-intro__body {
+  font-family: var(--font-sans);
+  font-size: calc(17px + 1 * var(--pp) + 2 * var(--pt)); /* 17 / 18 / 20 */
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+.about-intro__body p {
+  margin: 0;
+}
+
+/* Figma separates paragraphs with an empty 35px line */
+.about-intro__body p + p {
+  margin-top: var(--text-body-lh);
+}
+
+.about-intro__body strong {
+  font-weight: 700;
+}
+
+.about-intro__headshot {
+  --headshot-w: 100%;
+}
+
+@container page (min-width: 768px) {
+  .about-intro__content {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(32px + 60 * var(--pt)); /* 32 / 92 */
+  }
+
+  .about-intro__copy {
+    flex: 1;
+  }
+
+  .about-intro__headshot {
+    --headshot-w: calc(287.04px + 80.96 * var(--pt)); /* 287 / 368 */
+  }
+}
+
+/*
+ * Desktop first screen (1024 and up): the intro fills the screen under the
+ * nav (at least 520px, so a 1366 x 640 laptop still fits), with a strip of the
+ * green grass band flush along the bottom edge and the corner blocks standing
+ * on it. The text and photo are centred together in the space above the
+ * blocks, at least 32px clear of them.
+ *
+ * At 1440 wide every value below gives the Figma frame (342:6317). Wider, the
+ * parts grow at their own rates (all in "px per Figma px", 1px at 1440):
+ *   --su    blocks and grass: min(width / 1440, height scale), as before
+ *   --room  height left for the text and photo: screen - nav - grass - blocks - 2 x 32px
+ *   photo   +90% by 2560 (max 2x), never taller than --room
+ *   type    +40% by 2560 (max 1.6x), never wider than the column fits at
+ *           Figma's ~63 characters a line, never taller than --room
+ *           (460: the text block in Figma px at ~75 characters a line)
+ *   margins 13.75vw at 1440, easing to ~11vw at 2560 and ~10vw at 3440
+ *   gap     92px at 1440, ~6.5vw wider up
+ * If the column would hold more than ~80 characters a line, the margins
+ * widen instead (the group stays centred), so lines never run long.
+ */
+@container page (min-width: 1024px) {
+  .about-intro {
+    --intro-h: max(520px, 100svh - var(--nav-height));
+    --grass: clamp(14px, 3svh, 44px);
+    --su: clamp(0.55px, min(100cqw / 1440, (var(--intro-h) - var(--grass)) / 732.5), 1.8px);
+    --bu: var(--su);
+    --wu: calc(100cqw / 1440);
+    --room: calc(var(--intro-h) - var(--grass) - 166.5 * var(--su) - 64px);
+
+    --pad: min(13.75cqw, 198px + 0.08 * (100cqw - 1440px));
+    --gap: min(92 * var(--wu), 92px + 0.07 * (100cqw - 1440px));
+    --pf: clamp(0.55px, min(var(--wu), 1px + 0.9 * (100cqw - 1440px) / 1120, var(--room) / 473), 2px);
+    --photo: calc(368 * var(--pf));
+    --col: calc(100cqw - 2 * var(--pad) - 2 * var(--wu) - var(--gap) - var(--photo));
+    --b: clamp(
+      14px,
+      min(
+        var(--col) / 29.1,
+        20 * min(var(--wu), 1px + 0.4 * (100cqw - 1440px) / 1120),
+        20 * var(--room) / 460
+      ),
+      32px
+    );
+    /* Widest column that keeps lines under ~80 characters (Raleway averages 0.466em). */
+    --col-max: calc(36.5 * var(--b));
+    --pad-fit: max(var(--pad), (100cqw - 2 * var(--wu) - var(--gap) - var(--photo) - var(--col-max)) / 2);
+
+    /*
+     * The headshot is sized from the height, separately from the layout
+     * above (which still decides the text column: its width --col-w and its
+     * left edge --pad-fit, unchanged). The photo takes the room to the
+     * right of the text:
+     *   height  87% of the space between the nav and the grass, keeping at
+     *           least max(24px, 3.5vh) above and below
+     *   width   follows the 368:473 frame, capped at 30vw and at the room
+     *           right of the text minus a 4vw gap and 3/4 of the left margin
+     * The gap then takes 40% of what's left (4..6vw); the rest is the right
+     * margin.
+     */
+    --h-free: calc(var(--intro-h) - var(--grass));
+    --ph-air: max(24px, 3.5svh);
+    --col-w: calc(100cqw - 2 * var(--pad-fit) - 2 * var(--wu) - var(--gap) - var(--photo));
+    --right-room: calc(100cqw - var(--pad-fit) - var(--col-w));
+    --photo-big: min(
+      0.87 * var(--h-free) * 368 / 473,
+      (var(--h-free) - 2 * var(--ph-air)) * 368 / 473,
+      30cqw,
+      var(--right-room) - 4cqw - 0.75 * var(--pad-fit)
+    );
+    --gap-big: clamp(4cqw, (var(--right-room) - var(--photo-big)) * 0.4, 6cqw);
+
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: var(--intro-h);
+    margin-bottom: 0;
+    padding-top: 0;
+    /* The content box is exactly the space between the nav and the grass;
+       the text and photo are centred in it (align-items: center). */
+    padding-bottom: var(--grass);
+  }
+
+  /* The grass band: same green as the cards section, which follows it. */
+  .about-intro::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: var(--grass);
+    background: var(--color-green-leaf);
+  }
+
+  .about-intro__content {
+    flex: 1;
+    align-items: center;
+    max-width: none;
+    margin-inline: 0;
+    padding-block: 24px; /* equal top and bottom: never touches the nav */
+    padding-inline: var(--pad-fit) 0;
+    gap: 0;
+  }
+
+  .about-intro__copy {
+    flex: none;
+    width: var(--col-w);
+    gap: var(--b);
+    padding-top: 0; /* text and photo share one vertical centre */
+  }
+
+  .about-intro__title {
+    font-size: max(36px, 3 * var(--b));
+    line-height: 1.3333; /* 80 / 60 */
+  }
+
+  .about-intro__body {
+    font-size: var(--b);
+    line-height: 1.75; /* 35 / 20 */
+  }
+
+  .about-intro__body p {
+    max-width: 75ch;
+  }
+
+  .about-intro__body p + p {
+    margin-top: 1.75em;
+  }
+
+  .about-intro__headshot {
+    flex: none;
+    margin-left: var(--gap-big);
+    --headshot-w: var(--photo-big);
+  }
+
+  /* Blocks stand on the grass, pinned to the bottom corners (3 Figma px of
+     overlap). Out of the flow, so they never push the text and photo up.
+     Where the left cluster would really overlap the text (both axes), it
+     slides left by --florals-nudge (useIntroClearance) to keep 24px clear. */
+  .about-border--florals {
+    position: absolute;
+    inset: auto 0 calc(var(--grass) - 3 * var(--su));
+    pointer-events: none;
+  }
+
+  .about-border--florals > * {
+    pointer-events: auto;
+  }
+
+  .about-border--florals > :first-child {
+    translate: calc(-1 * var(--florals-nudge, 0px)) 0;
+  }
+
+  .about-border--florals > :last-child {
+    translate: var(--florals-nudge-r, 0px) 0;
+  }
+}
+
+/* ---- Borders (florals under the intro, leaves under the cards) ---- */
+.about-border {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.about-border__group {
+  display: flex;
+  align-items: flex-end;
+}
+
+.about-border__group--florals {
+  gap: calc(30.584 * var(--bu));
+}
+
+.about-border__group--leaves {
+  gap: calc(27.275 * var(--bu));
+}
+
+.about-leaf {
+  display: block;
+  flex: none;
+  width: calc(108.725 * var(--bu));
+  height: calc(var(--h) * var(--bu));
+}
+
+/* ---- Photo cards ---- */
+.about-cards {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: calc(32px + 8 * var(--pp) + 7 * var(--pt)); /* 32 / 40 / 47 */
+  background: var(--color-green-leaf);
+}
+
+.about-cards__title {
+  margin: 0 0 calc(32px + 16 * var(--pp) + 31 * var(--pt)); /* 32 / 48 / 79 to the cards */
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(32px + 6 * var(--pp) + 7 * var(--pt)); /* 32 / 38 / 45 */
+  line-height: var(--text-h1-lh);
+  color: var(--color-surface-canvas);
+  text-align: center;
+}
+
+.about-cards__row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: calc(100% - var(--about-pad-l) - var(--about-pad-r));
+  margin-bottom: 56px;
+}
+
+@container page (min-width: 768px) {
+  .about-cards__row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(20px + 36 * var(--pt)); /* 20 / 56 */
+  }
+
+  .about-cards__card {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ---- Colour palette ---- */
+.about-palette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(48px + 16 * var(--pp) + 45 * var(--pt)); /* 48 / 64 / 109 */
+  padding:
+    calc(56px + 16 * var(--pp) + 57 * var(--pt)) /* 56 / 72 / 129 */
+    calc(28px + 36 * var(--pp))
+    calc(80px + 16 * var(--pp) + 74 * var(--pt)); /* 80 / 96 / 170 */
+  padding-right: calc(28px + 36 * var(--pp) + 2 * var(--pt)); /* desktop frame has 2px extra on the right */
+}
+
+.about-palette__swatches {
+  display: flex;
+  gap: calc(20px + 32 * var(--pp)); /* 20 / 52 */
+}
+
+.about-palette__swatch {
+  display: block;
+  width: calc(98px + 17 * var(--pp)); /* 98 / 115 */
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+}
+
+.about-palette__colors {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 858px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-palette__color {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-palette__icon {
+  /* Hover: tilt and shrink, as on the original site (spring, ~0.25s to
+     settle). --tilt is set per shape from data/about.js. */
+  --tilt: 0deg;
+  --shrink: 0.85;
+  --swatch-hover-duration: 0.3s;
+  --swatch-hover-ease: cubic-bezier(0.34, 1.25, 0.64, 1);
+  display: block;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 33px;
+}
+
+.about-palette__shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%; /* the 90 x 90 viewBox is centred on each shape */
+  transition: transform var(--swatch-hover-duration) var(--swatch-hover-ease);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-palette__icon:hover .about-palette__shape {
+    transform: rotate(var(--tilt)) scale(var(--shrink));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .about-palette__icon:hover .about-palette__shape {
+    transform: scale(0.97);
+    transition-timing-function: ease-out;
+  }
+}
+
+.about-palette__name {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-lh);
+}
+
+.about-palette__reason {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+@container page (min-width: 768px) {
+  .about-palette__colors {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(24px + 6 * var(--pt)); /* 24 / 30 */
+  }
+
+  .about-palette__color {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

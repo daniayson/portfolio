@@ -1,0 +1,584 @@
+/*
+ * Project popup (Figma 1080 x 762: a 1080 x 708 card, 25px gap, and the
+ * "Click outside to close" pill). Tablet (704 wide) and phone (358 wide)
+ * stack the overview above the gallery.
+ */
+
+/* Page behind it stays put; the gutter keeps the scrollbar's width. */
+html.is-popup-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.popup {
+  --popup-margin: clamp(16px, 4.2vw, 32px);
+  --close-h: 29px;
+  --close-gap: 25px;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-popup);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--color-popup-dim);
+  animation: popup-dim-in var(--dur-popup-dim) var(--ease-popup) both;
+}
+
+.popup.is-closing {
+  animation: popup-dim-out var(--dur-popup) var(--ease-popup) both;
+}
+
+.popup__dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--close-gap);
+  width: min(1080px, 100vw - 2 * var(--popup-margin));
+  max-height: calc(100svh - 32px);
+  outline: none;
+  animation: popup-in var(--dur-popup) var(--ease-popup) both;
+}
+
+.popup.is-closing .popup__dialog {
+  animation: popup-out var(--dur-popup) var(--ease-popup) both;
+}
+
+@keyframes popup-dim-in {
+  from { opacity: 0; }
+}
+@keyframes popup-dim-out {
+  to { opacity: 0; }
+}
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--popup-lift)) scale(var(--popup-scale-from));
+  }
+}
+@keyframes popup-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--popup-lift)) scale(var(--popup-scale-from));
+  }
+}
+@keyframes popup-fade-in {
+  from { opacity: 0; }
+}
+@keyframes popup-fade-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup__dialog {
+    animation-name: popup-fade-in;
+  }
+  .popup.is-closing .popup__dialog {
+    animation-name: popup-fade-out;
+  }
+}
+
+/* ---- Card ---- */
+.popup__card {
+  display: flex;
+  width: 100%;
+  height: min(708px, 100svh - 32px - var(--close-h) - var(--close-gap));
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-canvas);
+  box-shadow: var(--shadow-popup);
+}
+
+.popup__overview {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 18px;
+  width: 256px;
+  padding: 26px 22px 34px 26px;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border-sand);
+  background: var(--color-surface-warm-cream);
+}
+
+/* Project tile at 0.58 (96.28 x 86.884). */
+.popup__badge {
+  display: block;
+  flex: none;
+  width: 96.28px;
+  height: 86.884px;
+}
+.popup__badge .tile {
+  --u: 0.58px;
+}
+
+.popup__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.popup__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 44px;
+  color: var(--color-ink-cocoa);
+}
+
+.popup__title--small {
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-lh);
+}
+
+.popup__title-line {
+  display: block;
+}
+
+.popup__role {
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: var(--role-bg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--role-fg);
+  white-space: nowrap;
+}
+
+.popup__blurb {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-lh);
+  color: var(--color-ink-cocoa);
+}
+
+/* ---- Gallery ---- */
+.popup__gallery {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 26px 16px;
+}
+
+.popup__gallery-head {
+  flex: none;
+  padding: 22px 0 21px;
+  border-bottom: 1px solid var(--color-border-sand);
+}
+
+.popup__gallery-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-h2-size);
+  font-weight: 700;
+  line-height: var(--text-h2-lh);
+  color: var(--color-ink-cocoa);
+}
+
+.popup__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  container: popup-gallery / inline-size;
+}
+
+.popup__scroll:focus-visible,
+.popup-carousel:focus-visible {
+  outline-offset: -2px;
+}
+
+.popup__sections {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 18px 0 20px;
+}
+
+.popup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.popup-section__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-ink-cocoa);
+}
+
+.popup-section__heading {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-mini-size);
+  font-weight: 400;
+  line-height: var(--text-mini-lh);
+}
+
+.popup-section__hint {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small-size);
+  font-style: italic;
+  line-height: var(--text-small-lh);
+  white-space: nowrap;
+}
+
+/* Images keep their Figma shape. */
+.popup-img {
+  position: relative;
+  aspect-ratio: var(--w) / var(--h);
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.popup-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.popup-img--framed {
+  border: 1px solid var(--color-border-sand);
+  border-radius: 18px;
+  background: var(--color-surface-card);
+}
+
+.popup-img--placeholder {
+  background: var(--color-utility-light-gray);
+}
+
+/* HackDavis: two stacked on the left, one tall on the right. */
+.popup-bento {
+  display: grid;
+  grid-template-columns: 414fr 342fr;
+  align-items: start;
+  gap: 16px;
+}
+
+.popup-bento__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.popup-bento__main .popup-img--framed {
+  border-radius: 18px;
+}
+
+/* Sideways-scrolling row (CodeLab), 238px tall. */
+.popup-carousel {
+  display: flex;
+  gap: 12px;
+  height: 238px;
+  overflow-x: auto;
+  overflow-y: clip;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+.popup-carousel .popup-img {
+  flex: none;
+  width: calc(var(--w) * 1px);
+  height: 238px;
+  aspect-ratio: auto;
+  scroll-snap-align: start;
+}
+
+/* Row of images that shrink together to fit (DWIB). */
+.popup-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.popup-row .popup-img {
+  flex: 0 1 calc(var(--w) * 1px);
+  min-width: 0;
+}
+
+/* Photo columns (Hobbies). */
+.popup-masonry {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.popup-masonry__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Narrow galleries: rows scroll sideways at a readable size, like the
+   Figma phone frames, and the bento stacks. */
+@container popup-gallery (max-width: 560px) {
+  .popup-row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .popup-row .popup-img {
+    flex: none;
+    width: calc(var(--w) * 0.75px);
+  }
+  .popup-bento {
+    grid-template-columns: 1fr;
+  }
+  .popup-masonry,
+  .popup-masonry__col {
+    gap: 10px;
+  }
+}
+
+/* Thin scrollbars in the popup's colours. */
+.popup__scroll,
+.popup__overview,
+.popup-carousel,
+.popup-row,
+.popup__card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-sand) transparent;
+}
+
+.popup ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.popup ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.popup ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--color-border-sand) padding-box;
+}
+.popup ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-ink-muted);
+}
+
+/* ---- Close pill ---- */
+.popup__close {
+  flex: none;
+  height: var(--close-h);
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: var(--color-surface-warm-cream);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--color-ink-secondary);
+  transition: color var(--dur-link) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .popup__close:hover {
+    color: var(--color-ink-cocoa);
+  }
+}
+
+.popup__close:focus-visible {
+  outline-color: var(--color-gold-butter);
+  border-radius: 50px;
+}
+
+/* ---- Tablet and phone: overview on top, the whole card scrolls ---- */
+@media (max-width: 899.98px) {
+  .popup__card {
+    flex-direction: column;
+    height: min(740px, 100svh - 32px - var(--close-h) - var(--close-gap));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .popup__overview {
+    flex-direction: row;
+    width: auto;
+    padding: 26px;
+    overflow: visible;
+    border-right: 0;
+  }
+  .popup__details {
+    flex: 1;
+  }
+  /* Tablet badge: 77.024 x 69.507 */
+  .popup__badge {
+    width: 77.024px;
+    height: 69.507px;
+  }
+  .popup__badge .tile {
+    --u: 0.464px;
+  }
+  .popup__gallery {
+    flex: none;
+    padding: 22px 26px;
+  }
+  .popup__scroll {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .popup__card {
+    height: min(640px, 100svh - 32px - var(--close-h) - var(--close-gap));
+  }
+  .popup__overview {
+    padding: 20px;
+  }
+  /* Phone badge: 67.396 x 60.819 */
+  .popup__badge {
+    width: 67.396px;
+    height: 60.819px;
+  }
+  .popup__badge .tile {
+    --u: 0.406px;
+  }
+  .popup__gallery {
+    padding: 16px 20px;
+  }
+}
+
+/* ---- Large galleries (galleryImageSize: 'large' in data/playProjects.js:
+   CodeLab, DWIB) ----
+   A wider, taller popup; every section is one strip of big images that
+   scrolls sideways, about 2.5 per row on desktop and ~1.4 on tablet and
+   phone (the last one partly visible, so the row reads as scrollable).
+   --gallery-item-width is the width of a typical portrait image (Figma's
+   205 x 238); --gallery-image-height is the strip height, capped so a whole
+   row fits on short screens. Each image keeps its Figma shape (--w / --h),
+   and its corners scale with the height (12px at 238px). */
+.popup--large {
+  --gallery-gap: 28px;
+  --gallery-per-row: 2.5;
+  --gallery-portrait: 1.161; /* 238 / 205 */
+  --gallery-max-h: calc(100svh - 260px);
+}
+
+.popup--large .popup__sections {
+  --gallery-item-width: calc((100cqw - 2 * var(--gallery-gap)) / var(--gallery-per-row));
+  --gallery-image-height: clamp(200px, var(--gallery-item-width) * var(--gallery-portrait), var(--gallery-max-h));
+  --gallery-radius: calc(12px * tan(atan2(var(--gallery-image-height), 238px)));
+  gap: 30px;
+}
+
+.popup--large .popup-carousel {
+  gap: var(--gallery-gap);
+  height: var(--gallery-image-height);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none; /* the hint, arrows and the cut-off image say it scrolls */
+}
+
+.popup--large .popup-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Never wider than 86% of the row (wide sheets on a phone), so the next
+   image always peeks in; a capped one keeps its shape and is centred. */
+.popup--large .popup-carousel .popup-img {
+  align-self: center;
+  width: min(var(--gallery-image-height) * var(--w) / var(--h), 86cqw);
+  height: auto;
+  aspect-ratio: var(--w) / var(--h);
+  border-radius: var(--gallery-radius);
+  scroll-snap-align: start;
+}
+
+/* The row's real end is a snap point too, so it can settle there. */
+.popup--large .popup-carousel .popup-img:last-child {
+  scroll-snap-align: end;
+}
+
+/* Desktop: up to 1360 wide and the screen's height less 48px; the info
+   column keeps its 256px, and all the extra width goes to the gallery. */
+@media (min-width: 900px) {
+  .popup--large .popup__dialog {
+    width: min(1360px, 100vw - 64px);
+    max-height: calc(100svh - 48px);
+  }
+  .popup--large .popup__card {
+    height: min(1000px, 100svh - 48px - var(--close-h) - var(--close-gap));
+  }
+}
+
+/* Tablet and phone: ~1.4 images per row, the card fills most of the screen. */
+@media (max-width: 899.98px) {
+  .popup--large {
+    --gallery-gap: 16px;
+    --gallery-per-row: 1.4;
+    --gallery-max-h: calc(100svh - 220px);
+  }
+  .popup--large .popup__card {
+    height: calc(100svh - 32px - var(--close-h) - var(--close-gap));
+  }
+}
+
+/* Arrows: pink circles over the strip's ends. Desktop only, shown while
+   the pointer is over the strip or an arrow has keyboard focus. */
+.popup-strip {
+  position: relative;
+}
+
+.popup-strip__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-pink-petal);
+  color: var(--color-surface-canvas);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  translate: 0 -50%;
+  opacity: 0;
+  transition:
+    opacity var(--dur-link) var(--ease-out),
+    background-color var(--dur-link) var(--ease-out);
+}
+
+.popup-strip__arrow--prev {
+  left: 10px;
+}
+
+.popup-strip__arrow--next {
+  right: 10px;
+}
+
+.popup-strip__arrow[hidden] {
+  display: none;
+}
+
+.popup-strip:hover .popup-strip__arrow,
+.popup-strip__arrow:focus-visible {
+  opacity: 1;
+}
+
+.popup-strip__arrow:hover {
+  background: var(--color-pink-deep);
+}
+
+.popup-strip__arrow:focus-visible {
+  outline-color: var(--color-gold-butter);
+  border-radius: 50%;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .popup-strip__arrow {
+    display: none;
+  }
+}

@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clover">
+<g clip-path="url(#clip0_0_6)">
+<path id="Vector" d="M25 0C38.807 0 50 11.193 50 25C50 11.193 61.193 0 75 0C88.807 0 100 11.193 100 25C100 38.807 88.807 50 75 50C88.807 50 100 61.193 100 75C100 88.807 88.807 100 75 100C61.193 100 50 88.807 50 75C50 88.807 38.807 100 25 100C11.193 100 0 88.807 0 75C0 61.193 11.193 50 25 50C11.193 50 0 38.807 0 25C0 11.193 11.193 0 25 0ZM50 56.25C53.452 56.25 56.25 53.452 56.25 50C56.25 46.548 53.452 43.75 50 43.75C46.548 43.75 43.75 46.548 43.75 50C43.75 53.452 46.548 56.25 50 56.25Z" fill="#FFC9D3"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="100" height="100" rx="18.5185" fill="white"/>
+</clipPath>
+</defs>
+</svg>

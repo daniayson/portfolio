@@ -1,0 +1,127 @@
+/*
+ * Case study sidebar (1280 and up), centred in the left gutter beside the
+ * content column. It lives in <body>, so the column's width is recomputed
+ * from the case study tokens (tokens.css, .case-study):
+ *   1280..1440  gutter = --cs-pad = 64 + 136 * (vw - 768) / 672
+ *   1440 up     gutter = (vw - 1040) / 2, at least 200
+ * Width: the gutter minus 40px of air, 96..220px. Text 13px at 1280, 15px
+ * at 1440, 16px from 1920; item spacing 12 / 14 / 16px.
+ */
+.cs-sidebar {
+  --sb-gutter: max(min(200px, 64px + (100vw - 768px) * 0.202381), (100vw - 1040px) / 2);
+  --sb-w: clamp(96px, var(--sb-gutter) - 40px, 220px);
+  --sb-a: clamp(0px, (100vw - 1280px) / 160, 1px); /* 0 at 1280, 1px at 1440 */
+  --sb-b: clamp(0px, (100vw - 1440px) / 480, 1px); /* 0 at 1440, 1px at 1920 */
+  --sb-size: calc(13px + 2 * var(--sb-a) + 1 * var(--sb-b));
+  --sb-gap: calc(12px + 2 * var(--sb-a) + 2 * var(--sb-b));
+  --sb-muted: color-mix(in srgb, var(--color-ink-cocoa) 85%, var(--color-surface-canvas)); /* 4.9:1 on the canvas */
+
+  position: fixed;
+  z-index: calc(var(--z-nav, 100) - 1);
+  top: calc(var(--nav-height) + 40px);
+  bottom: 40px;
+  left: calc((var(--sb-gutter) - var(--sb-w)) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(2 * var(--sb-gap));
+  width: var(--sb-w);
+  font-family: var(--font-sans);
+  font-size: var(--sb-size);
+  line-height: 1.35;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s;
+}
+
+.cs-sidebar.is-hidden {
+  opacity: 0;
+  visibility: hidden; /* also out of the tab order */
+  transition:
+    opacity 0.25s ease,
+    visibility 0s 0.25s;
+}
+
+@media (max-width: 1279.98px) {
+  .cs-sidebar {
+    display: none;
+  }
+}
+
+.cs-sidebar a,
+.cs-sidebar button {
+  border-radius: 4px;
+  color: var(--sb-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cs-sidebar a:hover,
+.cs-sidebar button:hover {
+  color: var(--color-ink-cocoa);
+}
+
+.cs-sidebar :focus-visible {
+  outline: 2px solid var(--color-pink-petal);
+  outline-offset: 3px;
+}
+
+.cs-sidebar__nav {
+  position: relative;
+  width: 100%;
+  padding-left: 14px;
+  box-sizing: border-box;
+}
+
+.cs-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-sidebar__link {
+  display: inline-block;
+}
+
+.cs-sidebar__link.is-active {
+  font-weight: 700;
+  color: var(--color-ink-cocoa);
+}
+
+/* Short pink bar left of the current item; JS sets its translateY. */
+.cs-sidebar__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--color-pink-petal);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.cs-sidebar__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-sidebar,
+  .cs-sidebar.is-hidden,
+  .cs-sidebar__marker {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,67 @@
+/* Timings are the Figma "Loading - Home" keyframes (5.1s timeline). */
+
+html.is-loading {
+  overflow: hidden;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+}
+
+/* Cream sheet over the hero: slides up 940px of the 924px frame
+   (just past the top edge) from 1900 to 2700ms. */
+.loader__wipe {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface-canvas);
+  animation: loader-wipe 800ms var(--ease-intro-in-out) 1900ms both;
+}
+
+@keyframes loader-wipe {
+  to {
+    transform: translateY(calc(-100% - 16px));
+  }
+}
+
+/* 83 x 75 tiles, 24px apart, centred. */
+.loader__tiles {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Each tile turns 0 -> 180 -> 360deg (two 900ms ease-in-out halves), the
+   second and third starting 150ms and 300ms later. All three shrink to 0.6
+   and fade out together, 2000 - 2300ms. */
+.loader__tile {
+  display: flex;
+  animation:
+    loader-spin 1800ms linear calc(var(--i) * 150ms) both,
+    loader-out 300ms var(--ease-intro-in) 2000ms both;
+}
+
+@keyframes loader-spin {
+  0% {
+    rotate: 0deg;
+    animation-timing-function: var(--ease-intro-in-out);
+  }
+  50% {
+    rotate: 180deg;
+    animation-timing-function: var(--ease-intro-in-out);
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

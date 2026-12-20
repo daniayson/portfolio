@@ -1,0 +1,133 @@
+/* ---- Icon tile (166 x 149.8, hover: 90%) ---- */
+.icon-tile {
+  --tile-scale: 1;
+  display: inline-flex;
+  flex: none;
+  width: calc(166px * var(--tile-scale));
+  height: calc(149.8px * var(--tile-scale));
+}
+
+.icon-tile__bg {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius-lg) * var(--tile-scale));
+  background: var(--tile-bg);
+  transition: transform var(--dur-tile) var(--ease-out);
+}
+
+.icon-tile:hover .icon-tile__bg {
+  transform: scale(0.9);
+}
+
+.icon-tile__icon {
+  display: block;
+  flex: none;
+}
+
+/* ---- Headshot (Figma 695:2590: 368 x 473, hover: -2deg) ---- */
+.headshot {
+  --headshot-w: 368px;
+  flex: none;
+  width: var(--headshot-w);
+  aspect-ratio: 368 / 473;
+}
+
+.headshot__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--headshot-w) * 20 / 368);
+  transition: transform var(--dur-link) var(--ease-out);
+}
+
+.headshot:hover .headshot__frame {
+  /* Figma hover frame: 345.92 x 444.62 rotated -2deg */
+  transform: rotate(-2deg) scale(0.94);
+}
+
+.headshot__frame img {
+  position: absolute;
+  left: -20.63%;
+  top: -44.11%;
+  width: 141.06%;
+  height: 164.62%;
+  max-width: none;
+}
+
+/* ---- Photo card faces (inside TiltFlipCard; sizes in --cu = 1 design px) ---- */
+/* All card text (front caption and back story) at one size, in rem so it
+   follows the browser's font-size setting. Change it here. */
+.photo-card {
+  --about-card-text: 1rem; /* 16px */
+}
+
+/* The card keeps its Figma ratio; the content gives way (the photo shrinks)
+   instead of the card growing. */
+.photo-card .tfc__flip {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.photo-card__face {
+  min-height: 0;
+  display: flex;
+  border-radius: calc(20 * var(--cu));
+  background: var(--color-surface-canvas);
+}
+
+.photo-card__front,
+.photo-card__back {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo-card__front {
+  gap: calc(22 * var(--cu));
+  padding: calc(20 * var(--cu)) calc(21 * var(--cu)) calc(26 * var(--cu));
+}
+
+.photo-card__back {
+  justify-content: center;
+  padding: calc(32 * var(--cu));
+}
+
+.photo-card__photo {
+  position: relative;
+  /* Figma height, but it gives way when the caption needs more room (the
+     200px tablet card at 16px), so the card keeps its size. */
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: calc(302 * var(--cu));
+  overflow: hidden;
+  border-radius: calc(10 * var(--cu));
+}
+
+.photo-card__photo img {
+  max-width: none;
+  pointer-events: none;
+}
+
+.photo-card__img--cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-card__text {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--about-card-text);
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+  text-align: center;
+  overflow-wrap: break-word;
+}

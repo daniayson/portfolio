@@ -1,0 +1,91 @@
+.footer {
+  display: flex;
+  width: 100%;
+  padding-top: var(--space-9);
+  background: var(--color-surface-warm-cream);
+  border-top: 1.5px solid var(--color-border-sand);
+}
+
+.footer__content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.footer__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.footer__heading {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--color-ink-cocoa);
+}
+
+.footer__body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-green-moss);
+}
+
+/* Desktop (1440) / tablet (768): blocks bottom-left, text top-right */
+@container page (min-width: 768px) {
+  .footer {
+    height: 324px;
+    align-items: flex-end;
+    padding-right: calc(64px + 36 * var(--pt));
+  }
+
+  .footer__content {
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .footer__text {
+    flex: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer__heading {
+    font-size: calc(29px + 1 * var(--pt));
+    line-height: calc(38px + 1 * var(--pt));
+  }
+
+  .footer__body {
+    font-size: calc(18px + 2 * var(--pt));
+    line-height: calc(32px + 3 * var(--pt));
+  }
+}
+
+/* Phone (390): text block, then blocks below */
+@container page (max-width: 767.98px) {
+  .footer__content {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .footer__decor {
+    --bu: calc(1px + 1 * var(--under));
+  }
+
+  .footer__text {
+    width: 100%;
+    padding: 0 calc(28px + 36 * var(--pp) + 28 * var(--under));
+    row-gap: 10px;
+  }
+
+  .footer__heading {
+    font-size: calc(26px + 3 * var(--pp));
+    line-height: calc(39px - 1 * var(--pp));
+  }
+
+  .footer__body {
+    font-size: calc(16px + 2 * var(--pp));
+    line-height: calc(28px + 4 * var(--pp));
+  }
+}

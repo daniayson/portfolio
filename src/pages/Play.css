@@ -1,0 +1,286 @@
+/*
+ * Play page garden (Figma "Play" 330:5110 at 1440, "Play - Tablet" 730:3130,
+ * "Play - Phone" 730:3441).
+ *
+ * Desktop and tablet: the 1440 x 824 block scales as one piece to fit the
+ * screen below the nav, so every tile is on screen at once. --u is px per
+ * Figma px: the smaller of width / 1440 and (height - nav) / 824, never past
+ * 1.5x (--play-grid-max). Tiles, gaps, radii and the welcome text all use it.
+ *
+ * On wide screens Play.jsx adds decorative columns on both sides (--cols is
+ * the total), so the tiles run past both edges; the block stays centred and
+ * the overflow is clipped, never scrolled.
+ */
+.garden {
+  background: var(--color-green-forest);
+}
+
+.garden__fit {
+  container: garden / inline-size;
+  overflow-x: clip;
+}
+
+.garden__grid {
+  --u: min(
+    100cqw / var(--play-grid-w),
+    (100svh - var(--nav-height)) / var(--play-grid-h),
+    var(--play-grid-max) / var(--play-grid-w)
+  );
+  /* 166 tile + 13 gap per column, plus the block's 10 + 11 side padding. */
+  --grid-w: calc((var(--cols, 8) * 179 - 13 + 21) * var(--u));
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 8), calc(166 * var(--u)));
+  grid-template-rows: repeat(5, auto);
+  width: var(--grid-w);
+  margin-inline-start: calc((100% - var(--grid-w)) / 2);
+  column-gap: calc(13 * var(--u));
+  row-gap: calc(10 * var(--u));
+  /* Top: Figma's 17px plus --play-top-room (counted in --play-grid-h). */
+  padding: calc((17 + var(--play-top-room)) * var(--u)) calc(11 * var(--u)) calc(18 * var(--u)) calc(10 * var(--u));
+}
+
+.garden__cell {
+  aspect-ratio: 166 / 149.8;
+  min-width: 0;
+}
+
+/* Welcome card */
+.garden__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+  min-width: 0;
+  padding: calc(16 * var(--u)) calc(24 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: var(--color-surface-canvas);
+  text-align: center;
+}
+
+.garden__kicker,
+.garden__body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: max(16px, 20 * var(--u));
+  line-height: calc(35 * var(--u));
+  color: var(--color-ink-cocoa);
+}
+
+.garden__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: calc(92 * var(--u));
+  font-weight: 700;
+  line-height: calc(100 * var(--u));
+  color: var(--color-green-forest);
+}
+
+.garden__title-line {
+  display: block;
+}
+
+/* Tablet (Figma 768): 6px padding and gaps at 768 wide. */
+@container page (max-width: 1023.98px) {
+  .garden__grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: calc(11.25 * var(--u));
+    padding: calc(11.25 * var(--u));
+    padding-top: calc((11.25 + var(--play-top-room)) * var(--u));
+  }
+}
+
+/* ---- Phone (below 768): 4 columns, the page scrolls ---- */
+.garden__phone {
+  display: none;
+}
+
+@container page (max-width: 767.98px) {
+  .garden__fit {
+    display: none;
+  }
+  .garden__phone {
+    display: block;
+    padding: 25px 28px;
+    container: garden-phone / inline-size;
+  }
+  .garden__phone-grid {
+    /* Tile width / 166 (Figma 77.5px tiles at 390). */
+    --u: calc((100cqw - 3 * 8px) / 4 / 166);
+    display: grid;
+    padding-top: calc(var(--play-top-room) * var(--u));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .garden__phone-grid .garden__welcome {
+    grid-column: 1 / -1;
+    gap: 20px;
+    padding: 36px 24px;
+    border-radius: 24px;
+  }
+  .garden__phone-grid .garden__kicker,
+  .garden__phone-grid .garden__body {
+    font-size: 16px;
+    line-height: 35px;
+  }
+  .garden__phone-grid .garden__title {
+    font-size: 56px;
+    line-height: 1.05;
+  }
+}
+
+/* ---- Bloom: centre-out pops, welcome card first, its words last ---- */
+.garden__welcome {
+  --d: var(--bloom-welcome-delay);
+}
+
+.garden.is-blooming .garden__cell,
+.garden.is-blooming .garden__welcome {
+  animation:
+    garden-pop var(--bloom-pop-duration) var(--ease-bloom) var(--d) both,
+    garden-appear var(--bloom-fade-duration) linear var(--d) both;
+}
+
+.garden.is-blooming .garden__welcome {
+  animation-duration: var(--bloom-welcome-duration), var(--bloom-fade-duration);
+}
+
+.garden.is-blooming .garden__welcome > * {
+  animation: garden-words var(--bloom-words-duration) var(--ease-out) var(--bloom-words-delay) both;
+}
+
+@keyframes garden-pop {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes garden-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes garden-words {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* ---- Shine on the 4 project tiles ----
+   Each sweeps its own two streaks across itself (--shine-duration,
+   ease-in-out), with a faint flash of the whole tile in step, waits off the
+   tile for --shine-pause, and repeats. All 4 run together: each starts
+   --shine-stagger after the one to its left (--shine-i, 0-3, set in
+   Play.jsx). Play.jsx adds .is-shining ~0.3s after the bloom and
+   .is-shine-paused while a popup is open, the tab is hidden or the garden is
+   off screen. A hovered or focused tile pauses its own shine (the shrink and
+   the label take over) and resumes from the same point. Only transform (the
+   streaks) and opacity (the flash) animate. */
+.garden__welcome {
+  position: relative;
+  z-index: 3;
+}
+
+/* Per tile, so the stripes read on every colour and each icon stays
+   readable as they pass over it. The light pink tiles: a warm white. */
+.garden .tile--codelab,
+.garden .tile--hobbies {
+  --shine-rgb: var(--shine-rgb-pink);
+  --shine-opacity: var(--shine-opacity-pink);
+  --shine-opacity-thin: var(--shine-opacity-thin-pink);
+  --shine-flash: var(--shine-flash-pink);
+}
+
+/* HackDavis: its icon is pale cream, so a bright stripe over it washes it
+   out; white shows well on the strong amber at a lower strength. */
+.garden .tile--hackdavis {
+  --shine-opacity: var(--shine-opacity-amber);
+  --shine-opacity-thin: var(--shine-opacity-thin-amber);
+}
+
+/* DWIB: the stripes cross its large logo; a little softer keeps the logo's
+   lettering readable. */
+.garden .tile--dwib {
+  --shine-opacity: var(--shine-opacity-green);
+  --shine-opacity-thin: var(--shine-opacity-thin-green);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden.is-shining .tile--button .tile__bg::after {
+    animation: tile-shine calc(var(--shine-duration) + var(--shine-pause)) linear infinite;
+    animation-delay: calc(var(--shine-i, 0) * var(--shine-stagger));
+  }
+
+  .garden.is-shining .tile--button .tile__bg::before {
+    animation: tile-flash calc(var(--shine-duration) + var(--shine-pause)) linear infinite;
+    animation-delay: calc(var(--shine-i, 0) * var(--shine-stagger));
+  }
+
+  .garden.is-shine-paused .tile--button .tile__bg::after,
+  .garden.is-shine-paused .tile--button .tile__bg::before,
+  .garden .tile--button:focus-visible .tile__bg::after,
+  .garden .tile--button:focus-visible .tile__bg::before {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .garden .tile--button:hover .tile__bg::after,
+    .garden .tile--button:hover .tile__bg::before {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* One pass is the first 72.73% of the cycle (= --shine-duration /
+   (--shine-duration + --shine-pause) = 0.8s / 1.1s). Keyframe stops can't
+   read variables, so if you change those two, set this stop to the new
+   ratio in both keyframes (and the flash's middle stop to half of it): from fully off the left to fully off the
+   right, ease-in-out. The rest of the cycle it waits off the right edge, then
+   jumps back unseen. The flash peaks as the streaks cross the middle. */
+@keyframes tile-shine {
+  0% {
+    transform: translateX(calc(var(--shine-travel) * -1));
+    animation-timing-function: ease-in-out;
+  }
+  72.73%,
+  100% {
+    transform: translateX(var(--shine-travel));
+  }
+}
+
+@keyframes tile-flash {
+  0% {
+    opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+  36.36% {
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  72.73%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Side tiles that appear after a resize: a quick fade, never the bloom. */
+.garden .garden__cell.garden__cell--late {
+  animation: garden-fade 250ms var(--ease-out) both;
+}
+
+/* Reduced motion: the grid is there at once, with a short fade. */
+.garden.is-fading .garden__grid,
+.garden.is-fading .garden__phone-grid {
+  animation: garden-fade 300ms ease both;
+}
+
+@keyframes garden-fade {
+  from {
+    opacity: 0;
+  }
+}

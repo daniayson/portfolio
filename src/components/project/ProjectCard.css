@@ -1,0 +1,35 @@
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.project-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.project-card__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--project-title-size, var(--text-h2-size));
+  line-height: var(--text-h2-lh);
+  color: var(--color-ink-cocoa);
+}
+
+.project-card__description {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--project-body-size, var(--text-body-size));
+  line-height: var(--text-body-lh);
+  color: var(--color-ink-secondary);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: var(--tags-wrap, wrap);
+  align-items: center;
+  gap: 12px 21px;
+}

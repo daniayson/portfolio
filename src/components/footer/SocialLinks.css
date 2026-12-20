@@ -1,0 +1,58 @@
+.social-links {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 50px;
+}
+
+.social-link__email {
+  position: relative;
+  width: 50px;
+  height: 50px;
+}
+
+/* Vector sits at inset 16.67% / 8.33% inside the 50px box */
+.social-link__email img {
+  position: absolute;
+  inset: 16.67% 8.33%;
+  width: 83.34%;
+  height: 66.66%;
+  transition: opacity var(--dur-link) var(--ease-out);
+}
+
+.social-link__email-hover {
+  opacity: 0;
+}
+
+.social-link--email:hover .social-link__email-hover {
+  opacity: 1;
+}
+
+.social-link--email:hover .social-link__email-default {
+  opacity: 0;
+}
+
+.social-link__linkedin {
+  display: flex;
+  width: 39px;
+  height: 39px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--color-pink-petal);
+  transition: background-color var(--dur-link) var(--ease-out);
+}
+
+.social-link__linkedin img {
+  width: 100%;
+  height: 100%;
+}
+
+.social-link--linkedin:hover .social-link__linkedin {
+  background: var(--color-green-moss);
+}
