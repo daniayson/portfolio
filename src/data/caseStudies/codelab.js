@@ -180,7 +180,7 @@ export default {
         {
           type: 'panel',
           radius: 16,
-          media: { src: team, w: 700, h: 478, alt: 'The Nova OS team presenting the dashboard at CodeLab Demo Day' },
+          media: { src: team, w: 700, h: 489, alt: 'The Nova OS team together around a table' },
           caption: 'Thank you to my amazing team! 🫶',
         },
       ],

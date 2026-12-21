@@ -53,7 +53,7 @@ export const cardsSection = {
   cards: [
     {
       id: 'f1',
-      image: { src: cardF1, width: 994, height: 1314, alt: 'Danica and her twin sister posing by the track at COTA', fit: { width: '111.94%', height: '131.32%', left: '-11.94%', top: '-17.89%' } },
+      image: { src: cardF1, width: 1342, height: 1228, alt: 'Danica and her twin sister posing by the track at COTA' },
       front: 'I’m an avid Formula 1 fan!',
       back: "My dad took me and my sister (yes, we're twins! 👯‍♀️) to COTA (in Texas!) to watch the race for our 18th birthday (I'm a Verstappen fan). 🏎️💨",
     },
