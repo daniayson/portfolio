@@ -50,8 +50,9 @@ function rules(range) {
   out['.hero'] = {
     '--nav-h': `${nav}px`,
     '--hero-need': `calc(${len(NEED)})`,
-    // Free height when the screen is taller than needed; 40% of it goes above the text.
-    '--hero-extra': `max(0px, (var(--hero-h) - ${nav}px - var(--hero-need)) * 0.4)`,
+    // Free height when the screen is taller than needed; 25% of it goes above
+    // the text, the rest below it (more room above the hill).
+    '--hero-extra': `max(0px, (var(--hero-h) - ${nav}px - var(--hero-need)) * 0.25)`,
   }
 
   // The corner glows are radial gradients in Home.css (anchored to the corners).
@@ -75,8 +76,9 @@ function rules(range) {
   out['.hero__text'] = {
     left: fit(len([28, 64, 102])),
     right: fit(len([28, 64, 192])),
-    // Figma gap below the nav (57 / 91 / 113), plus any spare height.
-    top: `calc(${nav}px + ${fit(len([57, 91, 113]))} + var(--hero-extra))`,
+    // Gap below the nav: 3/4 of Figma's (57 / 91 / 113), so the title sits a
+    // little higher with more room above the hill, plus any spare height.
+    top: `calc(${nav}px + ${fit(len([43, 68, 85]))} + var(--hero-extra))`,
     '--u': fit(len([0.5, 0.72, 1])),
   }
 

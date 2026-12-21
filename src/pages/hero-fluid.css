@@ -3,7 +3,7 @@
   .hero {
     --nav-h: 72px;
     --hero-need: calc(537.6px + 152.4 * var(--pp) + 537.6 * var(--under));
-    --hero-extra: max(0px, (var(--hero-h) - 72px - var(--hero-need)) * 0.4);
+    --hero-extra: max(0px, (var(--hero-h) - 72px - var(--hero-need)) * 0.25);
   }
 
   .hero__hill-main {
@@ -37,7 +37,7 @@
   .hero__text {
     left: calc((28px + 36 * var(--pp) + 28 * var(--under)) * var(--fit));
     right: calc((28px + 36 * var(--pp) + 28 * var(--under)) * var(--fit));
-    top: calc(72px + calc((57px + 34 * var(--pp) + 57 * var(--under)) * var(--fit)) + var(--hero-extra));
+    top: calc(72px + calc((43px + 25 * var(--pp) + 43 * var(--under)) * var(--fit)) + var(--hero-extra));
     --u: calc((0.5px + 0.22 * var(--pp) + 0.5 * var(--under)) * var(--fit));
   }
 
@@ -50,7 +50,7 @@
   .hero {
     --nav-h: 97px;
     --hero-need: calc(690px + 90 * var(--pt) + 780 * var(--over));
-    --hero-extra: max(0px, (var(--hero-h) - 97px - var(--hero-need)) * 0.4);
+    --hero-extra: max(0px, (var(--hero-h) - 97px - var(--hero-need)) * 0.25);
   }
 
   .hero__hill-main {
@@ -84,7 +84,7 @@
   .hero__text {
     left: calc((64px + 38 * var(--pt) + 102 * var(--over)) * var(--fit));
     right: calc((64px + 128 * var(--pt) + 192 * var(--over)) * var(--fit));
-    top: calc(97px + calc((91px + 22 * var(--pt) + 113 * var(--over)) * var(--fit)) + var(--hero-extra));
+    top: calc(97px + calc((68px + 17 * var(--pt) + 85 * var(--over)) * var(--fit)) + var(--hero-extra));
     --u: calc((0.72px + 0.28 * var(--pt) + 1 * var(--over)) * var(--fit));
   }
 
