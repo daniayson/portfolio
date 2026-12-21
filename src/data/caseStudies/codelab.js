@@ -25,7 +25,7 @@ export default {
   metaDescription:
     'CodeLab Open Source case study: designing a dashboard that makes open-source contributions visible and recognizes work that commit counts miss.',
   name: 'CODELAB OPEN SOURCE',
-  intro: 'Designing a dashboard that makes open-source contributions visible\nand recognizes work that commit counts miss.',
+  intro: 'Designing a dashboard that makes open-source contributions visible and recognizes work that commit counts miss.',
   banner: { src: banner, w: 941, h: 579, alt: 'CodeLab contribution dashboard with project charts and a contributor leaderboard' },
   details: [
     { label: 'ROLE', value: 'UI/UX Designer' },
