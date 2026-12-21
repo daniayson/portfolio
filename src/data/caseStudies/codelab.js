@@ -100,6 +100,7 @@ export default {
         {
           type: 'compare',
           gap: 40,
+          blend: true, // chart backgrounds take the panel's colour
           cols: [
             { pill: 'Before', media: { src: chartBefore, w: 372, h: 200, alt: 'Original contribution bar chart with no labels or legend' } },
             {

@@ -137,7 +137,7 @@ function Panel({ pill, media, radius, caption, slideshow }) {
   )
 }
 
-function Compare({ cols, note, gap = 40 }) {
+function Compare({ cols, note, gap = 40, blend = false }) {
   return (
     <div className="csr-panel">
       <div className="csr-compare" style={{ '--gap': `${gap}px` }}>
@@ -146,7 +146,7 @@ function Compare({ cols, note, gap = 40 }) {
           return (
             <div key={p.text} className="csr-compare__col" style={{ '--w': c.media.w }}>
               <Pill color={p.color}>{p.text}</Pill>
-              <Media m={c.media} />
+              <Media m={c.media} className={blend ? 'csr-media--blend' : ''} />
             </div>
           )
         })}

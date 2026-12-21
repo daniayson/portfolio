@@ -159,7 +159,8 @@ export default {
         {
           type: 'panel',
           pill: { text: 'Reducing visual clutter', color: 'green' },
-          media: { src: reducingClutter, w: 944, h: 545, alt: 'Before and after History screens: fewer category colors and an over-budget tip' },
+          // Figma: 1320 x 822 image, FIT in a 944 x 545 box, so drawn at 875 x 545.
+          media: { src: reducingClutter, w: 875, h: 545, alt: 'Before and after History screens: calmer cards, a weekly summary, outlined tabs and a consistent nav bar' },
         },
         {
           type: 'quotes',

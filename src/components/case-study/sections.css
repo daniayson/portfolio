@@ -174,7 +174,16 @@
   max-width: var(--w);
   aspect-ratio: var(--ar);
   overflow: hidden;
-  background: var(--color-surface-tag);
+  /* Transparent, so any edge a video or image leaves (letterboxing,
+     transparent corners) shows the panel behind it, not a stroke. */
+  background: transparent;
+}
+
+/* Near-white chart backgrounds take the panel's colour: "darken" keeps the
+   darker of each pixel and the panel, so the greys and text stay as they are. */
+.csr-media--blend img,
+.csr-media--blend video {
+  mix-blend-mode: darken;
 }
 
 .csr-media > img,
