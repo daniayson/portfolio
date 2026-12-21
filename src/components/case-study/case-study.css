@@ -187,9 +187,8 @@
     font-size: calc(20 * var(--hero-t));
     line-height: 1.75;
   }
-  /* Two lines, wrapping where Figma wraps them: the measure follows the type. */
+  /* Spans the full column, edge to edge with the nav bar's margins. */
   .cs-hero .cs-intro__title {
-    max-width: 34.7em;
     font-size: calc(24 * var(--hero-t)); /* Figma 30, a step smaller */
     line-height: 1.3;
   }
