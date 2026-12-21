@@ -16,7 +16,6 @@ import { scrollToY, workScrollY } from '../lib/navigation'
 import leafBig from '../assets/figma/leaf-big.svg'
 import leafA from '../assets/figma/leaf-a.svg'
 import leafB from '../assets/figma/leaf-b.svg'
-import leafC from '../assets/figma/leaf-c.svg'
 import dot from '../assets/figma/dot-separator.svg'
 import './Home.css'
 import './hero-fluid.css'
@@ -204,7 +203,6 @@ function Hero({ arrive }) {
       <div className="hero__leaves" aria-hidden="true">
         <img className="hero__leaf-a" src={leafA} alt="" />
         <img className="hero__leaf-b" src={leafB} alt="" />
-        <img className="hero__leaf-c" src={leafC} alt="" />
       </div>
     </section>
   )

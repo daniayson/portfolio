@@ -49,11 +49,11 @@
   background:
     radial-gradient(
       circle calc(488.4 * var(--g)) at calc(100% - var(--glow-pad)) var(--glow-cy),
-      rgba(var(--sun), 0.195) calc(280.1 * var(--g)),
-      rgba(var(--sun), 0.168) calc(321.7 * var(--g)),
-      rgba(var(--sun), 0.1) calc(363.2 * var(--g)),
-      rgba(var(--sun), 0.032) calc(404.8 * var(--g)),
-      rgba(var(--sun), 0.005) calc(446.4 * var(--g)),
+      rgba(var(--sun), 0.098) calc(280.1 * var(--g)),
+      rgba(var(--sun), 0.084) calc(321.7 * var(--g)),
+      rgba(var(--sun), 0.05) calc(363.2 * var(--g)),
+      rgba(var(--sun), 0.016) calc(404.8 * var(--g)),
+      rgba(var(--sun), 0.002) calc(446.4 * var(--g)),
       rgba(var(--sun), 0)
     ),
     radial-gradient(

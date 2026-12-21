@@ -25,7 +25,7 @@
 }
 
 /* Peach light from the top-right and bottom-left corners. Each glow is the
-   Figma pair of blurred circles (amber 10% and sunshine 20%) redrawn as
+   Figma pair of blurred circles (both Gold/Sunshine at 10%) redrawn as
    radial gradients: full strength to R - 2 sigma, half at R, gone by R + 3 sigma,
    like a Gaussian blur of a disc. Sizes follow the Figma frames: x0.55 on phone
    and tablet, x1 at 1440, growing past it (--g), but never wider than 75% of
@@ -38,7 +38,7 @@
    is the same. Behind all hero content. */
 .hero__gradient {
   --g: min(calc(0.55px + 0.45 * var(--pt) + var(--over)), calc(75cqw / 583.2));
-  --amber: 240, 160, 0;
+  --amber: 255, 202, 94; /* the outer circle: Sunshine too, since the updated hero */
   --sun: 255, 202, 94;
   position: absolute;
   inset: 0;
@@ -57,11 +57,11 @@
   background:
     radial-gradient(
       circle calc(543.9 * var(--g)) at 0% 100%,
-      rgba(var(--sun), 0.195) calc(312.2 * var(--g)),
-      rgba(var(--sun), 0.168) calc(358.6 * var(--g)),
-      rgba(var(--sun), 0.1) calc(404.9 * var(--g)),
-      rgba(var(--sun), 0.032) calc(451.2 * var(--g)),
-      rgba(var(--sun), 0.005) calc(497.5 * var(--g)),
+      rgba(var(--sun), 0.098) calc(312.2 * var(--g)),
+      rgba(var(--sun), 0.084) calc(358.6 * var(--g)),
+      rgba(var(--sun), 0.05) calc(404.9 * var(--g)),
+      rgba(var(--sun), 0.016) calc(451.2 * var(--g)),
+      rgba(var(--sun), 0.002) calc(497.5 * var(--g)),
       rgba(var(--sun), 0)
     ),
     radial-gradient(
@@ -293,6 +293,16 @@
 }
 
 @container page (min-width: 768px) {
+  /* The pill sits higher than Figma's 20 -> 30px (room for the chevron), so
+     the hill and its leaves (hero-fluid.css) rise by the same amount and keep
+     the Figma spacing under and around it. */
+  .hero {
+    --scenery-lift: max(
+      0px,
+      2 * var(--chevron-gap) + var(--chevron-h) - (20px + 10 * var(--pt) + 30 * var(--over)) * var(--fit)
+    );
+  }
+
   /* Tablet scales the pill box by 0.7666 but its text by 0.6763 */
   /* Bottom-anchored and centered (tablet sits 8.3px right of center).
      Tablet scales the pill box by 0.7666 but its text by 0.6763. */

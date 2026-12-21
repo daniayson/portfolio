@@ -2,17 +2,15 @@ import { useEffect } from 'react'
 
 /*
  * Wide-screen hero (pages/hero-wide.css): keeps the bigger title clear of the
- * taller right hill, from the real shapes, not guessed numbers.
+ * taller hill, from the real shape, not guessed numbers.
  *
  * On every resize (one pass per frame) it measures, with layout positions
  * (offsetTop/Left, and the hills' rects minus their transform, so the intro
  * animation never skews it):
  *   - the last title line's right end and bottom;
- *   - the right hill's surface across the last line (the end is closest, the
- *     hill rises to the right) and the left hill's surface under it, with
- *     isPointInFill on the actual paths.
- * The last line must stay max(32px, 32 Figma px) above the right hill and
- * max(24px, 24 Figma px) above the left one. If the title's CSS size doesn't
+ *   - the hill's surface across the last line, with isPointInFill on the
+ *     actual ellipse.
+ * The last line must stay max(32px, 32 Figma px) above the hill. If the title's CSS size doesn't
  * fit, it finds the largest size that does (bisection) and writes it to
  * --title-fit. Only if that would be smaller than the Figma size (--u-base)
  * does it lower the hill's extra height (--hill-max, from 0.25 towards 0.18,
@@ -27,8 +25,8 @@ const STEPS = 14
 
 /**
  * Top of the painted fill of the hill `svg` at viewport x, or Infinity (no hill
- * there). Searched upward from `floor` (the hero's bottom edge: below it the
- * paths are cut flat, so the box's own bottom can be empty).
+ * there). Searched upward from `floor` (the hero's bottom edge: the shape runs
+ * on below it, hidden).
  */
 function surfaceAt(svg, x, floor) {
   const r = svg.getBoundingClientRect()
@@ -36,7 +34,7 @@ function surfaceAt(svg, x, floor) {
   const top = r.top - ty
   if (x <= r.left || x >= r.right) return Infinity
   const vb = svg.viewBox.baseVal
-  const path = svg.querySelector('path')
+  const path = svg.querySelector('.hero__hill-shape')
   const pt = svg.createSVGPoint()
   pt.x = ((x - r.left) / r.width) * vb.width
   const inside = (y) => {
@@ -54,26 +52,24 @@ function surfaceAt(svg, x, floor) {
   return hi
 }
 
-/** Gaps (px) from the bottom of the last title line down to each hill. */
+/** Gap (px) from the bottom of the last title line down to the hill. */
 function measure(hero) {
   const text = hero.querySelector('.hero__text')
   const line = hero.querySelector('.hero__line2')
   const every = hero.querySelector('.hero__every')
-  const [back, front] = hero.querySelectorAll('.hero__hill')
+  const hill = hero.querySelector('.hero__hill')
   const box = text.getBoundingClientRect() // .hero__text itself never animates
   const floor = hero.getBoundingClientRect().bottom
   // .hero__text is the positioned box, so it is their offsetParent.
   const bottom = box.top + line.offsetTop + line.offsetHeight
   const right = box.left + every.offsetLeft + every.offsetWidth
   const left = box.left + line.offsetLeft
-  let rightGap = Infinity
-  let leftGap = Infinity
+  let gap = Infinity
   for (let i = 0; i <= 12; i++) {
     const x = left + ((right - left) * i) / 12
-    rightGap = Math.min(rightGap, surfaceAt(front, x, floor) - bottom)
-    leftGap = Math.min(leftGap, surfaceAt(back, x, floor) - bottom)
+    gap = Math.min(gap, surfaceAt(hill, x, floor) - bottom)
   }
-  return { rightGap, leftGap }
+  return gap
 }
 
 export default function useHeroTitleFit(heroRef) {
@@ -92,12 +88,8 @@ export default function useHeroTitleFit(heroRef) {
       const wide = parseFloat(cs.getPropertyValue('--wide-f')) || 0
       if (wide <= 0) return // not a wide screen: the Figma layout, nothing to fit
       const base = parseFloat(cs.getPropertyValue('--u-base')) // px per Figma px
-      const needR = Math.max(32, 32 * base)
-      const needL = Math.max(24, 24 * base)
-      const fits = () => {
-        const g = measure(hero)
-        return g.rightGap >= needR && g.leftGap >= needL
-      }
+      const need = Math.max(32, 32 * base)
+      const fits = () => measure(hero) >= need
       if (fits()) return
 
       // Largest title scale (px per Figma px) up to `hi` that fits.

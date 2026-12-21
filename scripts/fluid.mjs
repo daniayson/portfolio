@@ -22,19 +22,21 @@ const phone = ([p, t]) => `${r(p)}px + ${r(t - p)} * var(--pp) + ${r(p)} * var(-
 const wide = ([, t, d]) => `${r(t)}px + ${r(d - t)} * var(--pt) + ${r(d)} * var(--over)`
 const fit = (expr) => `calc((${expr}) * var(--fit))`
 
-// Height the hero content needs below the nav, per frame: text bottom + a
-// minimum gap + the scenery height (top of the back hill to the bottom).
+// Height the hero content needs below the nav, per frame. Kept from the
+// earlier two-hill hero (text bottom + a gap + the back hill's height), so
+// the title shrinks on short screens exactly as before: the updated hill is
+// lower, but sizing to it lets the title grow until "in every screen" wraps
+// onto a third line on short laptops (1280 x 800) and meets the hill.
 // phone: 429.6 + 24 + 156 - 72 | tablet: 477.3 + 60 + 249.6 - 97 | desktop: 525.2 + 40 + 312 - 97
 const NEED = [537.6, 690, 780]
 
-// Scenery boxes [x, y, w, h] in each frame, and the edge each is anchored to.
+// Scenery boxes [x, y, w, h] in each frame, and the edge each is anchored to
+// ('center': its offset from the middle of the hero).
 const scenery = {
-  '.hero__grass-back': { x: 'left', box: [[-155.5, 475, 649.245, 310.44], [-248.8, 529.4, 1038.79, 496.708], [-311, 612, 1298.49, 620.885]] },
-  '.hero__grass-front': { x: 'right', box: [[139, 492, 785.679, 284.41], [222.4, 556.6, 1257.09, 455.06], [277.64, 646, 1571.36, 568.824]] },
-  '.hero__leaf-big': { x: 'right', box: [[296.33, 530, 29.5, 29.5], [622.93, 633.4, 47.2, 47.2], [1168, 742, 59, 59]] },
-  '.hero__leaf-a': { x: 'right', box: [[211, 497, 21, 8.898], [532.27, 595.8, 33.6, 14.237], [998, 695, 42, 17.797]] },
-  '.hero__leaf-b': { x: 'left', box: [[51.19, 527, 20, 8.5], [100.8, 612.6, 32, 13.6], [189, 716, 40, 17]] },
-  '.hero__leaf-c': { x: 'right', box: [[218, 567, 27, 11], [429.33, 644.6, 43.2, 17.6], [805, 756, 54, 22]] },
+  '.hero__hill-main': { x: 'center', box: [[-62, 537, 515, 244], [-122, 628, 1013, 480], [-230, 735, 1900, 900]] },
+  '.hero__leaf-big': { x: 'center', box: [[243, 514, 37.5, 37.5], [279, 625, 47.2, 47.2], [463, 730, 59, 59]] },
+  '.hero__leaf-a': { x: 'center', box: [[82, 544, 43.34, 18.3], [202, 673, 50.4, 21.4], [300, 820, 63, 26.7]] },
+  '.hero__leaf-b': { x: 'center', box: [[277, 563, 30.79, 13], [541, 653, 32, 13.6], [1061, 781, 40, 17]] },
 }
 
 function rules(range) {
@@ -53,9 +55,15 @@ function rules(range) {
 
   for (const [sel, { x, box }] of Object.entries(scenery)) {
     const pick = (fn) => box.map((b, i) => fn(b, i))
+    const edge =
+      x === 'center'
+        ? { left: `calc(50% + ${fit(len(pick(([bx], i) => bx - FRAME_W[i] / 2)))})` }
+        : { [x]: fit(len(pick(([bx, , bw], i) => (x === 'left' ? bx : FRAME_W[i] - bx - bw)))) }
     out[sel] = {
-      [x]: fit(len(pick(([bx, , bw], i) => (x === 'left' ? bx : FRAME_W[i] - bx - bw)))),
-      bottom: fit(len(pick(([, by, , bh], i) => FRAME_H[i] - by - bh))),
+      ...edge,
+      // --scenery-lift (Home.css): how much higher the status pill sits than
+      // in Figma, so the hill and its leaves keep their place under it.
+      bottom: `calc(${fit(len(pick(([, by, , bh], i) => FRAME_H[i] - by - bh)))} + var(--scenery-lift, 0px))`,
       width: fit(len(pick((b) => b[2]))),
       height: fit(len(pick((b) => b[3]))),
     }
@@ -64,8 +72,8 @@ function rules(range) {
   out['.hero__text'] = {
     left: fit(len([28, 64, 102])),
     right: fit(len([28, 64, 192])),
-    // Figma gap below the nav (44 / 70 / 87), plus any spare height.
-    top: `calc(${nav}px + ${fit(len([44, 70, 87]))} + var(--hero-extra))`,
+    // Figma gap below the nav (57 / 91 / 113), plus any spare height.
+    top: `calc(${nav}px + ${fit(len([57, 91, 113]))} + var(--hero-extra))`,
     '--u': fit(len([0.5, 0.72, 1])),
   }
 

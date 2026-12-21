@@ -10,8 +10,7 @@
  *    ms  element                 motion (Figma durations)
  *     0  nav                     fade + down 8px, --intro-nav-duration
  *     0  gradient                fade 1100 out
- *   200  back hill               up 300px, 800 out
- *   400  front hill              up 300px, 800 out
+ *   200  hill                    up 300px, 800 out
  *   600  name                    fade 300 out, down from -50px 600 pop
  *   900  left blocks             in from -260px, 800 pop
  *  1000  "a product designer…"   fade + up 24px, 500 out
@@ -20,7 +19,6 @@
  *  1220  leaf a                  as big leaf
  *  1300  "color and creativity…" fade + up 24px, 500 out
  *  1340  leaf b                  as big leaf
- *  1460  leaf c                  as big leaf
  *  1700  pill                    fade + up 20px, 500 out (last, = heroIntroMs)
  */
 
@@ -86,18 +84,11 @@
     intro-move var(--intro-nav-duration) var(--ease-intro-out) var(--start) both;
 }
 
-/* Hills rise from below. */
-.hero.is-intro :is(.hero__grass-back, .hero__grass-front) {
+/* The hill rises from below. */
+.hero.is-intro .hero__hill-main {
+  --t: 200ms;
   --from-y: 300px;
   animation: intro-move calc(800ms * var(--ds)) var(--ease-intro-out) var(--start) both;
-}
-
-.hero.is-intro .hero__grass-back {
-  --t: 200ms;
-}
-
-.hero.is-intro .hero__grass-front {
-  --t: 400ms;
 }
 
 /* Name drops in: quick fade, longer springy move. */
@@ -123,7 +114,7 @@
 }
 
 /* Leaves pop up one after another. */
-.hero.is-intro :is(.hero__leaf-big, .hero__leaf-a, .hero__leaf-b, .hero__leaf-c) {
+.hero.is-intro :is(.hero__leaf-big, .hero__leaf-a, .hero__leaf-b) {
   --from-s: 0;
   animation:
     intro-fade calc(150ms * var(--ds)) var(--ease-intro-out) var(--start) both,
@@ -140,10 +131,6 @@
 
 .hero.is-intro .hero__leaf-b {
   --t: 1340ms;
-}
-
-.hero.is-intro .hero__leaf-c {
-  --t: 1460ms;
 }
 
 /* Reduced motion: no loader; the nav and glow are there at once and the
