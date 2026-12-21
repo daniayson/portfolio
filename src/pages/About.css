@@ -58,7 +58,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: calc(36px + 24 * var(--pt)); /* 36 / 36 / 60 */
+  /* Same size as "flip the cards!" (.about-cards__title) */
+  font-size: calc(32px + 6 * var(--pp) + 7 * var(--pt)); /* 32 / 38 / 45 */
   line-height: var(--text-title-lh);
   color: var(--color-green-moss);
 }
@@ -88,7 +89,8 @@
 }
 
 .about-intro__headshot {
-  --headshot-w: 100%;
+  --headshot-w: 90%;
+  align-self: center;
 }
 
 @container page (min-width: 768px) {
@@ -103,15 +105,14 @@
   }
 
   .about-intro__headshot {
-    --headshot-w: calc(287.04px + 80.96 * var(--pt)); /* 287 / 368 */
+    --headshot-w: calc(0.9 * (287.04px + 80.96 * var(--pt))); /* 90% of 287 / 368 */
   }
 }
 
 /*
  * Desktop first screen (1024 and up): the intro fills the screen under the
- * nav (at least 520px, so a 1366 x 640 laptop still fits), with a strip of the
- * green grass band flush along the bottom edge and the corner blocks standing
- * on it. The text and photo are centred together in the space above the
+ * nav (at least 520px, so a 1366 x 640 laptop still fits), with the corner
+ * blocks standing on its bottom edge (no grass strip). The text and photo are centred together in the space above the
  * blocks, at least 32px clear of them.
  *
  * At 1440 wide every value below gives the Figma frame (342:6317). Wider, the
@@ -130,7 +131,7 @@
 @container page (min-width: 1024px) {
   .about-intro {
     --intro-h: max(520px, 100svh - var(--nav-height));
-    --grass: clamp(14px, 3svh, 44px);
+    --grass: 0px; /* no grass strip on the first screen: just the blocks */
     --su: clamp(0.55px, min(100cqw / 1440, (var(--intro-h) - var(--grass)) / 732.5), 1.8px);
     --bu: var(--su);
     --wu: calc(100cqw / 1440);
@@ -189,16 +190,6 @@
     padding-bottom: var(--grass);
   }
 
-  /* The grass band: same green as the cards section, which follows it. */
-  .about-intro::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    z-index: -1;
-    height: var(--grass);
-    background: var(--color-green-leaf);
-  }
-
   .about-intro__content {
     flex: 1;
     align-items: center;
@@ -217,7 +208,6 @@
   }
 
   .about-intro__title {
-    font-size: max(36px, 3 * var(--b));
     line-height: 1.3333; /* 80 / 60 */
   }
 
@@ -237,7 +227,7 @@
   .about-intro__headshot {
     flex: none;
     margin-left: var(--gap-big);
-    --headshot-w: var(--photo-big);
+    --headshot-w: calc(0.9 * var(--photo-big)); /* a little smaller than the room allows */
   }
 
   /* Blocks stand on the grass, pinned to the bottom corners (3 Figma px of
