@@ -25,16 +25,6 @@
   margin-inline: auto;
 }
 
-/* With the sidebar (1280 and up), the sections and next-project block narrow,
-   still centred, so the text keeps 56px+ clear of the sidebar. The first
-   screen (.cs-hero) has its own layout; the sidebar hides over it. */
-@container page (min-width: 1280px) {
-  .cs-sections,
-  .cs-next {
-    width: min(var(--cs-w), 100cqw - 2 * var(--sb-lane));
-  }
-}
-
 .case-study strong {
   font-weight: 700;
 }

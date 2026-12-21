@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import './CaseStudySidebar.css'
 
 const REDUCED = '(prefers-reduced-motion: reduce)'
-const WIDE = '(min-width: 1280px)'
+const WIDE = '(min-width: 1424px)' // room for the sidebar beside the 1040 column
 // Content that reaches into the left gutter, or comes after the sections:
 // the sidebar fades out while any of it is beside the sidebar.
 const AVOID = '.cs-banner-row, .cs-next, .footer, footer, [data-sidebar-avoid]'
@@ -13,7 +13,7 @@ const UNLOCK_MS = 1200 // fallback when the browser has no scrollend event
 const reduced = () => matchMedia(REDUCED).matches
 
 /**
- * Sticky table of contents for a case study (desktop, 1280 and up).
+ * Sticky table of contents for a case study (desktop, 1424 and up).
  *
  *   sections   [{ id, label }] from the project's data file; each id is a
  *              <section id> on the page (CaseStudySection)
@@ -181,7 +181,7 @@ function scrollTo0() {
   window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })
 }
 
-/** Only mount on wide screens; keeps the page untouched below 1280. */
+/** Only mount on wide screens; keeps the page untouched below 1424. */
 export function CaseStudySidebarWhenWide(props) {
   const [wide, setWide] = useState(() => matchMedia(WIDE).matches)
   useEffect(() => {

@@ -248,7 +248,9 @@
  * Declared on .case-study because --pp and --pt live on .page__inner.
  */
 .case-study {
-  --cs-pad: calc(28px + 36 * var(--pp) + 136 * var(--pt));   /* 28 / 64 / 200 */
+  /* The content column lines up with the floating nav bar's edges
+     (NavBar.css): min(1040, width - 2 gaps), the gap 12-20px. */
+  --cs-pad: var(--nav-gap-float);
   --cs-max: 1040px;
   --cs-w: min(var(--cs-max), 100cqw - 2 * var(--cs-pad));
 
@@ -280,12 +282,12 @@
 }
 
 :root {
-  /* Case study sidebar (CaseStudySidebar.css) and the lane the content keeps
-     clear for it (case-study.css). gutter = the page's own side margin. */
-  --sb-gutter: max(min(200px, 64px + (100vw - 768px) * 0.202381), (100vw - 1040px) / 2);
-  --sb-w: clamp(150px, var(--sb-gutter) - 40px, 220px);
-  --sb-left: max(32px, (var(--sb-gutter) - var(--sb-w)) / 2);
-  --sb-lane: calc(var(--sb-left) + var(--sb-w) + 56px); /* sidebar + 56px of air */
+  /* Case study sidebar (CaseStudySidebar.css), from 1424 up. It sits in the
+     gutter outside the 1040 column (the floating nav bar's width), centred,
+     keeping 26px+ clear of the content: 140 wide at 1424, 220 from ~1600. */
+  --sb-gutter: calc((100vw - 1040px) / 2);
+  --sb-w: clamp(140px, var(--sb-gutter) - 56px, 220px);
+  --sb-left: max(24px, (var(--sb-gutter) - var(--sb-w)) / 2);
 }
 
 :root {

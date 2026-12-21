@@ -1,13 +1,12 @@
 /*
- * Case study sidebar (1280 and up), in the left gutter beside the content
- * column. Its size and the lane it keeps clear are shared tokens (--sb-* on
- * :root in tokens.css), so the content column (case-study.css) narrows to
- * keep at least 56px between the sidebar and the text:
- *   width  clamp(150px, gutter - 40px, 220px); left edge at least 32px
- * Text 13px at 1280, 15px at 1440, 16px from 1920; item spacing 12 / 14 / 16px.
+ * Case study sidebar (1424 and up), in the left gutter beside the 1040
+ * content column, which lines up with the floating nav bar. Size and place
+ * are tokens (--sb-* on :root in tokens.css):
+ *   width  clamp(140px, gutter - 56px, 220px); left edge at least 24px
+ * Text 15px at 1440, 16px from 1920; item spacing 14 / 16px.
  */
 .cs-sidebar {
-  --sb-a: clamp(0px, (100vw - 1280px) / 160, 1px); /* 0 at 1280, 1px at 1440 */
+  --sb-a: clamp(0px, (100vw - 1424px) / 16, 1px); /* 0 at 1424, 1px at 1440 */
   --sb-b: clamp(0px, (100vw - 1440px) / 480, 1px); /* 0 at 1440, 1px at 1920 */
   --sb-size: calc(13px + 2 * var(--sb-a) + 1 * var(--sb-b));
   --sb-gap: calc(12px + 2 * var(--sb-a) + 2 * var(--sb-b));
@@ -41,7 +40,7 @@
     visibility 0s 0.25s;
 }
 
-@media (max-width: 1279.98px) {
+@media (max-width: 1423.98px) {
   .cs-sidebar {
     display: none;
   }
