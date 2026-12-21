@@ -31,9 +31,12 @@ const fit = (expr) => `calc((${expr}) * var(--fit))`
 const NEED = [537.6, 690, 780]
 
 // Scenery boxes [x, y, w, h] in each frame, and the edge each is anchored to
-// ('center': its offset from the middle of the hero).
+// ('center': its offset from the middle of the hero). Centred items keep their
+// Figma place across the width even when --fit shrinks the hero for a short
+// screen (only their size and height shrink), and the hill (wide) keeps its
+// Figma width, so on wide, short screens it still stretches past both edges.
 const scenery = {
-  '.hero__hill-main': { x: 'center', box: [[-62, 537, 515, 244], [-122, 628, 1013, 480], [-230, 735, 1900, 900]] },
+  '.hero__hill-main': { x: 'center', wide: true, box: [[-62, 537, 515, 244], [-122, 628, 1013, 480], [-230, 735, 1900, 900]] },
   '.hero__leaf-big': { x: 'center', box: [[243, 514, 37.5, 37.5], [279, 625, 47.2, 47.2], [463, 730, 59, 59]] },
   '.hero__leaf-a': { x: 'center', box: [[82, 544, 43.34, 18.3], [202, 673, 50.4, 21.4], [300, 820, 63, 26.7]] },
   '.hero__leaf-b': { x: 'center', box: [[277, 563, 30.79, 13], [541, 653, 32, 13.6], [1061, 781, 40, 17]] },
@@ -53,18 +56,18 @@ function rules(range) {
 
   // The corner glows are radial gradients in Home.css (anchored to the corners).
 
-  for (const [sel, { x, box }] of Object.entries(scenery)) {
+  for (const [sel, { x, wide, box }] of Object.entries(scenery)) {
     const pick = (fn) => box.map((b, i) => fn(b, i))
     const edge =
       x === 'center'
-        ? { left: `calc(50% + ${fit(len(pick(([bx], i) => bx - FRAME_W[i] / 2)))})` }
+        ? { left: `calc(50% + ${len(pick(([bx], i) => bx - FRAME_W[i] / 2))})` }
         : { [x]: fit(len(pick(([bx, , bw], i) => (x === 'left' ? bx : FRAME_W[i] - bx - bw)))) }
     out[sel] = {
       ...edge,
       // --scenery-lift (Home.css): how much higher the status pill sits than
       // in Figma, so the hill and its leaves keep their place under it.
       bottom: `calc(${fit(len(pick(([, by, , bh], i) => FRAME_H[i] - by - bh)))} + var(--scenery-lift, 0px))`,
-      width: fit(len(pick((b) => b[2]))),
+      width: wide ? `calc(${len(pick((b) => b[2]))})` : fit(len(pick((b) => b[2]))),
       height: fit(len(pick((b) => b[3]))),
     }
   }

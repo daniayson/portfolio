@@ -9,7 +9,6 @@ import { caseStudyPath } from '../data/links'
 import HeroGlow from '../components/hero/HeroGlow'
 import Hills from '../components/hero/Hills'
 import SproutGarden from '../components/hero/SproutGarden'
-import useHeroTitleFit from '../components/hero/useHeroTitleFit'
 import { clearWorkArrival, heroIntroDelay, heroIntroMs, peekWorkArrival } from '../lib/intro'
 import { scrollToY, workScrollY } from '../lib/navigation'
 
@@ -20,7 +19,6 @@ import dot from '../assets/figma/dot-separator.svg'
 import './Home.css'
 import './hero-fluid.css'
 import './hero-intro.css'
-import './hero-wide.css'
 
 /**
  * Plays the hero build-in every time Home mounts. On a first visit it is held
@@ -153,10 +151,8 @@ function Hero({ arrive }) {
   const intro = useHeroIntro(arrive)
   const workInView = useWorkInView()
   const { gardenRef, onPlant } = usePlanting()
-  const heroRef = useRef(null)
-  useHeroTitleFit(heroRef)
   return (
-    <section ref={heroRef} className={`hero ${intro.className}`} style={intro.style}>
+    <section className={`hero ${intro.className}`} style={intro.style}>
       <div className="hero__scenery" aria-hidden="true">
         <div className="hero__gradient">
           <HeroGlow />

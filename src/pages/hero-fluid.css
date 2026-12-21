@@ -7,28 +7,28 @@
   }
 
   .hero__hill-main {
-    left: calc(50% + calc((-257px + -249 * var(--pp) + -257 * var(--under)) * var(--fit)));
+    left: calc(50% + -257px + -249 * var(--pp) + -257 * var(--under));
     bottom: calc(calc((-150px + -179 * var(--pp) + -150 * var(--under)) * var(--fit)) + var(--scenery-lift, 0px));
-    width: calc((515px + 498 * var(--pp) + 515 * var(--under)) * var(--fit));
+    width: calc(515px + 498 * var(--pp) + 515 * var(--under));
     height: calc((244px + 236 * var(--pp) + 244 * var(--under)) * var(--fit));
   }
 
   .hero__leaf-big {
-    left: calc(50% + calc((48px + -153 * var(--pp) + 48 * var(--under)) * var(--fit)));
+    left: calc(50% + 48px + -153 * var(--pp) + 48 * var(--under));
     bottom: calc(calc((79.5px + 27.3 * var(--pp) + 79.5 * var(--under)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((37.5px + 9.7 * var(--pp) + 37.5 * var(--under)) * var(--fit));
     height: calc((37.5px + 9.7 * var(--pp) + 37.5 * var(--under)) * var(--fit));
   }
 
   .hero__leaf-a {
-    left: calc(50% + calc((-113px + -69 * var(--pp) + -113 * var(--under)) * var(--fit)));
+    left: calc(50% + -113px + -69 * var(--pp) + -113 * var(--under));
     bottom: calc(calc((68.7px + 15.9 * var(--pp) + 68.7 * var(--under)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((43.34px + 7.06 * var(--pp) + 43.34 * var(--under)) * var(--fit));
     height: calc((18.3px + 3.1 * var(--pp) + 18.3 * var(--under)) * var(--fit));
   }
 
   .hero__leaf-b {
-    left: calc(50% + calc((82px + 75 * var(--pp) + 82 * var(--under)) * var(--fit)));
+    left: calc(50% + 82px + 75 * var(--pp) + 82 * var(--under));
     bottom: calc(calc((55px + 57.4 * var(--pp) + 55 * var(--under)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((30.79px + 1.21 * var(--pp) + 30.79 * var(--under)) * var(--fit));
     height: calc((13px + 0.6 * var(--pp) + 13 * var(--under)) * var(--fit));
@@ -54,28 +54,28 @@
   }
 
   .hero__hill-main {
-    left: calc(50% + calc((-506px + -444 * var(--pt) + -950 * var(--over)) * var(--fit)));
+    left: calc(50% + -506px + -444 * var(--pt) + -950 * var(--over));
     bottom: calc(calc((-329px + -382 * var(--pt) + -711 * var(--over)) * var(--fit)) + var(--scenery-lift, 0px));
-    width: calc((1013px + 887 * var(--pt) + 1900 * var(--over)) * var(--fit));
+    width: calc(1013px + 887 * var(--pt) + 1900 * var(--over));
     height: calc((480px + 420 * var(--pt) + 900 * var(--over)) * var(--fit));
   }
 
   .hero__leaf-big {
-    left: calc(50% + calc((-105px + -152 * var(--pt) + -257 * var(--over)) * var(--fit)));
+    left: calc(50% + -105px + -152 * var(--pt) + -257 * var(--over));
     bottom: calc(calc((106.8px + 28.2 * var(--pt) + 135 * var(--over)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((47.2px + 11.8 * var(--pt) + 59 * var(--over)) * var(--fit));
     height: calc((47.2px + 11.8 * var(--pt) + 59 * var(--over)) * var(--fit));
   }
 
   .hero__leaf-a {
-    left: calc(50% + calc((-182px + -238 * var(--pt) + -420 * var(--over)) * var(--fit)));
+    left: calc(50% + -182px + -238 * var(--pt) + -420 * var(--over));
     bottom: calc(calc((84.6px + -7.3 * var(--pt) + 77.3 * var(--over)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((50.4px + 12.6 * var(--pt) + 63 * var(--over)) * var(--fit));
     height: calc((21.4px + 5.3 * var(--pt) + 26.7 * var(--over)) * var(--fit));
   }
 
   .hero__leaf-b {
-    left: calc(50% + calc((157px + 184 * var(--pt) + 341 * var(--over)) * var(--fit)));
+    left: calc(50% + 157px + 184 * var(--pt) + 341 * var(--over));
     bottom: calc(calc((112.4px + 13.6 * var(--pt) + 126 * var(--over)) * var(--fit)) + var(--scenery-lift, 0px));
     width: calc((32px + 8 * var(--pt) + 40 * var(--over)) * var(--fit));
     height: calc((13.6px + 3.4 * var(--pt) + 17 * var(--over)) * var(--fit));
