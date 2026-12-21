@@ -60,6 +60,10 @@
   color: var(--color-ink-cocoa);
 }
 
+.cs-intro__title {
+  font-size: var(--cs-intro-title-size);
+}
+
 /* ---- Banner + details ---- */
 .cs-banner-row {
   display: flex;
@@ -92,14 +96,14 @@
 }
 
 .cs-details dt {
-  font-size: var(--text-small-size);
+  font-size: var(--cs-detail-label-size);
   line-height: var(--text-small-lh);
   color: var(--color-ink-muted);
 }
 
 .cs-details dd {
   margin: 0;
-  font-size: var(--cs-body-size);
+  font-size: var(--cs-detail-size);
   line-height: var(--cs-body-lh);
   color: var(--color-ink-secondary);
 }
@@ -184,7 +188,7 @@
   /* Two lines, wrapping where Figma wraps them: the measure follows the type. */
   .cs-hero .cs-intro__title {
     max-width: 34.7em;
-    font-size: calc(30 * var(--hero-t));
+    font-size: calc(24 * var(--hero-t)); /* Figma 30, a step smaller */
     line-height: 1.3;
   }
   .cs-hero .solution-button {
@@ -214,11 +218,11 @@
     gap: calc(20 * var(--hero-t));
   }
   .cs-hero .cs-details dt {
-    font-size: calc(16 * var(--hero-t));
+    font-size: calc(14 * var(--hero-t)); /* Figma 16 */
     line-height: 1.75;
   }
   .cs-hero .cs-details dd {
-    font-size: calc(20 * var(--hero-t));
+    font-size: calc(17 * var(--hero-t)); /* Figma 20 */
     line-height: 1.75;
   }
 }

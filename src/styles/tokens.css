@@ -273,6 +273,11 @@
   --cs-name-size: calc(16px + 1 * var(--pp) + 1 * var(--pt));      /* 16 / 17 / 18 */
   --cs-heading-size: calc(23px + 2 * var(--pp) + 1 * var(--pt));   /* 23 / 25 / 26 */
   --cs-heading-lh: 1.3;
+  /* Case study intro (title under the project name) and the role / timeline /
+     tools / team details, a step smaller than the section type. */
+  --cs-intro-title-size: calc(20px + 2 * var(--pp) + 2 * var(--pt)); /* 20 / 22 / 24 */
+  --cs-detail-label-size: calc(13px + 1 * var(--pt));                /* 13 / 13 / 14 */
+  --cs-detail-size: calc(15px + 1 * var(--pp) + 1 * var(--pt));      /* 15 / 16 / 17 */
   --cs-body-size: calc(16px + 1 * var(--pp) + 1 * var(--pt));      /* 16 / 17 / 18 */
   --cs-body-lh: 1.75;
   --cs-card-title-size: calc(17px + 1 * var(--pp) + 1 * var(--pt)); /* 17 / 18 / 19 */
