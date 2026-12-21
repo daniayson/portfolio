@@ -173,9 +173,11 @@
     margin-top: calc(100 * var(--hero-l) - var(--cs-page-gap));
   }
 
+  /* The intro text lines up with the nav bar's margins at every width (the
+     banner below keeps running from the left edge). */
   .cs-hero .cs-intro {
-    width: calc(1040 * var(--hero-l));
-    margin-left: calc(200 * var(--hero-l));
+    width: var(--cs-w);
+    margin-inline: auto;
     gap: calc(22 * var(--hero-t));
   }
   .cs-hero .cs-intro__text {
