@@ -20,22 +20,23 @@
   --csr-card-radius: calc(16px + 4 * var(--pp));                     /* 16 / 20 / 20 */
   --csr-chip-pad: calc(18px + 1 * var(--pp) + 3 * var(--pt));        /* 18 / 19 / 22 */
 
-  /* Type */
-  --csr-eyebrow: calc(15px + 1 * var(--pt));                         /* 15 / 15 / 16 */
-  --csr-h2: calc(25px + 3 * var(--pp) + 6 * var(--pt));              /* 25 / 28 / 34 */
-  --csr-body: calc(17px + 1 * var(--pp) + 2 * var(--pt));            /* 17 / 18 / 20 */
-  --csr-label: calc(13px + 1 * var(--pt));                           /* 13 / 13 / 14 */
-  --csr-18: calc(16px + 1 * var(--pp) + 1 * var(--pt));              /* 16 / 17 / 18 */
-  --csr-17: calc(16px + 1 * var(--pt));                              /* 16 / 16 / 17 */
-  --csr-16: calc(15px + 1 * var(--pt));                              /* 15 / 15 / 16 */
-  --csr-15: calc(14px + 1 * var(--pt));                              /* 14 / 14 / 15 */
-  --csr-19: calc(17px + 1 * var(--pp) + 1 * var(--pt));              /* 17 / 18 / 19 */
-  --csr-20: calc(17px + 1 * var(--pp) + 2 * var(--pt));              /* 17 / 18 / 20 */
-  --csr-24: calc(20px + 2 * var(--pp) + 2 * var(--pt));              /* 20 / 22 / 24 */
-  --csr-26: calc(20px + 2 * var(--pp) + 4 * var(--pt));              /* 20 / 22 / 26 */
-  --csr-28: calc(22px + 2 * var(--pp) + 4 * var(--pt));              /* 22 / 24 / 28 */
-  --csr-40: calc(30px + 4 * var(--pp) + 6 * var(--pt));              /* 30 / 34 / 40 */
-  --csr-48: calc(40px + 4 * var(--pp) + 4 * var(--pt));              /* 40 / 44 / 48 */
+  /* Type: phone / tablet / laptop. A step smaller than the Figma redesign,
+     matching the earlier case study sizes (heading 26, body 18 on laptop). */
+  --csr-eyebrow: calc(14px + 1 * var(--pt));                          /* 14 / 14 / 15  eyebrow */
+  --csr-h2: calc(23px + 2 * var(--pp) + 1 * var(--pt));               /* 23 / 25 / 26  section heading (was --cs-heading-size) */
+  --csr-body: calc(16px + 1 * var(--pp) + 1 * var(--pt));             /* 16 / 17 / 18  intro line (was --cs-body-size) */
+  --csr-label: calc(12px + 1 * var(--pt));                            /* 12 / 12 / 13  card labels */
+  --csr-18: calc(15px + 1 * var(--pp));                               /* 15 / 16 / 16  glance text, feature text */
+  --csr-17: calc(15px + 1 * var(--pt));                               /* 15 / 15 / 16  chip titles, notes */
+  --csr-16: calc(14px + 1 * var(--pt));                               /* 14 / 14 / 15  small text */
+  --csr-15: calc(13px + 1 * var(--pt));                               /* 13 / 13 / 14  captions, pills */
+  --csr-19: calc(16px + 1 * var(--pp));                               /* 16 / 17 / 17  takeaway titles */
+  --csr-20: calc(16px + 1 * var(--pt));                               /* 16 / 16 / 17  quotes */
+  --csr-24: calc(18px + 2 * var(--pp) + 1 * var(--pt));               /* 18 / 20 / 21  chip numbers */
+  --csr-26: calc(18px + 2 * var(--pp) + 2 * var(--pt));               /* 18 / 20 / 22  how might we */
+  --csr-28: calc(20px + 1 * var(--pp) + 3 * var(--pt));               /* 20 / 21 / 24  impact statement, takeaway numbers */
+  --csr-40: calc(26px + 4 * var(--pp) + 4 * var(--pt));               /* 26 / 30 / 34  stats */
+  --csr-48: calc(36px + 4 * var(--pp) + 2 * var(--pt));               /* 36 / 40 / 42  quote mark */
 }
 
 .cs-sections:has(.csr-section) {
