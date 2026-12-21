@@ -1,13 +1,11 @@
-// Surf AI case study (Figma 421:7748). Text is verbatim from Figma; **bold** marks Raleway Bold.
-// Image sizes (w, h) are the Figma boxes at 1440.
+// Surf AI case study. Sections: Figma "Surf AI — redesign" (846:4513), text verbatim;
+// **bold** marks Raleway Bold. Media sizes (w, h) are the Figma boxes at 1440.
 import banner from '../../assets/case-studies/surf-ai/banner.avif'
 import homepageAudit from '../../assets/case-studies/surf-ai/homepage-audit.avif'
 import v1Palette from '../../assets/case-studies/surf-ai/v1-palette.avif'
 import v1Hero from '../../assets/case-studies/surf-ai/v1-hero.avif'
-import v1Components from '../../assets/case-studies/surf-ai/v1-components.avif'
 import v2Palette from '../../assets/case-studies/surf-ai/v2-palette.avif'
 import v2Hero from '../../assets/case-studies/surf-ai/v2-hero.avif'
-import v2Components from '../../assets/case-studies/surf-ai/v2-components.avif'
 import v3Palette from '../../assets/case-studies/surf-ai/v3-palette.avif'
 import v3Hero from '../../assets/case-studies/surf-ai/v3-hero.avif'
 import v3Components from '../../assets/case-studies/surf-ai/v3-components.avif'
@@ -19,24 +17,8 @@ import type from '../../assets/case-studies/surf-ai/icons/type.svg'
 import shield from '../../assets/case-studies/surf-ai/icons/shield.svg'
 import access from '../../assets/case-studies/surf-ai/icons/access.svg'
 
-const version = (n, palette, paletteW, paletteH, paletteT, paletteP, hero) => ({
-  type: 'images',
-  items: [
-    { src: palette, w: paletteW, h: paletteH, t: paletteT, p: paletteP, border: true, captionGap: 11.58, caption: `V${n} · Palette and type`, alt: `Version ${n} color palette and type pairing` },
-    { src: hero, w: 535, h: 349, t: [310, 218], p: [334, 228], captionGap: 12.85, caption: `V${n} · Hero type`, alt: `Version ${n} homepage hero typography` },
-  ],
-})
-const components = (n, src) => ({
-  type: 'image',
-  src,
-  w: 1040,
-  h: 756,
-  t: [640, 466],
-  p: [334, 243],
-  fit: 'contain',
-  caption: `V${n} · Components`,
-  alt: `Version ${n} buttons, cards, testimonials and navigation components`,
-})
+const hero = (n, src) => ({ src, w: 284, h: 185, alt: `Version ${n} homepage hero typography` })
+const palette = (n, src, h) => ({ src, w: 284, h, alt: `Version ${n} color palette and type pairing` })
 
 export default {
   slug: 'surf-ai',
@@ -52,13 +34,10 @@ export default {
     { label: 'TOOLS', value: ['Figma', 'Jira'] },
     { label: 'TEAM', value: ['4 devs, 1 PM', '4 designers'] },
   ],
-  // Sidebar list (CaseStudySidebar): one entry per section below, in page
-  // order. Labels are the Figma section eyebrows, shortened; ids match the
-  // sections' ids. Rename or reorder freely.
+  // Sidebar list (CaseStudySidebar): one entry per section, in page order; ids match the sections.
   sidebar: [
     { id: 'overview', label: 'Overview' },
     { id: 'problem', label: 'Problem' },
-    { id: 'research', label: 'Research' },
     { id: 'iteration', label: 'Iteration' },
     { id: 'final-product', label: 'Final Product' },
     { id: 'impact', label: 'Impact & Results' },
@@ -67,11 +46,17 @@ export default {
   sections: [
     {
       id: 'overview',
-      heading: 'Overview',
+      eyebrow: 'OVERVIEW',
+      heading: 'An AI-native financial intelligence platform for crypto institutions.',
+      body: 'Through CodeLab, our team partnered with Surf for a quarter. **I owned branding and the homepage design system.**',
       blocks: [
         {
-          type: 'text',
-          text: 'Surf AI is an AI-native financial intelligence platform for crypto and digital asset institutions. Through CodeLab, our team partnered with Surf for a quarter to redesign its homepage and build an internal SEO dashboard. I worked on branding and the design system for the homepage.',
+          type: 'glance',
+          cards: [
+            { label: 'THE CHALLENGE', text: 'Tone, CTAs and visuals didn’t match an **enterprise-ready product**.' },
+            { label: 'WHAT I DID', text: 'Built the brand + design system over **3 rounds** of feedback with Surf’s marketing lead.' },
+            { label: 'OUTCOME', text: 'Surf adopted V3 as its **official homepage branding**.' },
+          ],
         },
       ],
     },
@@ -79,78 +64,44 @@ export default {
       id: 'problem',
       eyebrow: 'THE PROBLEM',
       heading: 'Surf’s product was enterprise-ready, but its homepage wasn’t.',
+      body: 'A homepage audit showed the inconsistencies added up fast:',
       blocks: [
         {
-          type: 'text',
-          text: 'The tone swung between institutional and casual, four calls to action competed, and the visual system lacked rules. For buyers deciding whether to trust Surf with high-stakes financial data, that inconsistency weakened credibility.',
-        },
-        {
-          type: 'designQuestion',
-          text: 'How might we create a cohesive brand and design system that makes Surf feel trustworthy to institutional buyers, without losing the identity they already had?',
-        },
-      ],
-    },
-    {
-      id: 'research',
-      eyebrow: 'RESEARCH & DISCOVERY',
-      heading: 'The inconsistencies added up fast.',
-      blocks: [
-        { type: 'text', text: 'We started with a **homepage audit** to map out everything that felt off:' },
-        {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: target, title: 'No clear main action.', body: 'Four competing CTAs.' },
-              { color: 'green', icon: type, title: 'Typography and color with no rules.', body: 'Inconsistent typography and color across the page.' },
-            ],
-            [
-              { color: 'green', icon: shield, title: 'Trust signals were buried.', body: 'Security information was hard to find.' },
-              { color: 'pink', icon: access, title: 'Accessibility issues.', body: 'Low-contrast text.' },
-            ],
+          type: 'chips',
+          items: [
+            { icon: target, title: 'No clear main action', sub: '4 competing CTAs' },
+            { icon: type, title: 'No type or color rules', sub: 'Inconsistent across the page' },
+            { icon: shield, title: 'Buried trust signals', sub: 'Security info hard to find' },
+            { icon: access, title: 'Accessibility gaps', sub: 'Low-contrast text' },
           ],
         },
         {
-          type: 'image',
-          src: homepageAudit,
-          w: 1040,
-          h: 423,
-          t: [640, 280],
-          p: [334, 142],
+          type: 'panel',
+          media: { src: homepageAudit, w: 944, h: 384, alt: 'Annotated audit of the original Surf homepage next to competitor homepages' },
           caption: 'Homepage audit and competitive references',
-          alt: 'Annotated audit of the original Surf homepage next to competitor homepages',
         },
+        { type: 'hmw', text: 'Create a cohesive brand that feels trustworthy to institutional buyers, without losing Surf’s identity?' },
       ],
     },
     {
       id: 'iteration',
       eyebrow: 'FEEDBACK & ITERATION',
-      heading: 'Finding the right balance.',
+      heading: 'Three rounds to find the right balance.',
+      body: 'Each version went to Yuta, Surf’s marketing lead, for feedback.',
       blocks: [
         {
-          type: 'text',
-          text: 'I built a system for the logo, typography, color, buttons, cards, testimonials, case studies, navigation, and footer. I iterated three times with feedback from Yuta, Surf’s marketing lead.',
+          type: 'versions',
+          items: [
+            { tag: 'V1', title: 'Using the wave motif', hero: hero(1, v1Hero), palette: palette(1, v1Palette, 242), verdict: 'Too soft & playful' },
+            { tag: 'V2', title: 'Back to the original', hero: hero(2, v2Hero), palette: palette(2, v2Palette, 200), verdict: 'Flat & generic' },
+            { tag: 'V3', title: 'The best of both!', hero: hero(3, v3Hero), palette: palette(3, v3Palette, 287), verdict: 'Shipped ✓', final: true },
+          ],
         },
         {
-          type: 'subheading',
-          title: 'Version 1 · Pulling from the wave',
-          text: 'I used Funnel Sans and Inter paired with a softer pink, teal and purple on navy. Yuta felt the gradients were too soft/playful for institutional buyers, and moved away from Surf’s signature hot pink.',
+          type: 'panel',
+          media: { src: v3Components, w: 944, h: 686, alt: 'Version 3 components in context on the Surf homepage' },
+          caption: 'V3 · Hot pink only for actions, pastels as accents, & Newsreader Italic for emphasis',
         },
-        version(1, v1Palette, 482, 411, [310, 285], [334, 298], v1Hero),
-        components(1, v1Components),
-        {
-          type: 'subheading',
-          title: 'Version 2 · Back to the original',
-          text: 'I instead used Inter, near-black surfaces, the hot pink, and a neutral gray scale. Dark cards let content stand out, but Yuta found the results a bit flat and generic. It lost some of the personality the first version had.',
-        },
-        version(2, v2Palette, 482, 340, [310, 219], [334, 236], v2Hero),
-        components(2, v2Components),
-        {
-          type: 'subheading',
-          title: 'Version 3 · The best of both!',
-          text: 'I decided to use hot pink was just for CTAs and emphasis. The pastels from version one returned as occasional secondary accents, and Newsreader SemiBold Italic gave key words an editorial accent, with Inter handling the rest.',
-        },
-        version(3, v3Palette, 407, 411, [310, 337], [334, 353], v3Hero),
-        components(3, v3Components),
       ],
     },
     {
@@ -159,30 +110,29 @@ export default {
       heading: 'A front door that feels as trustworthy as the product.',
       blocks: [
         {
-          type: 'text',
-          text: 'The new homepage leads with one message and **two focused CTAs** instead of four. Product, proof, and security follow in an order **built around institutional buyers.** Cards, testimonials, and case studies all use the** same components.**',
+          type: 'stats',
+          items: [
+            { big: '1', small: 'clear headline message' },
+            { big: '4 → 2', small: 'intentional CTAs' },
+            { big: '1 system', small: 'shared cards, testimonials, & case studies' },
+          ],
         },
         {
-          type: 'image',
-          src: homepageDemo,
-          video: 'surf-ai/homepage-demo', // Figma video fill 537:1598
-          w: 1040,
-          h: 585,
-          t: [640, 360],
-          p: [334, 188],
-          caption: 'Redesigned homepage',
-          alt: 'The redesigned Surf AI homepage with one headline and two calls to action',
+          type: 'panel',
+          pill: { text: 'Redesigned homepage', color: 'green' },
+          media: {
+            src: homepageDemo,
+            video: 'surf-ai/homepage-demo',
+            w: 944,
+            h: 531,
+            alt: 'The redesigned Surf AI homepage with one headline and two calls to action',
+          },
         },
         {
-          type: 'image',
-          src: designSystem,
-          w: 1040,
-          h: 959,
-          t: [640, 590],
-          p: [334, 308],
-          fit: 'contain',
-          caption: 'Finalized design system components',
-          alt: 'Final Surf AI design system: colors, type, buttons, cards and testimonials',
+          type: 'panel',
+          pill: { text: 'Final design system', color: 'pink' },
+          radius: 12,
+          media: { src: designSystem, w: 944, h: 870, alt: 'Final Surf AI design system: colors, type, buttons, cards and testimonials' },
         },
       ],
     },
@@ -192,20 +142,12 @@ export default {
       heading: 'A brand system Surf can build on.',
       blocks: [
         {
-          type: 'text',
-          text: 'Surf adopted V3 as its** official homepage branding** following handoff. The redesigned homepage is **still in development **at the time of the case study.',
-        },
-        {
-          type: 'image',
-          src: team,
-          w: 740,
-          h: 401,
-          groupWidth: 740,
-          t: [640, 341],
-          p: [334, 181],
-          position: '50% 100%',
+          type: 'impact',
+          label: 'ADOPTED',
+          statement: 'V3 became Surf’s official homepage branding.',
+          note: 'The redesigned homepage is currently in development!',
+          photo: { src: team, w: 540, h: 293, alt: 'The CodeLab team that worked with Surf AI, posing together' },
           caption: 'Thank you to my amazing team!',
-          alt: 'The CodeLab team that worked with Surf AI, posing together',
         },
       ],
     },
@@ -217,21 +159,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            {
-              color: 'green',
-              title: 'Feedback isn’t a step back.',
-              text: 'Yuta’s feedback pushed the system back toward Surf’s identity. The third version kept the  hot pink and brought back the softer accents where they added character.',
-            },
-            {
-              color: 'pink',
-              title: 'Less color, more meaning.',
-              text: 'Saving hot pink for calls to action and emphasis gave it a clear job. Secondary colors could support the design without competing for attention.',
-            },
-            {
-              color: 'green',
-              title: 'Designing for trust.',
-              text: 'Trust depended on more than the palette. Clear actions, visible security signals, and consistent components helped the homepage speak to institutional buyers.',
-            },
+            { title: 'Feedback isn’t a step back.', text: 'Yuta’s notes pulled the system back toward Surf’s identity.' },
+            { title: 'Less color, more meaning.', text: 'Hot pink got one job: actions and emphasis.' },
+            { title: 'Building trust.', text: 'Clear actions, visible security and consistent components did the work.' },
           ],
         },
       ],

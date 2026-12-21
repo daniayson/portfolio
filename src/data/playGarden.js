@@ -56,8 +56,8 @@ export function getSideTile(row, distance) {
 /** Phone: 4 columns, two rows of tiles, the welcome card, two more rows. */
 export const GARDEN_PHONE = {
   cols: 4,
-  top: ['leaves', 'clover', 'codelab', 'hackdavis', 'dwib', 'hobbies', 'clover', 'leaves'],
-  bottom: ['flower', 'sparkle-flower', 'sparkle-flower', 'flower', 'leaves', 'clover', 'clover', 'leaves'],
+  top: ['leaves', 'flower', 'clover', 'sparkle-flower', 'codelab', 'hackdavis', 'dwib', 'hobbies'],
+  bottom: ['clover', 'leaves', 'flower', 'sparkle-flower', 'flower', 'sparkle-flower', 'clover', 'leaves'],
 }
 
 export const WELCOME = {

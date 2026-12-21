@@ -14,6 +14,7 @@ import { IconCardGrid, WideCardList } from './IconCard'
 import Takeaway from './Takeaway'
 import { CampusRecreationSlideshow } from './Slideshow'
 import { CaseStudySidebarWhenWide } from './CaseStudySidebar'
+import { Section, SectionBlock } from './Sections'
 
 /** One content block from a data file. See src/data/caseStudies/README.md for the types. */
 export function Block({ block }) {
@@ -77,11 +78,11 @@ export default function CaseStudy({ study, nextProject }) {
     >
       {study.sidebar?.length > 0 && <CaseStudySidebarWhenWide sections={study.sidebar} />}
       {study.sections.map((s) => (
-        <CaseStudySection key={s.id} id={s.id} eyebrow={s.eyebrow} heading={s.heading}>
+        <Section key={s.id} id={s.id} eyebrow={s.eyebrow} heading={s.heading} body={s.body}>
           {s.blocks.map((b, i) => (
-            <Block key={i} block={b} />
+            <SectionBlock key={i} block={b} />
           ))}
-        </CaseStudySection>
+        </Section>
       ))}
     </CaseStudyTemplate>
   )

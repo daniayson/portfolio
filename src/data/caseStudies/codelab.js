@@ -1,5 +1,5 @@
-// CodeLab Open Source case study (Figma 421:7924). Text is verbatim from Figma; **bold** marks Raleway Bold.
-// Image sizes: w/h at 1440, t = Tablet frame box, p = Phone frame box (when the ratio differs).
+// CodeLab Open Source case study. Sections: Figma "CodeLab Open Source — redesign" (847:4576),
+// text verbatim; **bold** marks Raleway Bold. Media sizes (w, h) are the Figma boxes at 1440.
 import banner from '../../assets/case-studies/codelab/banner.avif'
 import chartBefore from '../../assets/case-studies/codelab/chart-before.avif'
 import chartAfter from '../../assets/case-studies/codelab/chart-after.avif'
@@ -15,16 +15,9 @@ import bars from '../../assets/case-studies/codelab/icons/bars.svg'
 import globe from '../../assets/case-studies/codelab/icons/globe.svg'
 import database from '../../assets/case-studies/codelab/icons/database.svg'
 import trophy from '../../assets/case-studies/codelab/icons/trophy.svg'
-import star from '../../assets/case-studies/codelab/icons/star.svg'
-import alert from '../../assets/case-studies/codelab/icons/alert.svg'
-import emojiSad from '../../assets/case-studies/codelab/icons/emoji-sad.svg'
-import emojiHappy from '../../assets/case-studies/codelab/icons/emoji-happy.svg'
-import smile from '../../assets/case-studies/codelab/icons/smile.svg'
-import cut from '../../assets/case-studies/codelab/icons/cut.svg'
-import palette from '../../assets/case-studies/codelab/icons/palette.svg'
 
 // Final product recordings (Figma video fills), poster = the still.
-const video = (src, name, alt) => ({ src, video: `codelab/${name}`, alt, w: 573, h: 407 })
+const video = (src, name, alt) => ({ src, video: `codelab/${name}`, alt, w: 560, h: 398 })
 
 export default {
   slug: 'codelab',
@@ -40,9 +33,7 @@ export default {
     { label: 'TOOLS', value: ['Figma', 'Notion'] },
     { label: 'TEAM', value: ['4 devs, 1 PM', '2 designers'] },
   ],
-  // Sidebar list (CaseStudySidebar): one entry per section below, in page
-  // order. Labels are the Figma section eyebrows, shortened; ids match the
-  // sections' ids. Rename or reorder freely.
+  // Sidebar list (CaseStudySidebar): one entry per section, in page order; ids match the sections.
   sidebar: [
     { id: 'overview', label: 'Overview' },
     { id: 'problem', label: 'Problem' },
@@ -56,11 +47,17 @@ export default {
   sections: [
     {
       id: 'overview',
-      heading: 'Overview',
+      eyebrow: 'OVERVIEW',
+      heading: 'UC Davis’s project-based designer/developer club.',
+      body: 'I joined Nova OS to design an **open-source contribution dashboard** for Nextgit and Anchor.',
       blocks: [
         {
-          type: 'text',
-          text: 'CodeLab is UC Davis’s **project-based designer/developer club.** I joined Nova OS to design an** open-source contribution dashboard** for Nextgit and Anchor, where members could track contributions, see project activity, and compete on a live leaderboard.',
+          type: 'glance',
+          cards: [
+            { label: 'THE CHALLENGE', text: 'Members couldn’t see their **full impact** or feel recognized.' },
+            { label: 'WHAT I DID', text: 'Designed the **dashboard, leaderboard **and** profiles.**' },
+            { label: 'OUTCOME', text: 'Presented a working dashboard at **CodeLab Demo Day**.' },
+          ],
         },
       ],
     },
@@ -69,14 +66,7 @@ export default {
       eyebrow: 'THE PROBLEM',
       heading: 'Tracking contributions felt invisible.',
       blocks: [
-        {
-          type: 'text',
-          text: 'Members couldn’t see their **full impact** across projects or **feel recognized** for the quality of their contributions.',
-        },
-        {
-          type: 'designQuestion',
-          text: 'How might we design a dashboard that makes contribution data feel engaging and motivating, while staying true to CodeLab’s existing brand?',
-        },
+        { type: 'hmw', text: 'Make contribution data feel engaging and motivating, while staying true to CodeLab’s brand?' },
       ],
     },
     {
@@ -84,35 +74,20 @@ export default {
       eyebrow: 'USER RESEARCH',
       heading: 'No existing tool combined a leaderboard and weighted scoring.',
       blocks: [
-        { type: 'text', text: 'I **researched existing tools** to understand where the gaps were:' },
         {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: bars, title: 'GitHub Insights', body: 'Familiar to users, but only shows raw commit counts, with no weighting, leaderboard, or gamification.' },
-              { color: 'green', icon: globe, title: 'OSSInsight', body: 'Strong visualizations, but it covers all of public GitHub and can’t be scoped to one org or embedded.' },
-            ],
-            [
-              { color: 'green', icon: database, title: 'CNCF DevStats', body: 'Thorough but very information-heavy, requiring Grafana, PostgreSQL, and InfluxDB.' },
-              { color: 'pink', icon: trophy, title: 'Key Takeaway', body: 'None offered an org-scoped leaderboard, weighted scoring, and a prize mechanic.' },
-            ],
+          type: 'chips',
+          items: [
+            { icon: bars, title: 'GitHub Insights', sub: 'Raw commit counts only' },
+            { icon: globe, title: 'OSSInsight', sub: 'Can’t scope to one org' },
+            { icon: database, title: 'CNCF DevStats', sub: 'Heavy, needs 3 databases' },
+            { icon: trophy, title: 'The gap', sub: 'No org leaderboard, weighting or prizes' },
           ],
         },
         {
-          type: 'text',
-          text: 'Members wanted to see their rank and stats, feel recognized, and track progress. A low rank without context could demotivate them, especially if small contributions seemed not to count.',
-        },
-        {
-          type: 'text',
-          text: 'To understand what CodeLab members actually needed, I looked at the platform from the **perspective of a student** actively building on Nextgit or Anchor.',
-        },
-        {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: star, title: 'Core needs', body: 'See their stats and rank, feel recognized, and track progress.' },
-              { color: 'green', icon: alert, title: 'Pain points', body: 'Low visibility, small contributions feeling uncounted, and demotivation from low ranks.' },
-            ],
+          type: 'glance',
+          cards: [
+            { label: 'CORE NEEDS', text: 'See their **stats and rank**, feel recognized, track progress.' },
+            { label: 'PAIN POINTS', text: 'Low visibility, **small contributions uncounted**, low ranks demotivate.' },
           ],
         },
       ],
@@ -123,82 +98,34 @@ export default {
       heading: 'Iterating features to work for devs.',
       blocks: [
         {
-          type: 'text',
-          text: 'The original contribution chart lacked context. Hover details and a legend made contribution types distinguishable and activity useful to PMs and developers. We reworked the homepage around the improved graph.',
-        },
-        {
-          type: 'wideCards',
-          cards: [
+          type: 'compare',
+          gap: 40,
+          cols: [
+            { pill: 'Before', media: { src: chartBefore, w: 372, h: 200, alt: 'Original contribution bar chart with no labels or legend' } },
             {
-              color: 'pink',
-              icon: emojiSad,
-              title: 'Before',
-              imageFirst: true,
-              image: { src: chartBefore, w: 329, h: 177, t: [230, 125], p: [282, 153], alt: 'Original contribution bar chart with no labels or legend' },
-              list: [
-                '**Unclear data**—the graph only showed bars with no context for what each one represented',
-                'No way to **differentiate** between contribution types at a glance',
-              ],
-            },
-            {
-              color: 'green',
-              icon: emojiHappy,
-              title: 'After',
-              image: { src: chartAfter, video: 'codelab/chart-after', w: 416, h: 177, t: [230, 98], p: [282, 120], alt: 'Redesigned contribution chart with a legend and a hover tooltip' },
-              list: [
-                '**Hoverable** interaction',
-                '**Legend** for important activity',
-                'Activity shows something that would be **usable** for PMs and devs',
-              ],
-            },
-            {
-              color: 'pink',
-              icon: emojiSad,
-              title: 'Before',
-              imageFirst: true,
-              image: { src: homeBefore, w: 365, h: 260, t: [230, 164], p: [282, 200], border: true, alt: 'Original homepage project cards using the unlabeled chart' },
-              list: ['Unclear graph issue carried over into the** homepage cards**, since they used the same graph'],
-            },
-            {
-              color: 'green',
-              icon: emojiHappy,
-              title: 'After',
-              image: { src: homeAfter, w: 334, h: 260, t: [230, 179], p: [282, 219], border: true, alt: 'Reworked homepage layout built around the improved chart' },
-              list: ['Reworked the full homepage layout around the** improved graph**'],
+              pill: 'After',
+              media: { src: chartAfter, video: 'codelab/chart-after', w: 470, h: 200, alt: 'Redesigned contribution chart with a legend and a hover tooltip' },
             },
           ],
+          note: 'A **legend and hover details** made contribution types readable for PMs and devs.',
         },
         {
-          type: 'text',
-          text: 'In high fidelity, competing navigation** colors made the data hard to scan**. We simplified the visual treatment so the data could stand out.',
-        },
-        {
-          type: 'images',
-          align: 'center',
-          items: [
-            {
-              src: hifiBefore,
-              w: 510,
-              h: 153,
-              t: [310, 93],
-              p: [334, 100],
-              radius: 14,
-              position: '50% 100%',
-              caption: 'Before · Competing colors',
-              alt: 'High-fidelity dashboard with brightly colored navigation competing with the data',
-            },
-            {
-              src: hifiAfter,
-              w: 510,
-              h: 244,
-              t: [310, 148],
-              p: [334, 160],
-              radius: 14,
-              fit: 'contain',
-              caption: 'After · Simplified dashboard',
-              alt: 'Simplified dashboard with neutral navigation so the charts stand out',
-            },
+          type: 'compare',
+          gap: 32,
+          cols: [
+            { pill: 'Before', media: { src: homeBefore, w: 400, h: 285, alt: 'Original homepage project cards using the unlabeled chart' } },
+            { pill: 'After', media: { src: homeAfter, w: 366, h: 285, alt: 'Reworked homepage layout built around the improved chart' } },
           ],
+          note: 'The homepage was **rebuilt around the improved graph**.',
+        },
+        {
+          type: 'compare',
+          gap: 32,
+          cols: [
+            { pill: 'Before', media: { src: hifiBefore, w: 440, h: 132, alt: 'High-fidelity dashboard with brightly colored navigation competing with the data' } },
+            { pill: 'After', media: { src: hifiAfter, w: 440, h: 211, alt: 'Simplified dashboard with neutral navigation so the charts stand out' } },
+          ],
+          note: 'Competing nav colors were **simplified so the data stands out**.',
         },
       ],
     },
@@ -208,15 +135,12 @@ export default {
       heading: 'User testing showed what worked and what didn’t fit in scope.',
       blocks: [
         {
-          type: 'cards',
-          compact: true,
-          palette: 'deep',
-          rows: [
-            [
-              { color: 'pink', icon: smile, title: 'What testers liked.', body: 'The flow, the leaderboard, navigation, and project linking.' },
-              { color: 'green', icon: cut, title: 'Medals were unclear.', body: 'Users didn’t understand how medals were earned, so the badge system was cut for scope.' },
-              { color: 'pink', icon: palette, title: 'Flat colors.', body: 'Flat colors replaced gradients in favor of white borders.' },
-            ],
+          type: 'chips',
+          numbered: true,
+          items: [
+            { title: 'Testers liked it', sub: 'Flow, leaderboard, nav, project linking' },
+            { title: 'Medals were unclear', sub: 'Badge system cut for scope' },
+            { title: 'Flat colors', sub: 'Gradients swapped for white borders' },
           ],
         },
       ],
@@ -227,52 +151,36 @@ export default {
       heading: 'A dashboard built around one CodeLab hub.',
       blocks: [
         {
-          type: 'finalCards',
-          variant: 'video',
-          cards: [
-            {
-              title: 'HOME PAGE & SEARCH',
-              mediaFirst: true,
-              image: video(finalHome, 'home-search', 'CodeLab dashboard home page with quick stats, project summaries and a leaderboard preview'),
-              text: 'Quick stats, project summaries, and a leaderboard preview **all at a glance**—with **hoverable bar graphs** that break down activity by type and a **search popup** for quickly finding a specific person or project.',
-            },
-            {
-              title: 'LEADERBOARD & PROFILE',
-              image: video(finalLeaderboard, 'leaderboard-profile', 'Leaderboard page with MVPs and a ranked table of contributors'),
-              text: 'MVPs section, a **full ranked table with medals and weighted scores**, and pagination to keep it scannable. Individual profile pages showing rank, PR stats, a GitHub-style activity grid, and medals earned through contributions.',
-            },
-            {
-              title: 'PROJECTS VIEW',
-              mediaFirst: true,
-              image: video(finalProjects, 'projects-view', 'Grid of CodeLab open-source projects with filters'),
-              text: 'A **filterable grid** of all CodeLab open-source projects with individual project pages featuring a sidebar navigation.',
-            },
-          ],
+          type: 'feature',
+          media: video(finalHome, 'home-search', 'CodeLab dashboard home page with quick stats, project summaries and a leaderboard preview'),
+          pill: { text: 'Home & search', color: 'pink' },
+          text: 'Quick stats, project summaries and a leaderboard preview **at a glance**, plus a **search popup**.',
+        },
+        {
+          type: 'feature',
+          mediaFirst: false,
+          media: video(finalLeaderboard, 'leaderboard-profile', 'Leaderboard page with MVPs and a ranked table of contributors'),
+          pill: { text: 'Leaderboard & profile', color: 'green' },
+          text: 'A **ranked table with medals and weighted scores**, and profiles with rank, PR stats and an activity grid.',
+        },
+        {
+          type: 'feature',
+          media: video(finalProjects, 'projects-view', 'Grid of CodeLab open-source projects with filters'),
+          pill: { text: 'Projects view', color: 'pink' },
+          text: 'A **filterable grid** of every CodeLab open-source project.',
         },
       ],
     },
     {
       id: 'showcase',
       eyebrow: 'SHOWCASE',
-      heading: 'Presenting at CodeLab Demo Day',
+      heading: 'Presenting at CodeLab Demo Day.',
       blocks: [
         {
-          type: 'text',
-          text: 'Demo Day was the most rewarding part of the project, and it was fun seeing what other teams were working on!',
-        },
-        {
-          type: 'image',
-          src: team,
-          w: 740,
-          h: 505,
-          t: [640, 435],
-          p: [334, 227],
-          groupWidth: 740,
-          radius: 14,
-          fit: 'contain',
-          captionAlign: 'left',
-          caption: 'Thank you Beckett, Shaarav, Luis, Aseel, Maya, and Chloe for being an amazing team to work with! 🫶',
-          alt: 'The Nova OS team presenting the dashboard at CodeLab Demo Day',
+          type: 'panel',
+          radius: 16,
+          media: { src: team, w: 700, h: 478, alt: 'The Nova OS team presenting the dashboard at CodeLab Demo Day' },
+          caption: 'Thank you to my amazing team! 🫶',
         },
       ],
     },
@@ -284,21 +192,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            {
-              color: 'green',
-              title: 'Design constraints make you more deliberate.',
-              text: 'Raw commit counts couldn’t tell the whole story. Focusing on weighted contributions and one CodeLab hub made it clearer what the dashboard needed to show.',
-            },
-            {
-              color: 'pink',
-              title: 'Developer collaboration changes your designs.',
-              text: 'The activity chart needed to work for developers and PMs. Adding a legend and hover details made it possible to tell contribution types apart.',
-            },
-            {
-              color: 'green',
-              title: 'Scope is a design constraint, too.',
-              text: 'Testing showed that the medals were unclear. A full badge system was outside scope, while clearer borders and simpler color use were changes we could make.',
-            },
+            { title: 'Constraints make you deliberate.', text: 'Weighted contributions showed what commit counts couldn’t.' },
+            { title: 'Developers change your designs.', text: 'A legend and hover details made the chart work for devs and PMs.' },
+            { title: 'Scope is a constraint, too.', text: 'Unclear medals were cut; clearer borders and color made it in.' },
           ],
         },
       ],

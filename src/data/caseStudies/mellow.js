@@ -1,5 +1,5 @@
-// Mellow case study (Figma 421:8100). Text is verbatim from Figma (typos included); **bold** marks Raleway Bold.
-// Image sizes: w/h at 1440, t = Tablet frame box, p = Phone frame box (when the ratio differs).
+// Mellow case study. Sections: Figma "Mellow — redesign" (847:5634), text verbatim;
+// **bold** marks Raleway Bold. Media sizes (w, h) are the Figma boxes at 1440.
 import banner from '../../assets/case-studies/mellow/banner.avif'
 import affinityMap from '../../assets/case-studies/mellow/affinity-map.avif'
 import filterBefore from '../../assets/case-studies/mellow/filter-before.avif'
@@ -12,18 +12,13 @@ import final1 from '../../assets/case-studies/mellow/final-1.avif'
 import final2 from '../../assets/case-studies/mellow/final-2.avif'
 import final3 from '../../assets/case-studies/mellow/final-3.avif'
 import showcase from '../../assets/case-studies/mellow/showcase.avif'
-import userPink from '../../assets/case-studies/mellow/icons/user-pink.svg'
-import userGreen from '../../assets/case-studies/mellow/icons/user-green.svg'
 import alert from '../../assets/case-studies/mellow/icons/alert.svg'
 import calendar from '../../assets/case-studies/mellow/icons/calendar.svg'
 import grid from '../../assets/case-studies/mellow/icons/grid.svg'
 import heart from '../../assets/case-studies/mellow/icons/heart.svg'
-import smile from '../../assets/case-studies/mellow/icons/smile.svg'
-import bulb from '../../assets/case-studies/mellow/icons/bulb.svg'
 
-const phoneShot = (src, caption, alt) => ({ src, caption, alt, w: 245, h: 503, t: [142, 292], p: [157, 323], radius: 14 })
-// Final product recordings (Figma video fills), poster = the still.
-const finalPhone = (src, name, alt) => ({ src, video: `mellow/${name}`, alt, w: 358, h: 727 })
+const pairPhone = (src, alt) => ({ src, w: 200, h: 411, alt })
+const finalPhone = (src, name, alt) => ({ src, video: `mellow/${name}`, alt, w: 280, h: 569 })
 
 export default {
   slug: 'mellow',
@@ -39,9 +34,7 @@ export default {
     { label: 'TOOLS', value: ['Figma', 'Notion'] },
     { label: 'TEAM', value: ['1 design lead', '4 designers'] },
   ],
-  // Sidebar list (CaseStudySidebar): one entry per section below, in page
-  // order. Labels are the Figma section eyebrows, shortened; ids match the
-  // sections' ids. Rename or reorder freely.
+  // Sidebar list (CaseStudySidebar): one entry per section, in page order; ids match the sections.
   sidebar: [
     { id: 'overview', label: 'Overview' },
     { id: 'problem', label: 'Problem' },
@@ -55,11 +48,17 @@ export default {
   sections: [
     {
       id: 'overview',
-      heading: 'Overview',
+      eyebrow: 'OVERVIEW',
+      heading: 'An approachable budgeting app for young adults.',
+      body: 'Built with a team of designers in **Design Interactive’s Spring Cohort**.',
       blocks: [
         {
-          type: 'text',
-          text: 'As part of Design Interactive’s Spring Cohort, I worked with a team of designers to build an** approachable budgeting app** for young adults figuring out finances on their own.',
+          type: 'glance',
+          cards: [
+            { label: 'THE CHALLENGE', text: 'Budgeting tools felt **overwhelming and judgmental**, not reassuring.' },
+            { label: 'WHAT I DID', text: 'Designed the **History page** and shaped the brand and design system.' },
+            { label: 'OUTCOME', text: 'Presented at the **end-of-quarter showcase**.' },
+          ],
         },
       ],
     },
@@ -69,12 +68,8 @@ export default {
       heading: 'Budgeting apps feel overwhelming, not helpful.',
       blocks: [
         {
-          type: 'text',
-          text: 'Young adults said they avoided managing their finances because existing tools felt **overwhelming and judgmental rather than reassuring.**',
-        },
-        {
-          type: 'designQuestion',
-          text: 'How might we help young adults transform financial anxiety into confident financial decisions through engaging goal-setting and budgeting tools?',
+          type: 'hmw',
+          text: 'Help young adults turn financial anxiety into confident decisions through engaging goal-setting and budgeting?',
         },
       ],
     },
@@ -84,59 +79,33 @@ export default {
       heading: 'Nobody had a finance app they actually liked.',
       blocks: [
         {
-          type: 'text',
-          text: 'We looked at YNAB, Monarch, Rocket Money, Chase, and Google spreadsheets—each fell short somewhere.',
-        },
-        {
-          type: 'list',
+          type: 'stats',
           items: [
-            '**YNAB** is well-structured but has a steep learning curve and locks most features behind a subscription',
-            '**Monarch** offers a strong all-in-one dashboard, but has no free tier and inconsistent account syncing',
-            '**Rocket Money** automates tracking well, but hides its cancellation flow and takes a cut of negotiated savings',
-            '**Google Spreadsheet **are flexible and free, but require manual entry with no automation',
+            { big: '50+', small: 'survey responses' },
+            { big: '12', small: 'interviews with students & grads' },
+            { big: '5', small: 'tools compared, incl. YNAB & Monarch' },
           ],
         },
         {
-          type: 'text',
-          text: 'Additionally, we recieved** 50 surveys+ responses **and ran** 12 interviews** with college students and recent grads on how they manage money day to day.',
-        },
-        {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: userPink, title: 'Student #1', body: '"It\'s self monitored, no reminders, you have to stay on top of it yourself."' },
-              { color: 'green', icon: userGreen, title: 'Student #2', body: '"I wish it felt more personalized instead of just showing generic charts."' },
-            ],
+          type: 'quotes',
+          items: [
+            { quote: 'It’s self monitored, no reminders, you have to stay on top of it yourself.', by: 'Student #1' },
+            { quote: 'I wish it felt more personalized instead of just showing generic charts.', by: 'Student #2' },
           ],
         },
         {
-          type: 'image',
-          src: affinityMap,
-          w: 1040,
-          h: 756,
-          t: [640, 465],
-          p: [334, 243],
-          border: true,
+          type: 'panel',
+          media: { src: affinityMap, w: 944, h: 686, alt: 'Affinity map of sticky notes grouping survey and interview findings into themes' },
           caption: 'Affinity map of survey and interview findings',
-          alt: 'Affinity map of sticky notes grouping survey and interview findings into themes',
         },
-        { type: 'text', text: 'After synthesizing interviews and surveys, we grouped findings into four themes:' },
         {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: alert, title: 'Overwhelming and high barrier of entry.', body: 'Finance felt too complex to start, and most people didn’t know where to begin.' },
-              { color: 'green', icon: calendar, title: 'General habits and patterns.', body: 'People began tracking after a first job or moving out, and their spending was mostly reactive.' },
-            ],
-            [
-              { color: 'green', icon: grid, title: 'Gaps in existing tools.', body: 'No app handled reimbursements well, and manual systems got abandoned.' },
-              { color: 'pink', icon: heart, title: 'Emotional relationship with money.', body: 'Manual entry felt tedious, and overspending caused guilt.' },
-            ],
+          type: 'chips',
+          items: [
+            { icon: alert, title: 'Overwhelming to start', sub: 'High barrier of entry' },
+            { icon: calendar, title: 'Reactive habits', sub: 'Tracking starts after a first job' },
+            { icon: grid, title: 'Gaps in tools', sub: 'No good reimbursements' },
+            { icon: heart, title: 'Emotional', sub: 'Manual entry is tedious; guilt' },
           ],
-        },
-        {
-          type: 'text',
-          text: 'There was a **clear gap** in the market. We aimed to design a **automated, visually-driven** budgeting tool built for irregular income, shared expenses, and financial onboarding at a free or low price point.',
         },
       ],
     },
@@ -144,79 +113,32 @@ export default {
       id: 'design-process',
       eyebrow: 'DESIGN PROCESS',
       heading: 'Turning stress-inducing numbers into something approachable.',
+      body: 'I designed the **History page**, which tracks a user’s financial activity.',
       blocks: [
         {
-          type: 'text',
-          text: "Based on our research, I began designing the **History page**, which would track a user's financial activity.\n**Notable features & adjustments made:**",
-        },
-        {
-          type: 'split',
-          mediaFirst: true,
-          gap: 20,
-          media: [
-            phoneShot(filterBefore, 'Filter · Before', 'Original filter sheet with every option selected by default'),
-            phoneShot(filterAfter, 'Filter · After', 'Revised filter sheet matching the profile page layout'),
-          ],
-          content: [
+          type: 'pairs',
+          items: [
             {
-              type: 'list',
-              ordered: true,
-              start: 1,
-              items: [
-                "Adjusted the **filter** to better align with the profile page's layout. During usability testing it was also noted that the interaction felt backwards—users had to initially deselect everything.",
-              ],
+              before: pairPhone(filterBefore, 'Original filter sheet with every category selected'),
+              after: pairPhone(filterAfter, 'Redesigned filter sheet laid out like the profile page'),
+              note: '**Filter** now matches the profile layout, no more deselecting everything first.',
+            },
+            {
+              before: pairPhone(detailBefore, 'Original transaction detail screen'),
+              after: pairPhone(detailAfter, 'Redesigned detail screen showing the transaction’s effect on the budget'),
+              note: '**Detail** screen shows how a transaction affects the budget.',
             },
           ],
         },
         {
-          type: 'split',
-          mediaFirst: false,
-          gap: 20,
-          media: [
-            phoneShot(detailBefore, 'Detail · Before', 'Original transaction detail screen'),
-            phoneShot(detailAfter, 'Detail · After', 'Revised transaction detail screen showing its effect on the budget'),
-          ],
-          content: [
-            {
-              type: 'list',
-              ordered: true,
-              start: 2,
-              items: [
-                'The detail screen displays how the **transaction affects the overall budget**, which better aligned with our HMW statement.',
-              ],
-            },
-          ],
-        },
-        {
-          type: 'split',
-          mediaFirst: true,
-          gap: 30,
-          mediaWidth: 520,
-          media: [
-            {
-              src: branding,
-              w: 520,
-              h: 497,
-              t: [305, 292],
-              p: [334, 320],
-              border: true,
-              alt: 'Mellow brand sheet: flower logo, soft color palette and typography',
-            },
-          ],
-          content: [
-            { type: 'text', text: 'Our branding centered around making finances seem more **approachable**.' },
-            {
-              type: 'list',
-              indent: 'wide',
-              items: [
-                'The **flower logo** ties back to how budgeting "blooms" over time.',
-                'We used **softer colors** to reduce intimidation.',
-                {
-                  text: '**Color** also carried meaning:',
-                  items: ['Green = Budget Covered', 'Yellow = On Track', 'Orange = Over budget/Alert'],
-                },
-              ],
-            },
+          type: 'feature',
+          media: { src: branding, w: 460, h: 440, alt: 'Mellow brand sheet: flower logo, soft color palette and typography' },
+          pill: { text: 'Branding', color: 'pink' },
+          text: 'A **flower logo** for budgets that “bloom” over time, and **softer colors** to reduce intimidation.',
+          swatches: [
+            { color: 'leaf', label: 'Green = Budget covered' },
+            { color: 'sunshine', label: 'Yellow = On track' },
+            { color: 'amber', label: 'Orange = Over budget' },
           ],
         },
       ],
@@ -225,34 +147,26 @@ export default {
       id: 'usability-testing',
       eyebrow: 'USABILITY TESTING',
       heading: 'Testing what actually reduces financial anxiety.',
+      body: 'Two rounds with college-aged participants, at mid and high fidelity.',
       blocks: [
         {
-          type: 'text',
-          text: 'I ran two rounds with college-aged participants, one at mid fidelity and one at high fidelity. Navigation was intuitive, the detail-screen budget bar useful, and the language supportive. Category colors overwhelmed users, and they wanted advice when over budget. I reduced clutter and brought guidance forward.',
-        },
-        {
-          type: 'cards',
-          rows: [
-            [
-              { color: 'pink', icon: smile, compact: true, title: 'What worked', body: 'Navigation, the budget bar, and friendly language.' },
-              { color: 'green', icon: bulb, compact: true, title: 'What needed improvement', body: 'Overwhelming category colors, and a need for over-budget guidance.' },
-            ],
-            [
-              { color: 'green', icon: userGreen, title: 'Student #1', body: '“Felt very informing and not overwhelming."' },
-              { color: 'pink', icon: userPink, title: 'Student #2', body: '"Looks more organized than my bank app."' },
-            ],
+          type: 'glance',
+          cards: [
+            { label: 'WHAT WORKED', text: 'Navigation, the **budget bar**, and friendly language.' },
+            { label: 'WHAT NEEDED WORK', text: '**Overwhelming category colors** and over-budget guidance.' },
           ],
         },
         {
-          type: 'image',
-          src: reducingClutter,
-          w: 1040,
-          h: 600,
-          t: [640, 369],
-          p: [334, 193],
-          radius: 14,
-          caption: 'Reducing visual clutter',
-          alt: 'Before and after History screens: fewer category colors and an over-budget tip',
+          type: 'panel',
+          pill: { text: 'Reducing visual clutter', color: 'green' },
+          media: { src: reducingClutter, w: 944, h: 545, alt: 'Before and after History screens: fewer category colors and an over-budget tip' },
+        },
+        {
+          type: 'quotes',
+          items: [
+            { quote: 'Felt very informing and not overwhelming.', by: 'Student #1' },
+            { quote: 'Looks more organized than my bank app.', by: 'Student #2' },
+          ],
         },
       ],
     },
@@ -262,24 +176,22 @@ export default {
       heading: 'A budget that nudges instead of punishes.',
       blocks: [
         {
-          type: 'finalCards',
-          variant: 'phone',
-          cards: [
+          type: 'phones',
+          items: [
             {
-              title: 'HOME PAGE & SEARCH',
-              image: finalPhone(final1, 'home-search', 'Screen recording of the Mellow home page and search'),
-              text: 'Separate tabs for transactions and deposits, with filters for category, bank account, or date.',
+              media: finalPhone(final1, 'home-search', 'History screen with transaction and deposit tabs and filters'),
+              pill: { text: 'History & search', color: 'pink' },
+              text: 'Separate tabs for transactions and deposits, with filters.',
             },
             {
-              title: 'DETAIL SCREEN',
-              mediaFirst: true,
-              image: finalPhone(final2, 'detail-screen', 'Screen recording of the Mellow detail screen'),
-              text: 'Edit a transaction’s category and see its budget impact and recommendations update.',
+              media: finalPhone(final2, 'detail-screen', 'Transaction detail screen updating the budget as the category changes'),
+              pill: { text: 'Detail screen', color: 'green' },
+              text: 'Edit a category and see the budget impact update.',
             },
             {
-              title: 'OVER-BUDGET STATE',
-              image: finalPhone(final3, 'over-budget', 'Screen recording of the Mellow over-budget state'),
-              text: 'Supportive wording offers a nudge instead of making users feel punished.',
+              media: finalPhone(final3, 'over-budget', 'Over-budget state with a supportive message'),
+              pill: { text: 'Over-budget state', color: 'pink' },
+              text: 'Supportive wording nudges instead of punishing.',
             },
           ],
         },
@@ -288,22 +200,14 @@ export default {
     {
       id: 'showcase',
       eyebrow: 'SHOWCASE',
-      heading: 'Presenting Mellow',
+      heading: 'Presenting Mellow.',
+      body: 'Judges were interested in the app’s future potential and Mellow was well-recieved.',
       blocks: [
         {
-          type: 'text',
-          text: 'We presented Mellow at Design Interactive’s end-of-quarter showcase. The designs were well received, and judges were interested in the app’s future potential.',
-        },
-        {
-          type: 'image',
-          src: showcase,
-          w: 740,
-          h: 555,
-          t: [640, 480],
-          p: [334, 251],
-          groupWidth: 740,
-          caption: 'Design Interactive’s end-of-quarter showcase',
-          alt: 'The Mellow team presenting at the Design Interactive showcase',
+          type: 'panel',
+          radius: 16,
+          media: { src: showcase, w: 700, h: 525, alt: 'The Mellow team presenting at the Design Interactive showcase' },
+          caption: 'Design Interactive’s end-of-quarter showcase!',
         },
       ],
     },
@@ -315,21 +219,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            {
-              color: 'green',
-              title: 'Tone is a design decision.',
-              text: 'The over-budget state needed to guide users without making them feel judged. I revised the wording to offer a next step instead of framing overspending as a failure.',
-            },
-            {
-              color: 'pink',
-              title: 'Color communicates before words do.',
-              text: 'Green meant the budget was covered, yellow meant on track, and orange signaled an alert. Testing also showed that too many category colors made the history harder to scan.',
-            },
-            {
-              color: 'green',
-              title: 'Small structural decisions have a big impact.',
-              text: 'Separating deposits from transactions and simplifying the filter made the History page easier to navigate without changing what it tracked.',
-            },
+            { title: 'Tone is a design decision.', text: 'Over-budget copy offers a next step, not a judgment.' },
+            { title: 'Color speaks before words.', text: 'Green, yellow and orange carry meaning; too many colors hurt scanning.' },
+            { title: 'Small structure, big impact.', text: 'Splitting deposits from transactions made History easier to navigate.' },
           ],
         },
       ],
