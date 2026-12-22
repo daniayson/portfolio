@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import useTilt, { REDUCED_QUERY, toMs } from './useTilt'
 import './TiltFlipCard.css'
 
 /**
@@ -30,17 +31,10 @@ import './TiltFlipCard.css'
 /*
  * Timing comes from CSS variables (tokens.css), so it is tuned in one place:
  *   --flip-duration  a full turn            --flip-ease   its cubic-bezier()
- *   --tilt-lerp      share of the way to the pointer covered per 60 fps frame
- *   --tilt-return    time to ease back to flat after the mouse leaves
+ * The tilt's own settings are in useTilt.js.
  */
-const REST = 0.01 // degrees: closer than this to flat counts as at rest
-const HOVER_SCALE = 1.02
 const IGNORE_MS = 60 // extra clicks this soon after a flip are ignored
-const TILT_QUERY = '(hover: hover) and (pointer: fine)'
-const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
 const DEFAULT_EASE = [0.3, 0.7, 0.2, 1] // fast start, soft landing, no bounce
-
-const canTilt = () => matchMedia(TILT_QUERY).matches && !matchMedia(REDUCED_QUERY).matches
 
 /** CSS cubic-bezier(x1, y1, x2, y2) as a function of time 0..1. */
 function cubicBezier([x1, y1, x2, y2]) {
@@ -67,13 +61,6 @@ function cubicBezier([x1, y1, x2, y2]) {
   }
 }
 
-/** A CSS time ("400ms", "0.2s", "400") in ms. */
-const toMs = (v, fallback) => {
-  const n = parseFloat(v)
-  if (!Number.isFinite(n)) return fallback
-  return /\ds\s*$/.test(v.trim()) && !/ms\s*$/.test(v.trim()) ? n * 1000 : n
-}
-
 const easeCache = new Map()
 /** "cubic-bezier(a, b, c, d)" -> easing function (cached). */
 const toEase = (v) => {
@@ -85,19 +72,12 @@ const toEase = (v) => {
   return easeCache.get(key)
 }
 
-/** The card's motion settings, read from its CSS variables. */
-const readMotion = (el) => {
+/** The flip's settings, read from the card's CSS variables. */
+const readFlip = (el) => {
   const cs = getComputedStyle(el)
-  const get = (name) => cs.getPropertyValue(name)
-  const lerp = Math.min(0.95, Math.max(0.01, parseFloat(get('--tilt-lerp')) || 0.3))
-  const back = toMs(get('--tilt-return'), 200)
   return {
-    max: parseFloat(get('--tilt-max')) || 9,
-    lerp,
-    // Per-frame share on the way back, so that 98% of the tilt is gone after --tilt-return.
-    lerpBack: 1 - Math.pow(0.02, 16.667 / Math.max(16.667, back)),
-    flipMs: toMs(get('--flip-duration'), 400),
-    ease: toEase(get('--flip-ease') || ''),
+    flipMs: toMs(cs.getPropertyValue('--flip-duration'), 400),
+    ease: toEase(cs.getPropertyValue('--flip-ease') || ''),
   }
 }
 
@@ -133,105 +113,13 @@ export default function TiltFlipCard({
   const flipRef = useRef(null)
   // Flip progress (0 front, 1 back), its speed (per ms) and the running tween.
   const f = useRef({ p: 0, v: 0, tween: null, raf: 0, last: 0 })
-  // Tilt state lives in a ref: pointer moves never re-render.
-  const t = useRef({
-    rect: null,
-    max: 9,
-    lerp: 0.3,
-    lerpBack: 0.28,
-    hover: false,
-    target: { x: 0, y: 0, s: 1 },
-    now: { x: 0, y: 0, s: 1 },
-    raf: 0,
-    last: 0,
-    lastFlip: -Infinity,
-    unlisten: null,
-  })
+  const lastFlip = useRef(-Infinity)
+  const tilt = useTilt(rootRef, tiltRef) // leans toward the mouse, on either side
 
   useEffect(() => {
-    const st = t.current
     const fl = f.current
-    return () => {
-      cancelAnimationFrame(st.raf)
-      cancelAnimationFrame(fl.raf)
-      st.unlisten?.()
-    }
+    return () => cancelAnimationFrame(fl.raf)
   }, [])
-
-  const tick = (time) => {
-    const st = t.current
-    const dt = st.last ? Math.min(64, time - st.last) : 16.667
-    st.last = time
-    // Frame-rate independent lerp: the same feel at 60 and 120 Hz.
-    const k = 1 - Math.pow(1 - (st.hover ? st.lerp : st.lerpBack), dt / 16.667)
-    const { now, target } = st
-    now.x += (target.x - now.x) * k
-    now.y += (target.y - now.y) * k
-    now.s += (target.s - now.s) * k
-    const settled =
-      !st.hover && Math.abs(now.x) < REST && Math.abs(now.y) < REST && Math.abs(now.s - 1) < REST / 100
-    const el = tiltRef.current
-    if (!el) return
-    if (settled) {
-      now.x = now.y = 0
-      now.s = 1
-      el.style.transform = ''
-      st.raf = 0
-      st.last = 0
-      return
-    }
-    el.style.transform = `rotateX(${now.x.toFixed(3)}deg) rotateY(${now.y.toFixed(3)}deg) scale(${now.s.toFixed(4)})`
-    st.raf = requestAnimationFrame(tick)
-  }
-
-  const run = () => {
-    const st = t.current
-    if (!st.raf) st.raf = requestAnimationFrame(tick)
-  }
-
-  const measure = () => {
-    // The root never transforms, so its box is the card's resting box.
-    t.current.rect = rootRef.current.getBoundingClientRect()
-  }
-
-  const onPointerEnter = (e) => {
-    if (e.pointerType !== 'mouse' || !canTilt()) return
-    const st = t.current
-    st.hover = true
-    const m = readMotion(rootRef.current)
-    st.max = m.max
-    st.lerp = m.lerp
-    st.lerpBack = m.lerpBack
-    measure()
-    // Keep the cached box right while the page scrolls or resizes under the mouse.
-    window.addEventListener('scroll', measure, { passive: true, capture: true })
-    window.addEventListener('resize', measure, { passive: true })
-    st.unlisten = () => {
-      window.removeEventListener('scroll', measure, { capture: true })
-      window.removeEventListener('resize', measure)
-    }
-    onPointerMove(e)
-  }
-
-  const onPointerMove = (e) => {
-    const st = t.current
-    if (!st.hover || !st.rect) return
-    const { left, top, width, height } = st.rect
-    const x = Math.min(0.5, Math.max(-0.5, (e.clientX - left) / width - 0.5))
-    const y = Math.min(0.5, Math.max(-0.5, (e.clientY - top) / height - 0.5))
-    st.target = { x: -y * 2 * st.max, y: x * 2 * st.max, s: HOVER_SCALE }
-    run()
-  }
-
-  const onPointerLeave = () => {
-    const st = t.current
-    if (!st.hover) return
-    st.hover = false
-    st.unlisten?.()
-    st.unlisten = null
-    st.target = { x: 0, y: 0, s: 1 }
-    run()
-  }
 
   const writeFlip = (p) => flipRef.current?.style.setProperty('--tfc-flip', p.toFixed(4))
 
@@ -268,7 +156,7 @@ export default function TiltFlipCard({
       writeFlip(target)
       return
     }
-    const { flipMs, ease } = readMotion(rootRef.current)
+    const { flipMs, ease } = readFlip(rootRef.current)
     const dur = flipMs * Math.max(0.4, Math.abs(target - fl.p))
     const start = performance.now()
     let m0 = null // null: from rest, follow --flip-ease
@@ -284,10 +172,9 @@ export default function TiltFlipCard({
   }
 
   const toggle = () => {
-    const st = t.current
     const time = performance.now()
-    if (time - st.lastFlip < IGNORE_MS) return
-    st.lastFlip = time
+    if (time - lastFlip.current < IGNORE_MS) return
+    lastFlip.current = time
     const next = !flippedRef.current
     flippedRef.current = next
     setFlipped(next)
@@ -326,9 +213,7 @@ export default function TiltFlipCard({
       data-cursor="grow"
       className={`tfc tfc--${axis} ${flipped ? 'is-flipped' : ''} ${className}`}
       style={{ '--tfc-w': designWidth, '--tfc-ratio': ratio ?? 'auto', ...style }}
-      onPointerEnter={onPointerEnter}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
+      {...tilt}
       onClick={onClick}
       onKeyDown={onKeyDown}
       onKeyUp={onKeyUp}

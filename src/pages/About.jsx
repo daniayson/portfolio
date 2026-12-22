@@ -4,8 +4,10 @@ import { useRef } from 'react'
 import Headshot from '../components/about/Headshot'
 import useIntroClearance from '../components/about/useIntroClearance'
 import PhotoCard from '../components/about/PhotoCard'
+import Favorites from '../components/about/Favorites'
 import { LeftAboutBlocks, RightAboutBlocks, AboutSingleBlock } from '../components/blocks/DecorBlocks'
 import { intro, cardsSection, palette } from '../data/about'
+import { favorites } from '../data/favorites'
 import leafSmall from '../assets/about/leaf-small.svg'
 import leafTall from '../assets/about/leaf-tall.svg'
 import './About.css'
@@ -35,7 +37,7 @@ function Leaf({ tall = false }) {
 
 /**
  * About (Figma 342:6317, Tablet 729:2929, Phone 729:3141): introduction with
- * headshot, the flip cards, and the colour palette.
+ * headshot, the flip cards, the favorites carousel, and the colour palette.
  */
 export default function About() {
   const introRef = useRef(null)
@@ -85,6 +87,8 @@ export default function About() {
             </div>
           </div>
         </section>
+
+        <Favorites {...favorites} />
 
         <section className="about-palette" aria-label="Color palette">
           <div className="about-palette__swatches" aria-hidden="true">

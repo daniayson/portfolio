@@ -1,0 +1,260 @@
+/*
+ * "some of my favorite..." (Figma "Favorites" 905:6322: Laptop 1440, Tablet
+ * 768, Phone 390). Fluid sizes as in About.css.
+ *
+ *   under 1140  the cards scroll sideways; the arrows sit on the screen's edges
+ *   1140 and up every card fits; the arrows sit in the margins beside them
+ */
+.favorites {
+  --fav-pad: calc(28px + 36 * var(--pp)); /* 28 / 64 */
+  --fav-air: 28px; /* room above and below the covers for the tilt and shadow */
+  --fav-title-lh: var(--text-h1-lh);
+  --fav-arrow: calc(40px + 8 * var(--pp)); /* 40 / 48 */
+  padding:
+    calc(56px + 16 * var(--pp) + 37 * var(--pt)) /* 56 / 72 / 109 */
+    0
+    calc(32px + 4 * var(--pp) + 4 * var(--pt) - 16px); /* 32 / 36 / 40, less what --fav-air adds */
+}
+
+.favorites__title,
+.favorites__category {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(32px + 6 * var(--pp) + 7 * var(--pt)); /* 32 / 38 / 45 */
+  line-height: var(--fav-title-lh);
+  text-align: center;
+}
+
+.favorites__title {
+  margin-bottom: 4px;
+  color: var(--color-ink-cocoa);
+}
+
+/* ---- Slides: stacked in one cell, side by side by --offset ---- */
+.favorites__stage {
+  position: relative;
+}
+
+.favorites__viewport {
+  display: grid;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.favorites__slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transform: translateX(calc(var(--offset) * 100%));
+}
+
+/* Only the slides coming in and going out move; the third jumps round unseen. */
+.favorites__slide.is-moving {
+  transition: transform 0.5s var(--ease-nav);
+}
+
+.favorites__row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(18px + 6 * var(--pp)); /* 18 / 24 */
+  margin: 0;
+  padding: var(--fav-air) var(--fav-pad);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--fav-pad);
+  scrollbar-width: none;
+}
+
+.favorites__row::-webkit-scrollbar {
+  display: none;
+}
+
+.favorites__card {
+  flex: none;
+  width: var(--cover-w);
+  rotate: var(--tilt);
+  scroll-snap-align: start;
+}
+
+.favorites__name,
+.favorites__artist {
+  margin: 0;
+  padding-left: 4px;
+  font-family: var(--font-sans);
+}
+
+.favorites__name {
+  margin-top: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink-cocoa);
+}
+
+.favorites__artist {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-ink-secondary);
+}
+
+/* ---- Arrows: level with the middle of the covers ---- */
+.favorites__arrow {
+  position: absolute;
+  top: calc(var(--fav-title-lh) + var(--fav-air) + 130px - var(--fav-arrow) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--fav-arrow);
+  height: var(--fav-arrow);
+  padding: 0;
+  border: 1.5px solid var(--color-border-sand);
+  border-radius: 50%;
+  background: var(--color-surface-card);
+  color: var(--color-ink-cocoa);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    scale 0.2s var(--ease-nav);
+}
+
+.favorites__arrow--prev {
+  left: var(--fav-arrow-x, 8px);
+}
+
+.favorites__arrow--next {
+  right: var(--fav-arrow-x, 8px);
+}
+
+.favorites__arrow:active {
+  scale: 0.94;
+}
+
+.favorites__arrow:focus-visible {
+  outline: 3px solid var(--color-green-moss);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .favorites__arrow:hover {
+    background: var(--color-surface-warm-cream);
+  }
+}
+
+@container page (min-width: 1140px) {
+  .favorites {
+    --fav-row: min(1040px, 100cqw - 144px);
+    --fav-arrow-x: max(8px, (100cqw - var(--fav-row)) / 2 - 80px); /* 32px outside the cards */
+  }
+
+  .favorites__viewport {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .favorites__row {
+    justify-content: space-between;
+    gap: 0;
+    width: var(--fav-row);
+    margin-inline: auto;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
+
+/* ---- Cover: tilt (useTilt.js, same settings as the flip cards) ---- */
+.fav-cover {
+  --tilt-max: 9;
+  perspective: calc(var(--cover-w) * 1000 / 310); /* the flip cards': 1000 for a card 310 wide */
+}
+
+.fav-cover__tilt {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(110 80 55 / 0.16);
+}
+
+.fav-cover__tilt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Shine ----
+   glare   a soft light under the mouse, moving as the cover tilts
+   streak  two crisp diagonal bands (like the Play tiles') that sweep across
+           once each time the mouse comes in */
+.fav-cover__glare,
+.fav-cover__streak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fav-cover__glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 30%),
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.12) 38%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.fav-cover__streak {
+  left: -100%;
+  width: 300%;
+  background: linear-gradient(
+    115deg,
+    transparent 43%,
+    rgb(255 255 255 / 0.55) 45%,
+    rgb(255 255 255 / 0.55) 51%,
+    transparent 53%,
+    transparent 54%,
+    rgb(255 255 255 / 0.4) 55%,
+    rgb(255 255 255 / 0.4) 56%,
+    transparent 57%
+  );
+  transform: translateX(-50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fav-cover:hover .fav-cover__glare {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fav-cover:hover .fav-cover__streak {
+    animation: fav-streak var(--shine-duration) var(--ease-in-out);
+  }
+}
+
+@keyframes fav-streak {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.favorites__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorites__slide.is-moving {
+    transition: none;
+  }
+}
