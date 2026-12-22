@@ -14,7 +14,49 @@
   /* Room for the floating bar, which sits --nav-gap-float lower than the host's
      own height. iOS Safari clips a fixed element's layer to its box, which cut
      off the bottom of the floating bar on phones. Clicks still pass through. */
-  padding-bottom: calc(var(--nav-gap-float) + 4px);
+  --nav-blur-tail: 40px; /* how far the blur behind the bar fades out below it */
+  padding-bottom: calc(var(--nav-gap-float) + var(--nav-blur-tail));
+}
+
+/*
+ * Blurs the page behind the floating bar: a strip across the top of the window,
+ * under the (solid) bar, fading out just below it. Comes and goes with the
+ * floating bar; off at the top of the page. Sits after the bar in the DOM so the
+ * bar's state can drive it.
+ */
+.navbar-blur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: calc(var(--nav-height) + var(--nav-gap-float) + var(--nav-blur-tail));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nav-blur-tail)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--nav-blur-tail)), transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-nav-fade) var(--ease-nav),
+    visibility 0s var(--dur-nav-fade);
+}
+
+.navbar[data-nav='floating'] + .navbar-blur {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.navbar[data-instant] + .navbar-blur {
+  transition: none;
+}
+
+@container page (max-width: 767.98px) {
+  .navbar-blur {
+    height: calc(var(--nav-height-mobile) + var(--nav-gap-float) + var(--nav-blur-tail));
+  }
 }
 
 /* The page keeps the bar's height free (where the bar used to sit). */
@@ -46,12 +88,12 @@
   --nav-gap: var(--nav-gap-float);
   --nav-r: 0px;
   position: relative;
-  isolation: isolate; /* keeps the background layer (::before) inside the bar */
   box-sizing: border-box;
   width: 100%;
   height: var(--nav-height);
   margin-inline: auto;
   padding: 0 calc(var(--nav-pad-x) - var(--bw));
+  background: var(--nav-bg);
   border: var(--bw) solid transparent;
   border-bottom-color: var(--color-border-sand);
   border-radius: var(--nav-r);
@@ -72,34 +114,6 @@
   border-color: var(--color-border-sand);
 }
 
-/*
- * The bar's background, on its own layer behind the content. Top: solid cream.
- * Floating: see-through cream over a blur of the page behind it. Solid again
- * while the phone menu is open, so the bar and the menu read as one piece.
- * (On a layer, not the bar itself, so the bar never becomes the "page" that
- * things inside it blur.) The paper texture is added in styles/paper.css.
- */
-.navbar::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--bw));
-  z-index: -1;
-  background-color: var(--nav-bg);
-  border-radius: inherit;
-  transition:
-    background-color var(--dur-nav-morph) var(--ease-nav),
-    -webkit-backdrop-filter var(--dur-nav-morph) var(--ease-nav),
-    backdrop-filter var(--dur-nav-morph) var(--ease-nav);
-}
-
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .navbar:is([data-nav='floating'], [data-nav='hidden']):not(.navbar--open)::before {
-    background-color: color-mix(in srgb, var(--nav-bg) 80%, transparent);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-}
-
 /* Fade out and rise 10px over 0.3s; visibility flips only after the fade,
    which takes the links out of the tab order. */
 .navbar[data-nav='hidden'] {
@@ -114,7 +128,6 @@
 }
 
 .navbar[data-instant],
-.navbar[data-instant]::before,
 .navbar[data-instant] .navbar__menu {
   transition: none;
 }
@@ -231,7 +244,7 @@ html.is-nav-open .site-nav {
 
 @media (prefers-reduced-motion: reduce) {
   .navbar,
-  .navbar::before,
+  .navbar-blur,
   .navbar__menu:not([hidden]) {
     transition: none !important;
   }

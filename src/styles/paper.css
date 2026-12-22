@@ -22,7 +22,7 @@
 }
 
 :root body,
-:root .navbar::before,
+:root .navbar,
 :root .navbar .navbar__menu,
 :root .footer,
 :root .projects,

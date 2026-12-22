@@ -215,7 +215,15 @@ export default function NavBar({ active, className = '', style }) {
     <>
       {/* Holds the bar's place in the page, so content never moves under it. */}
       <div className="navbar-spacer" aria-hidden="true" />
-      {host && createPortal(bar, host)}
+      {host &&
+        createPortal(
+          <>
+            {bar}
+            {/* Blurs the page behind the floating bar (NavBar.css). */}
+            <div className="navbar-blur" aria-hidden="true" />
+          </>,
+          host,
+        )}
     </>
   )
 }
