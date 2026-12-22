@@ -11,6 +11,10 @@
   container-name: page;
   overflow-x: clip;
   pointer-events: none;
+  /* Room for the floating bar, which sits --nav-gap-float lower than the host's
+     own height. iOS Safari clips a fixed element's layer to its box, which cut
+     off the bottom of the floating bar on phones. Clicks still pass through. */
+  padding-bottom: calc(var(--nav-gap-float) + 4px);
 }
 
 /* The page keeps the bar's height free (where the bar used to sit). */
