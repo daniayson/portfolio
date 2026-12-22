@@ -13,7 +13,7 @@ import { crc32, deflateSync } from 'node:zlib'
 
 const N = 640 // drawn at 320 CSS px: crisp on retina screens
 const SHEETS = {
-  art: { strength: 0.022, step: 2 }, // Home, Play, loading, popups
+  art: { strength: 0.012, step: 1 }, // Home, Play, loading, popups
   text: { strength: 0.01, step: 1 }, // case studies, About
 }
 const SHADOW = [112, 82, 48]
