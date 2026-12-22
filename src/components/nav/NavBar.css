@@ -46,12 +46,12 @@
   --nav-gap: var(--nav-gap-float);
   --nav-r: 0px;
   position: relative;
+  isolation: isolate; /* keeps the background layer (::before) inside the bar */
   box-sizing: border-box;
   width: 100%;
   height: var(--nav-height);
   margin-inline: auto;
   padding: 0 calc(var(--nav-pad-x) - var(--bw));
-  background: var(--nav-bg);
   border: var(--bw) solid transparent;
   border-bottom-color: var(--color-border-sand);
   border-radius: var(--nav-r);
@@ -72,6 +72,34 @@
   border-color: var(--color-border-sand);
 }
 
+/*
+ * The bar's background, on its own layer behind the content. Top: solid cream.
+ * Floating: see-through cream over a blur of the page behind it. Solid again
+ * while the phone menu is open, so the bar and the menu read as one piece.
+ * (On a layer, not the bar itself, so the bar never becomes the "page" that
+ * things inside it blur.) The paper texture is added in styles/paper.css.
+ */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--bw));
+  z-index: -1;
+  background-color: var(--nav-bg);
+  border-radius: inherit;
+  transition:
+    background-color var(--dur-nav-morph) var(--ease-nav),
+    -webkit-backdrop-filter var(--dur-nav-morph) var(--ease-nav),
+    backdrop-filter var(--dur-nav-morph) var(--ease-nav);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .navbar:is([data-nav='floating'], [data-nav='hidden']):not(.navbar--open)::before {
+    background-color: color-mix(in srgb, var(--nav-bg) 80%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
 /* Fade out and rise 10px over 0.3s; visibility flips only after the fade,
    which takes the links out of the tab order. */
 .navbar[data-nav='hidden'] {
@@ -86,6 +114,7 @@
 }
 
 .navbar[data-instant],
+.navbar[data-instant]::before,
 .navbar[data-instant] .navbar__menu {
   transition: none;
 }
@@ -202,6 +231,7 @@ html.is-nav-open .site-nav {
 
 @media (prefers-reduced-motion: reduce) {
   .navbar,
+  .navbar::before,
   .navbar__menu:not([hidden]) {
     transition: none !important;
   }
