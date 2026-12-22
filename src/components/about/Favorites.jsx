@@ -6,7 +6,7 @@ const DRAG_PX = 60 // a mouse drag this long changes the category
 const WHEEL_PX = 24 // a sideways trackpad swipe this strong does too
 const WHEEL_QUIET_MS = 140 // ...once per swipe: wait for its momentum to end
 
-/** A cover that leans toward the mouse like the flip cards, with a shine. */
+/** A cover that leans toward the mouse like the flip cards, with a soft light under it. */
 function FavoriteCover({ src, alt, width, height, eager }) {
   const rootRef = useRef(null)
   const tiltRef = useRef(null)
@@ -16,7 +16,6 @@ function FavoriteCover({ src, alt, width, height, eager }) {
       <div ref={tiltRef} className="fav-cover__tilt">
         <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
         <span className="fav-cover__glare" aria-hidden="true" />
-        <span className="fav-cover__streak" aria-hidden="true" />
       </div>
     </div>
   )

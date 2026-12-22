@@ -8,7 +8,8 @@
 .favorites {
   --fav-pad: calc(28px + 36 * var(--pp)); /* 28 / 64 */
   --fav-air: 28px; /* room above and below the covers for the tilt and shadow */
-  --fav-title-lh: var(--text-h1-lh);
+  --fav-cat: calc(26px + 5 * var(--pp) + 5 * var(--pt)); /* category name: 26 / 31 / 36 */
+  --fav-cat-lh: calc(var(--fav-cat) * 1.25);
   --fav-arrow: calc(40px + 8 * var(--pp)); /* 40 / 48 */
   padding:
     calc(56px + 16 * var(--pp) + 37 * var(--pt)) /* 56 / 72 / 109 */
@@ -22,13 +23,18 @@
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: calc(32px + 6 * var(--pp) + 7 * var(--pt)); /* 32 / 38 / 45 */
-  line-height: var(--fav-title-lh);
+  line-height: var(--text-h1-lh);
   text-align: center;
 }
 
 .favorites__title {
-  margin-bottom: 4px;
+  margin-bottom: calc(10px + 2 * var(--pp) + 4 * var(--pt)); /* 10 / 12 / 16 */
   color: var(--color-ink-cocoa);
+}
+
+.favorites__category {
+  font-size: var(--fav-cat);
+  line-height: var(--fav-cat-lh);
 }
 
 /* ---- Slides: stacked in one cell, side by side by --offset ---- */
@@ -103,7 +109,7 @@
 /* ---- Arrows: level with the middle of the covers ---- */
 .favorites__arrow {
   position: absolute;
-  top: calc(var(--fav-title-lh) + var(--fav-air) + 130px - var(--fav-arrow) / 2);
+  top: calc(var(--fav-cat-lh) + var(--fav-air) + 130px - var(--fav-arrow) / 2);
   display: grid;
   place-items: center;
   width: var(--fav-arrow);
@@ -184,18 +190,11 @@
   object-fit: cover;
 }
 
-/* ---- Shine ----
-   glare   a soft light under the mouse, moving as the cover tilts
-   streak  two crisp diagonal bands (like the Play tiles') that sweep across
-           once each time the mouse comes in */
-.fav-cover__glare,
-.fav-cover__streak {
+/* ---- Shine: a soft light under the mouse, moving as the cover tilts ---- */
+.fav-cover__glare {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.fav-cover__glare {
   background: radial-gradient(
     circle at var(--glare-x, 50%) var(--glare-y, 30%),
     rgb(255 255 255 / 0.42),
@@ -206,41 +205,9 @@
   transition: opacity 0.25s var(--ease-out);
 }
 
-.fav-cover__streak {
-  left: -100%;
-  width: 300%;
-  background: linear-gradient(
-    115deg,
-    transparent 43%,
-    rgb(255 255 255 / 0.55) 45%,
-    rgb(255 255 255 / 0.55) 51%,
-    transparent 53%,
-    transparent 54%,
-    rgb(255 255 255 / 0.4) 55%,
-    rgb(255 255 255 / 0.4) 56%,
-    transparent 57%
-  );
-  transform: translateX(-50%);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .fav-cover:hover .fav-cover__glare {
     opacity: 1;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .fav-cover:hover .fav-cover__streak {
-    animation: fav-streak var(--shine-duration) var(--ease-in-out);
-  }
-}
-
-@keyframes fav-streak {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(50%);
   }
 }
 
