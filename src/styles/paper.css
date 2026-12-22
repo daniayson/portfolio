@@ -1,0 +1,93 @@
+/*
+ * Paper texture on the whole site (images drawn by scripts/paper.mjs).
+ *
+ *   --paper-art    Home, Play, the loading screens and popups
+ *   --paper-text   fainter: case studies and About, where people read
+ *
+ * It sits on each surface's background, under the text, so photos and
+ * project images always stay clean. Only the hero and the Play garden have it
+ * over the artwork too, so the hill, blocks and tiles look printed on paper.
+ *
+ * ":root" in front makes these win over each component's own `background`.
+ */
+:root {
+  --paper-art: url('../assets/paper/paper-art.png');
+  --paper-text: url('../assets/paper/paper-text.png');
+  --paper-size: 320px 320px;
+  --paper: var(--paper-art);
+}
+
+:root:is([data-page='about'], [data-page='work']) {
+  --paper: var(--paper-text);
+}
+
+:root body,
+:root .navbar,
+:root .navbar .navbar__menu,
+:root .footer,
+:root .projects,
+:root .about,
+:root .about-cards,
+:root .photo-card__face,
+:root .case-study {
+  background-image: var(--paper);
+  background-size: var(--paper-size);
+}
+
+/* Over the artwork. Clicks pass through (planting sprouts, opening tiles). */
+.garden {
+  position: relative;
+}
+
+.hero::after,
+.garden::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--paper-art) 0 0 / var(--paper-size);
+  pointer-events: none;
+}
+
+/* Above the garden's layer, so it has its own. */
+:root .garden__welcome {
+  background-image: var(--paper-text);
+  background-size: var(--paper-size);
+}
+
+/* Loading screen: the sheet and its three tiles. */
+:root .loader__wipe {
+  background-image: var(--paper-art);
+  background-size: var(--paper-size);
+}
+
+.loader__tile .icon-tile__bg {
+  position: relative;
+}
+
+.loader__tile .icon-tile__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--paper-art) 0 0 / var(--paper-size);
+}
+
+/* Page change: over the sprout as well, fading in and out with the cover. */
+.page-transition::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper-art) 0 0 / var(--paper-size);
+  animation:
+    pt-fade-in var(--pt-cover-in-dur) var(--pt-cover-in-ease) both,
+    pt-fade-out var(--pt-cover-out-dur) var(--pt-cover-out-ease) var(--pt-cover-out-delay) forwards;
+}
+
+/* Play popups: the card, its cream panel and the close button; never the images. */
+:root .popup__card,
+:root .popup__overview,
+:root .popup__close {
+  background-image: var(--paper-art);
+  background-size: var(--paper-size);
+}
