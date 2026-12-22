@@ -13,7 +13,7 @@
   --sb-muted: color-mix(in srgb, var(--color-ink-cocoa) 85%, var(--color-surface-canvas)); /* 4.9:1 on the canvas */
 
   position: fixed;
-  z-index: calc(var(--z-nav, 100) - 1);
+  z-index: calc(var(--z-nav, 100) + 1); /* above the blur behind the nav (.navbar-blur), so the links stay sharp */
   top: calc(var(--nav-height) + 40px);
   bottom: 40px;
   left: var(--sb-left);
