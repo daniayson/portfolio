@@ -162,6 +162,13 @@
   top: calc(63 * var(--u));
 }
 
+/* While the name block turns (useFlipLift), the blocks standing on it hover
+   out of its way: up quickly, then down on their usual ease once it's flat. */
+.hero__name.is-turning .block-group__lift {
+  transform: translateY(calc(-24 * var(--bu, 1px)));
+  transition: transform 160ms var(--ease-out);
+}
+
 .hero__headline {
   display: flex;
   flex-direction: column;

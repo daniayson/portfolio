@@ -4,6 +4,7 @@ import Footer from '../components/footer/Footer'
 import ProjectCard from '../components/project/ProjectCard'
 import { ColorBlock, CreativityBlock, NameBlock } from '../components/blocks/FlipBlock'
 import { LeftHeroBlocks, NameBlocks, RightHeroBlocks } from '../components/blocks/DecorBlocks'
+import useFlipLift from '../components/blocks/useFlipLift'
 import { projects } from '../data/projects'
 import { caseStudyPath } from '../data/links'
 import HeroGlow from '../components/hero/HeroGlow'
@@ -151,6 +152,8 @@ function Hero({ arrive }) {
   const intro = useHeroIntro(arrive)
   const workInView = useWorkInView()
   const { gardenRef, onPlant } = usePlanting()
+  const nameRef = useRef(null)
+  useFlipLift(nameRef) // the blocks on the name block hover while it turns
   return (
     <section className={`hero ${intro.className}`} style={intro.style}>
       <div className="hero__scenery" aria-hidden="true">
@@ -176,7 +179,7 @@ function Hero({ arrive }) {
       <LeftHeroBlocks className="hero__blocks hero__blocks--left" />
 
       <div className="hero__text">
-        <div className="hero__name">
+        <div ref={nameRef} className="hero__name">
           <NameBlocks className="hero__name-blocks" />
           <NameBlock className="hero__name-block" />
         </div>
