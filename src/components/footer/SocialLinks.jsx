@@ -1,4 +1,5 @@
 import { EMAIL_URL, LINKEDIN_URL } from '../../data/links'
+import { paperMask } from '../paper/PaperImg'
 import linkedinGlyph from '../../assets/figma/linkedin-glyph.svg'
 import emailPink from '../../assets/figma/email-pink.svg'
 import emailGreen from '../../assets/figma/email-green.svg'
@@ -8,7 +9,7 @@ import './SocialLinks.css'
 export function EmailLink() {
   return (
     <a className="social-link social-link--email" data-cursor="grow" href={EMAIL_URL} aria-label="Email Danica">
-      <span className="social-link__email">
+      <span className="social-link__email paper-over" style={paperMask(emailPink)}>
         <img className="social-link__email-default" src={emailPink} alt="" />
         <img className="social-link__email-hover" src={emailGreen} alt="" />
       </span>

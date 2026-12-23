@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import Headshot from '../components/about/Headshot'
 import useIntroClearance from '../components/about/useIntroClearance'
 import PhotoCard from '../components/about/PhotoCard'
+import PaperImg from '../components/paper/PaperImg'
 import Favorites from '../components/about/Favorites'
 import { LeftAboutBlocks, RightAboutBlocks, AboutSingleBlock } from '../components/blocks/DecorBlocks'
 import { intro, cardsSection, palette } from '../data/about'
@@ -24,10 +25,9 @@ function Rich({ pieces }) {
 /** Figma "Leaf alignment" (108.725 wide; 47 or 109 tall), sized by --bu. */
 function Leaf({ tall = false }) {
   return (
-    <img
+    <PaperImg
       className="about-leaf"
       src={tall ? leafTall : leafSmall}
-      alt=""
       width="108.725"
       height={tall ? 109 : 47}
       style={{ '--h': tall ? 109 : 47 }}
@@ -93,7 +93,7 @@ export default function About() {
         <section className="about-palette" aria-label="Color palette">
           <div className="about-palette__swatches" aria-hidden="true">
             {palette.swatches.map((c) => (
-              <span key={c} className="about-palette__swatch" style={{ background: c }} />
+              <span key={c} className="about-palette__swatch" style={{ backgroundColor: c }} />
             ))}
           </div>
           <ul className="about-palette__colors">
@@ -102,7 +102,7 @@ export default function About() {
                 {/* Decorative: the square box takes the hover (gaps between petals
                     count), the shape inside tilts and shrinks. */}
                 <span className="about-palette__icon" style={{ '--tilt': c.tilt }} aria-hidden="true">
-                  <img className="about-palette__shape" src={c.icon} alt="" width="90" height="90" draggable="false" />
+                  <PaperImg className="about-palette__shape" src={c.icon} width="90" height="90" draggable="false" />
                 </span>
                 <h3 className="about-palette__name" style={{ color: c.color }}>
                   {c.name}

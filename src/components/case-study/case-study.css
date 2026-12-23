@@ -808,10 +808,6 @@
   cursor: pointer;
 }
 
-.takeaway__title > img:first-child {
-  flex: none;
-}
-
 .takeaway__label {
   flex: 1;
   margin-right: 2px;

@@ -7,6 +7,7 @@ import pinkIconOpen from '../../assets/figma/takeaway-pink-icon-open.svg'
 import pinkIconClosed from '../../assets/figma/takeaway-pink-icon-closed.svg'
 import pinkChevronOpen from '../../assets/figma/takeaway-pink-chevron-open.svg'
 import pinkChevronClosed from '../../assets/figma/takeaway-pink-chevron-closed.svg'
+import PaperImg from '../paper/PaperImg'
 import './case-study.css'
 
 const ICONS = {
@@ -37,7 +38,7 @@ export default function Takeaway({ title, children, color = 'green', defaultOpen
           aria-controls={panelId}
           onClick={() => setOpen((o) => !o)}
         >
-          <img src={open ? icons.open : icons.closed} width="46" height="46" alt="" />
+          <PaperImg src={open ? icons.open : icons.closed} width="46" height="46" />
           <span className="takeaway__label">{title}</span>
           <img
             className="takeaway__chevron"

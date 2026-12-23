@@ -5,8 +5,9 @@
  *   --paper-text   fainter: case studies and About, where people read
  *
  * It sits on each surface's background, under the text, so photos and
- * project images always stay clean. Only the hero and the Play garden have it
- * over the artwork too, so the hill, blocks and tiles look printed on paper.
+ * project images always stay clean. The hero and the Play garden have it over
+ * all their artwork; everywhere else each decor block and drawn SVG carries its
+ * own (--paper-shape, at the end), so it moves with them.
  *
  * ":root" in front makes these win over each component's own `background`.
  */
@@ -90,4 +91,64 @@
 :root .popup__close {
   background-image: var(--paper-art);
   background-size: var(--paper-size);
+}
+
+/*
+ * Decor blocks and drawn SVGs. --paper-shape is off where a sheet already
+ * covers the artwork, so nothing gets the texture twice. The nav sits above
+ * the hero's sheet, so its logo keeps its own.
+ */
+:root,
+.hero .navbar {
+  --paper-shape: var(--paper-art);
+}
+
+.hero,
+.garden,
+.loader,
+.page-transition {
+  --paper-shape: none;
+}
+
+:root .mask-tile--filled,
+:root .mask-tile__shape,
+:root .about-palette__swatch,
+:root .icon-card__tile,
+:root .csr-tile,
+:root .csr-tile__icon,
+:root a.social-link .social-link__linkedin {
+  background-image: var(--paper-shape);
+  background-size: var(--paper-size);
+}
+
+/* Over an SVG image, clipped to its shape (--art, see PaperImg.jsx). */
+.paper-over {
+  position: relative;
+}
+
+.paper-over::after {
+  content: '';
+  position: absolute;
+  inset: var(--paper-inset, 0);
+  background: var(--paper-shape) 0 0 / var(--paper-size);
+  -webkit-mask: var(--art) 0 0 / 100% 100% no-repeat;
+  mask: var(--art) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+:where(.paper-img) {
+  display: block;
+  flex: none;
+  width: calc(var(--iw) * 1px);
+  height: calc(var(--ih) * 1px);
+}
+
+.paper-img > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.social-link__email {
+  --paper-inset: 16.67% 8.33%; /* where the envelope sits in its box */
 }

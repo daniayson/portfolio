@@ -5,6 +5,7 @@ import Link from '../link/Link'
 import ResumeLink from './ResumeLink'
 import { navItems } from './navItems'
 import { ROUTES } from '../../data/links'
+import PaperImg from '../paper/PaperImg'
 import logo from '../../assets/figma/logo.svg'
 import menuIcon from '../../assets/figma/icon-menu.svg'
 import closeIcon from '../../assets/figma/icon-close.svg'
@@ -185,7 +186,7 @@ export default function NavBar({ active, className = '', style }) {
     <header ref={navRef} className={`navbar ${open ? 'navbar--open' : ''} ${className}`} style={style}>
       <div className="navbar__bar">
         <Link className="navbar__logo" data-cursor="grow" href={ROUTES.home} aria-label="Danica Ayson, home">
-          <img src={logo} alt="" width="45" height="45" />
+          <PaperImg src={logo} width="45" height="45" />
         </Link>
 
         <nav className="navbar__links" aria-label="Main">

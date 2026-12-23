@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import SafeImage from './SafeImage'
 import MediaVideo from './MediaVideo'
+import PaperImg from '../paper/PaperImg'
 import designQuestionIcon from '../../assets/figma/design-question-icon.svg'
 import screenTitleIcon from '../../assets/figma/screen-title-icon.svg'
 import './case-study.css'
@@ -94,7 +95,7 @@ export function DesignQuestion({ text, title = 'Design question' }) {
   return (
     <div className="design-question">
       <p className="design-question__title">
-        <img src={designQuestionIcon} width="46" height="46" alt="" />
+        <PaperImg src={designQuestionIcon} width="46" height="46" />
         {title}
       </p>
       <CaseStudyText text={text} />
@@ -196,7 +197,7 @@ export function MediaSplit({ media, mediaFirst = true, gap, mediaWidth, children
 export function FinalProductCard({ variant = 'phone', title, text, image, mediaFirst = false }) {
   const titleEl = (
     <h3 className="final-card__title">
-      <img src={screenTitleIcon} width="20" height="20" alt="" />
+      <PaperImg src={screenTitleIcon} width="20" height="20" />
       {title}
     </h3>
   )

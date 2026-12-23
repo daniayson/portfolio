@@ -1,3 +1,4 @@
+import PaperImg from '../paper/PaperImg'
 import './blocks.css'
 
 /**
@@ -7,7 +8,7 @@ import './blocks.css'
 export default function MaskTile({ size, bg, fg, mask, radius = 20, className = '' }) {
   return (
     <span
-      className={`mask-tile ${className}`}
+      className={`mask-tile ${bg ? 'mask-tile--filled' : ''} ${className}`}
       style={{ '--size': size, '--radius': radius, '--bg': bg ?? 'transparent' }}
     >
       <span
@@ -22,10 +23,10 @@ export default function MaskTile({ size, bg, fg, mask, radius = 20, className = 
 export function ImageTile({ size, bg, src, radius = 20, className = '' }) {
   return (
     <span
-      className={`mask-tile ${className}`}
+      className={`mask-tile ${bg ? 'mask-tile--filled' : ''} ${className}`}
       style={{ '--size': size, '--radius': radius, '--bg': bg ?? 'transparent' }}
     >
-      <img className="mask-tile__img" src={src} alt="" />
+      <PaperImg className="mask-tile__img" src={src} />
     </span>
   )
 }
