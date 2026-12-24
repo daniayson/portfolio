@@ -30,7 +30,14 @@
 :root .about,
 :root .about-cards,
 :root .photo-card__face,
-:root .case-study {
+:root .case-study,
+:root .csr-card,
+:root .csr-chip,
+:root .csr-hmw,
+:root .csr-panel,
+:root .csr-version,
+:root .csr-takeaway,
+:root .next-project {
   background-image: var(--paper);
   background-size: var(--paper-size);
 }

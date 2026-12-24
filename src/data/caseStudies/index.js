@@ -13,5 +13,5 @@ export function findCaseStudy(slug) {
   const i = caseStudies.findIndex((s) => s.slug === slug)
   if (i < 0) return null
   const next = caseStudies[(i + 1) % caseStudies.length]
-  return { study: caseStudies[i], next: { href: caseStudyPath(next.slug), name: next.title } }
+  return { study: caseStudies[i], next: { href: caseStudyPath(next.slug), name: next.title, intro: next.intro, banner: next.banner } }
 }

@@ -7,10 +7,10 @@ import originalList from '../../assets/case-studies/campus-rec/original-list.avi
 import finalHome from '../../assets/case-studies/campus-rec/final-home.avif'
 import finalHours from '../../assets/case-studies/campus-rec/final-hours.avif'
 import finalReservation from '../../assets/case-studies/campus-rec/final-reservation.avif'
-import speed from '../../assets/case-studies/campus-rec/icons/speed.svg'
-import refresh from '../../assets/case-studies/campus-rec/icons/refresh.svg'
-import turn from '../../assets/case-studies/campus-rec/icons/turn-pink.svg'
-import merge from '../../assets/case-studies/campus-rec/icons/merge.svg'
+import fastForwardIcon from '../../assets/case-studies/icons/fast-forward.svg'
+import refreshIcon from '../../assets/case-studies/icons/refresh.svg'
+import redoIcon from '../../assets/case-studies/icons/redo.svg'
+import unionIcon from '../../assets/case-studies/icons/union.svg'
 
 const original = (src, alt) => ({ media: { src, w: 220, h: 478, alt } })
 const finalPhone = (src, video, alt) => ({ src, video, w: 280, h: 569, alt })
@@ -44,7 +44,9 @@ export default {
       id: 'overview',
       eyebrow: 'OVERVIEW',
       heading: 'A 5-hour challenge to redesign the UC Davis Campus Rec app.',
-      body: 'Delivered as an **8-slide deck**, with room to redesign only 2–3 pages.',
+      body: [
+        'The challenge was to redesign the UC Davis Campus Recreation app in 5 hours. I could only redesign 2–3 pages, so I had to really think about which ones. I put my process and final designs together in an **8-slide deck**.',
+      ],
       blocks: [
         {
           type: 'glance',
@@ -60,6 +62,9 @@ export default {
       id: 'problem',
       eyebrow: 'THE PROBLEM',
       heading: 'The simplest tasks were harder than they needed to be.',
+      body: [
+        'Campus Rec is a big part of student life at UC Davis: the ARC, fitness classes, outdoor adventures, sport clubs. The app is supposed to make all of that easier. Instead, basics like pulling up your check-in barcode or finding the ARC’s hours took too many steps.',
+      ],
       blocks: [
         {
           type: 'phones',
@@ -79,7 +84,10 @@ export default {
       id: 'research',
       eyebrow: 'RESEARCH & DISCOVERY',
       heading: 'It didn’t feel like an app because it barely was one.',
-      body: 'A **heuristic evaluation** (Nielsen’s 10) plus **App Store reviews**.',
+      body: [
+        'I downloaded the app, went through the key flows and checked them against **Nielsen’s 10 usability heuristics**. It felt like a website dressed up as an app, with ~20 icons on the home screen and no clear meaning behind them.',
+        'Then I read through the App Store reviews to see if it was just me. It wasn’t.',
+      ],
       blocks: [
         {
           type: 'chips',
@@ -109,14 +117,17 @@ export default {
       id: 'ideation',
       eyebrow: 'IDEATION',
       heading: 'Setting principles before touching a single screen.',
+      body: [
+        'The same problems kept coming up, so I gave myself four rules before designing any screens. With only 5 hours, I wanted every screen working toward the same thing.',
+      ],
       blocks: [
         {
           type: 'chips',
           items: [
-            { icon: speed, title: 'Prioritize speed', sub: 'Barcode always within reach' },
-            { icon: refresh, title: 'Native patterns', sub: 'Bottom nav, card layouts' },
-            { icon: turn, title: 'Streamline flows', sub: '3-step class registration' },
-            { icon: merge, title: 'Merge features', sub: 'Hours + location in one page' },
+            { icon: fastForwardIcon, title: 'Prioritize speed', sub: 'Barcode always within reach' },
+            { icon: refreshIcon, title: 'Native patterns', sub: 'Bottom nav, card layouts' },
+            { icon: redoIcon, title: 'Streamline flows', sub: '3-step class registration' },
+            { icon: unionIcon, title: 'Merge features', sub: 'Hours + location in one page' },
           ],
         },
       ],
@@ -125,6 +136,9 @@ export default {
       id: 'final-product',
       eyebrow: 'FINAL PRODUCT',
       heading: 'Three screens, rebuilt around speed.',
+      body: [
+        'I focused on **three everyday tasks:** checking in, finding gym hours and booking a class. The barcode is now right at the top of the home screen, and booking is a short in-app flow instead of a trip through multiple web pages.',
+      ],
       blocks: [
         {
           type: 'phones',
@@ -152,7 +166,9 @@ export default {
       id: 'impact',
       eyebrow: 'IMPACT & RESULTS',
       heading: 'Condensing my findings.',
-      body: 'Research, audit, decisions and final screens, brought together in one deck.',
+      body: [
+        'The last step was fitting it all into one deck: the research, the audit, my design decisions and the final screens.',
+      ],
       blocks: [{ type: 'panel', slideshow: true }],
     },
     {
@@ -163,9 +179,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            { title: 'Native patterns exist for a reason.', text: 'Cards and a bottom nav beat a grid of twenty icons.' },
-            { title: 'Friction is a design choice.', text: 'A home-screen barcode removed search and repeat sign-ins.' },
-            { title: 'Time forces prioritization.', text: 'Five hours meant focusing on three everyday tasks.' },
+            { title: 'Native patterns exist for a reason.', text: 'Most people already know how cards and a bottom nav work. A grid of twenty icons makes them stop and figure it out.' },
+            { title: 'Friction is a design choice.', text: 'Every extra step is something a designer can take out. Putting the barcode on the home screen removed the searching and the repeat sign-ins.' },
+            { title: 'Time forces prioritization.', text: 'Five hours isn’t a lot, so I had to pick which screens I’d redesign carefully. I’d rather do three everyday tasks well than a little bit of everything.' },
           ],
         },
       ],

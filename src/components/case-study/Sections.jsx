@@ -14,7 +14,7 @@ import './sections.css'
 const tone = (i, first = 'pink') => ((i % 2 === 0) === (first === 'pink') ? 'pink' : 'green')
 const two = (i) => String(i + 1).padStart(2, '0')
 
-/** Eyebrow, serif heading and an optional intro line, then the blocks. */
+/** Eyebrow, serif heading and an optional intro (a string, or one string per paragraph), then the blocks. */
 export function Section({ id, eyebrow, heading, body, children }) {
   return (
     <section className="csr-section" id={id} aria-labelledby={`${id}-heading`}>
@@ -23,11 +23,12 @@ export function Section({ id, eyebrow, heading, body, children }) {
         <h2 className="csr-heading" id={`${id}-heading`}>
           {heading}
         </h2>
-        {body && (
-          <p className="csr-body">
-            <Rich text={body} />
-          </p>
-        )}
+        {body &&
+          [body].flat().map((text) => (
+            <p key={text} className="csr-body">
+              <Rich text={text} />
+            </p>
+          ))}
       </header>
       {children}
     </section>

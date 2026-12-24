@@ -12,10 +12,10 @@ import v3Components from '../../assets/case-studies/surf-ai/v3-components.avif'
 import homepageDemo from '../../assets/case-studies/surf-ai/homepage-demo.avif'
 import designSystem from '../../assets/case-studies/surf-ai/design-system.avif'
 import team from '../../assets/case-studies/surf-ai/team.avif'
-import target from '../../assets/case-studies/surf-ai/icons/target.svg'
-import type from '../../assets/case-studies/surf-ai/icons/type.svg'
-import shield from '../../assets/case-studies/surf-ai/icons/shield.svg'
-import access from '../../assets/case-studies/surf-ai/icons/access.svg'
+import targetIcon from '../../assets/case-studies/icons/target.svg'
+import editIcon from '../../assets/case-studies/icons/edit.svg'
+import shieldIcon from '../../assets/case-studies/icons/shield.svg'
+import eyeIcon from '../../assets/case-studies/icons/eye.svg'
 
 const hero = (n, src) => ({ src, w: 284, h: 185, alt: `Version ${n} homepage hero typography` })
 const palette = (n, src, h) => ({ src, w: 284, h, alt: `Version ${n} color palette and type pairing` })
@@ -48,7 +48,10 @@ export default {
       id: 'overview',
       eyebrow: 'OVERVIEW',
       heading: 'An AI-native financial intelligence platform for crypto institutions.',
-      body: 'Through CodeLab, our team partnered with Surf for a quarter. **I owned branding and the homepage design system.**',
+      body: [
+        'Surf AI is a financial intelligence platform built for crypto and digital asset institutions. Through CodeLab, our team spent a quarter redesigning its homepage and building an internal SEO dashboard.',
+        '**I worked on the branding and the homepage design system**--this included the logo, typography, colors, buttons, cards and navigation, etc.',
+      ],
       blocks: [
         {
           type: 'glance',
@@ -64,15 +67,18 @@ export default {
       id: 'problem',
       eyebrow: 'THE PROBLEM',
       heading: 'Surf’s product was enterprise-ready, but its homepage wasn’t.',
-      body: 'A homepage audit showed the inconsistencies added up fast:',
+      body: [
+        'We realized that if you’re an institution deciding who to trust with high-stakes financial data, the homepage matters a lot. Surf’s tone kept changing throughout the entire homepage--ranging from institutional to casual--and four different CTAs competed for your attention.',
+        'We started by auditing the whole page and mapping out everything that felt off:',
+      ],
       blocks: [
         {
           type: 'chips',
           items: [
-            { icon: target, title: 'No clear main action', sub: '4 competing CTAs' },
-            { icon: type, title: 'No type or color rules', sub: 'Inconsistent across the page' },
-            { icon: shield, title: 'Buried trust signals', sub: 'Security info hard to find' },
-            { icon: access, title: 'Accessibility gaps', sub: 'Low-contrast text' },
+            { icon: targetIcon, title: 'No clear main action', sub: '4 competing CTAs' },
+            { icon: editIcon, title: 'No type or color rules', sub: 'Inconsistent across the page' },
+            { icon: shieldIcon, title: 'Buried trust signals', sub: 'Security info hard to find' },
+            { icon: eyeIcon, title: 'Accessibility gaps', sub: 'Low-contrast text' },
           ],
         },
         {
@@ -87,7 +93,10 @@ export default {
       id: 'iteration',
       eyebrow: 'FEEDBACK & ITERATION',
       heading: 'Three rounds to find the right balance.',
-      body: 'Each version went to Yuta, Surf’s marketing lead, for feedback.',
+      body: [
+        'I went through three versions with feedback from Yuta, Surf’s marketing lead. For V1, I used softer pinks, teals and purples based on Surf’s LinkedIn banner. Yuta felt it was too playful for institutional buyers, and it had drifted away from Surf’s signature hot pink.',
+        'So, for V2, I went back to the blacks, pinks, and grays, but it came out a bit flat. V3 used the best of both: **hot pink only for actions**, V1’s **pastels as small accents**, and an italic serif for the words that matter.',
+      ],
       blocks: [
         {
           type: 'versions',
@@ -108,6 +117,9 @@ export default {
       id: 'final-product',
       eyebrow: 'FINAL PRODUCT',
       heading: 'A front door that feels as trustworthy as the product.',
+      body: [
+        'The new homepage says one thing first, then gives you two clear next steps instead of four. Product, proof and security follow, in an order built around institutional buyers. Cards, testimonials and case studies all share the same components, so the page finally feels like one thing.',
+      ],
       blocks: [
         {
           type: 'stats',
@@ -140,6 +152,9 @@ export default {
       id: 'impact',
       eyebrow: 'IMPACT & RESULTS',
       heading: 'A brand system Surf can build on.',
+      body: [
+        'After three rounds of feedback, we handed off the final system and Surf made it official.',
+      ],
       blocks: [
         {
           type: 'impact',
@@ -159,9 +174,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            { title: 'Feedback isn’t a step back.', text: 'Yuta’s notes pulled the system back toward Surf’s identity.' },
-            { title: 'Less color, more meaning.', text: 'Hot pink got one job: actions and emphasis.' },
-            { title: 'Building trust.', text: 'Clear actions, visible security and consistent components did the work.' },
+            { title: 'Feedback isn’t a step back.', text: 'Every round of Yuta’s notes got us closer to something that felt like Surf. V3 wouldn’t exist without the two versions before it.' },
+            { title: 'Less color, more meaning.', text: 'When everything is hot pink, nothing stands out. It works a lot harder now that it only has one job--actions and emphasis!' },
+            { title: 'Building trust.', text: 'Trust came from the small details (such as clear actions, security info you can actually find, and components that match).' },
           ],
         },
       ],

@@ -282,8 +282,6 @@
   --cs-body-lh: 1.75;
   --cs-card-title-size: calc(17px + 1 * var(--pp) + 1 * var(--pt)); /* 17 / 18 / 19 */
   --cs-card-body-size: calc(15px + 1 * var(--pt));                 /* 15 / 15 / 16 */
-  --cs-next-name-size: 24px;
-  --cs-next-name-lh: 30px;
 }
 
 :root {

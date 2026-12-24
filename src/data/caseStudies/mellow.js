@@ -12,10 +12,10 @@ import final1 from '../../assets/case-studies/mellow/final-1.avif'
 import final2 from '../../assets/case-studies/mellow/final-2.avif'
 import final3 from '../../assets/case-studies/mellow/final-3.avif'
 import showcase from '../../assets/case-studies/mellow/showcase.avif'
-import alert from '../../assets/case-studies/mellow/icons/alert.svg'
-import calendar from '../../assets/case-studies/mellow/icons/calendar.svg'
-import grid from '../../assets/case-studies/mellow/icons/grid.svg'
-import heart from '../../assets/case-studies/mellow/icons/heart.svg'
+import warningTriangleIcon from '../../assets/case-studies/icons/warning-triangle.svg'
+import calendarIcon from '../../assets/case-studies/icons/calendar.svg'
+import gridIcon from '../../assets/case-studies/icons/grid.svg'
+import heartIcon from '../../assets/case-studies/icons/heart.svg'
 
 const pairPhone = (src, alt) => ({ src, w: 200, h: 411, alt })
 const finalPhone = (src, name, alt) => ({ src, video: `mellow/${name}`, alt, w: 280, h: 569 })
@@ -50,7 +50,9 @@ export default {
       id: 'overview',
       eyebrow: 'OVERVIEW',
       heading: 'An approachable budgeting app for young adults.',
-      body: 'Built with a team of designers in **Design Interactive’s Spring Cohort**.',
+      body: [
+        'Mellow is for young adults figuring out their finances on their own. I worked on it with a team of designers in **Design Interactive’s Spring Cohort**, and our goal was a budgeting app that didn’t feel intimidating to open.',
+      ],
       blocks: [
         {
           type: 'glance',
@@ -66,6 +68,9 @@ export default {
       id: 'problem',
       eyebrow: 'THE PROBLEM',
       heading: 'Budgeting apps feel overwhelming, not helpful.',
+      body: [
+        'Young adults told us they avoided managing their money, and the apps meant to help were part of the reason. They felt overwhelming and a little judgmental, which is the last thing you want when you’re already stressed about money.',
+      ],
       blocks: [
         {
           type: 'hmw',
@@ -77,6 +82,10 @@ export default {
       id: 'research',
       eyebrow: 'RESEARCH & DISCOVERY',
       heading: 'Nobody had a finance app they actually liked.',
+      body: [
+        'We looked at YNAB, Monarch, Rocket Money, Chase and good old Google Sheets, and each one fell short somewhere. YNAB has a steep learning curve, Monarch has no free tier, and a spreadsheet only works if you keep typing everything in yourself.',
+        'We also received **50+ survey responses and ran 12 interviews** with college students and recent grads. People usually started tracking after a first job or moving out, their manual systems got abandoned, and overspending came with a lot of guilt.',
+      ],
       blocks: [
         {
           type: 'stats',
@@ -101,10 +110,10 @@ export default {
         {
           type: 'chips',
           items: [
-            { icon: alert, title: 'Overwhelming to start', sub: 'High barrier of entry' },
-            { icon: calendar, title: 'Reactive habits', sub: 'Tracking starts after a first job' },
-            { icon: grid, title: 'Gaps in tools', sub: 'No good reimbursements' },
-            { icon: heart, title: 'Emotional', sub: 'Manual entry is tedious; guilt' },
+            { icon: warningTriangleIcon, title: 'Overwhelming to start', sub: 'High barrier of entry' },
+            { icon: calendarIcon, title: 'Reactive habits', sub: 'Tracking starts after a first job' },
+            { icon: gridIcon, title: 'Gaps in tools', sub: 'No good reimbursements' },
+            { icon: heartIcon, title: 'Emotional', sub: 'Manual entry is tedious; guilt' },
           ],
         },
       ],
@@ -113,7 +122,9 @@ export default {
       id: 'design-process',
       eyebrow: 'DESIGN PROCESS',
       heading: 'Turning stress-inducing numbers into something approachable.',
-      body: 'I designed the **History page**, which tracks a user’s financial activity.',
+      body: [
+        'I designed the **History page**, where you keep track of your financial activity. There were two parts that changed the most--the filter and detail screen.',
+      ],
       blocks: [
         {
           type: 'pairs',
@@ -147,7 +158,9 @@ export default {
       id: 'usability-testing',
       eyebrow: 'USABILITY TESTING',
       heading: 'Testing what actually reduces financial anxiety.',
-      body: 'Two rounds with college-aged participants, at mid and high fidelity.',
+      body: [
+        'I ran two rounds with college-aged participants, one during mid-fis and one during hi-fis. People found their way around easily and liked the budget bar, but the category colors were a lot to look at. They also wanted advice when they went over budget, so I made sure to integrate their feedback.',
+      ],
       blocks: [
         {
           type: 'glance',
@@ -175,6 +188,9 @@ export default {
       id: 'final-product',
       eyebrow: 'FINAL PRODUCT',
       heading: 'A budget that nudges instead of punishes.',
+      body: [
+        'Going over budget happens, so, when it does, Mellow gives you a nudge instead of making you feel punished. You can also filter your history by category, bank account or date, and if something’s in the wrong category, change it and watch the budget update.',
+      ],
       blocks: [
         {
           type: 'phones',
@@ -202,7 +218,9 @@ export default {
       id: 'showcase',
       eyebrow: 'SHOWCASE',
       heading: 'Presenting Mellow.',
-      body: 'Judges were interested in the app’s future potential and Mellow was well-recieved.',
+      body: [
+        'We presented Mellow at Design Interactive’s end-of-quarter showcase. It was well received, and the judges were interested in where the app could go next!',
+      ],
       blocks: [
         {
           type: 'panel',
@@ -220,9 +238,9 @@ export default {
         {
           type: 'takeaways',
           items: [
-            { title: 'Tone is a design decision.', text: 'Over-budget copy offers a next step, not a judgment.' },
-            { title: 'Color speaks before words.', text: 'Green, yellow and orange carry meaning; too many colors hurt scanning.' },
-            { title: 'Small structure, big impact.', text: 'Splitting deposits from transactions made History easier to navigate.' },
+            { title: 'Tone is a design decision.', text: 'The same over-budget alert can feel like help or like a lecture. Ours offers a next step.' },
+            { title: 'Color speaks before words.', text: 'Green, yellow and orange tell you how you’re doing before you read a word. Testing also showed that too many colors cancel that out.' },
+            { title: 'Small structure, big impact.', text: 'Splitting deposits from transactions sounds minor, but it made History a lot easier to get around.' },
           ],
         },
       ],

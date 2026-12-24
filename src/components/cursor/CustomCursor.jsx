@@ -11,8 +11,9 @@ const LABEL_ATTR = 'data-cursor-label'
 // as the nav bar or a card never grow it, only the thing itself.
 const GROW = '[data-cursor="grow"]'
 // Text fields keep the system text cursor; the dot hides there.
+// It also hides over data-cursor="hide": a button that turns the dot's own pink.
 const TEXT =
-  'input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, [contenteditable=""], [contenteditable="true"]'
+  'input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, [contenteditable=""], [contenteditable="true"], [data-cursor="hide"]'
 // Surfaces that recolour the dot (and label pill): <path data-cursor-color="green">.
 const COLOR_ATTR = 'data-cursor-color'
 

@@ -14,7 +14,7 @@ import './case-study.css'
  *   banner          { src, alt, w, h }: bleeds in from the left edge on desktop
  *   details         [{ label: 'ROLE', value: 'Product Designer' }, { label: 'TOOLS', value: ['Figma', 'Notion'] }]
  *   solutionTarget  id of the section "Jump to solution" scrolls to
- *   nextProject     { href, name }
+ *   nextProject     { href, name, intro, banner }
  *   children        the sections
  */
 export default function CaseStudyTemplate({
@@ -60,7 +60,7 @@ export default function CaseStudyTemplate({
 
         {nextProject && (
           <nav className="cs-block cs-next" aria-label="Next case study">
-            <NextProject href={nextProject.href} projectName={nextProject.name} />
+            <NextProject {...nextProject} />
           </nav>
         )}
       </main>
