@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './BeReals.css'
 
-const SPEED = 37 // px a second, drifting left (Figma: one set of 9 a minute)
+const SPEED = 37 // px a second, drifting left (as in Figma)
 const CLICK_PX = 6 // a press that moves less than this is a click, not a drag
 const GLIDE_MS = 325 // how slowly a flick runs out
 const MAX_FLICK = 3 // px per ms

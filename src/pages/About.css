@@ -463,8 +463,8 @@
   background-color: var(--color-surface-card);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: calc(18px + 6 * var(--pp) + 6 * var(--pt)); /* 18 / 24 / 30 */
-  line-height: 1.6;
+  font-size: calc(16px + 4 * var(--pp) + 4 * var(--pt)); /* 16 / 20 / 24 */
+  line-height: calc(30px + 8 * var(--pp) + 10 * var(--pt)); /* 30 / 38 / 48 */
   color: var(--color-ink-cocoa);
   white-space: nowrap;
 }
@@ -481,7 +481,7 @@
 
 /* The tabs behind it: each tucks under the one before and stops at the line. */
 .about-tabs__back {
-  --show: calc(46px + 44 * var(--pp) + 117 * var(--pt)); /* 46 / 90 / 207 */
+  --show: calc(50px + 50 * var(--pp) + 122 * var(--pt)); /* 50 / 100 / 222 */
   --drop: calc(8px + 3 * var(--pp) + 3 * var(--pt)); /* 8 / 11 / 14 */
   position: relative;
   z-index: 1;
@@ -494,7 +494,7 @@
 }
 
 .about-tabs__back--far {
-  --show: calc(34px + 46 * var(--pp) + 100 * var(--pt)); /* 34 / 80 / 180 */
+  --show: calc(50px + 50 * var(--pp) + 130 * var(--pt)); /* 50 / 100 / 230 */
   --drop: calc(17px + 7 * var(--pp) + 8 * var(--pt)); /* 17 / 24 / 32 */
   z-index: 0;
   background-color: #e0dbd1;

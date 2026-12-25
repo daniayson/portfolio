@@ -21,6 +21,14 @@ import a8 from '../assets/bereals/bereal-8-a.avif'
 import b8 from '../assets/bereals/bereal-8-b.avif'
 import a9 from '../assets/bereals/bereal-9-a.avif'
 import b9 from '../assets/bereals/bereal-9-b.avif'
+import a10 from '../assets/bereals/bereal-10-a.avif'
+import b10 from '../assets/bereals/bereal-10-b.avif'
+import a11 from '../assets/bereals/bereal-11-a.avif'
+import b11 from '../assets/bereals/bereal-11-b.avif'
+import a12 from '../assets/bereals/bereal-12-a.avif'
+import b12 from '../assets/bereals/bereal-12-b.avif'
+import a13 from '../assets/bereals/bereal-13-a.avif'
+import b13 from '../assets/bereals/bereal-13-b.avif'
 
 export const bereals = {
   title: 'bereal enjoyer',
@@ -35,5 +43,9 @@ export const bereals = {
     { id: 7, first: a7, second: b7, alt: 'cooking dinner with a friend' },
     { id: 8, first: a8, second: b8, alt: 'a meal around the table' },
     { id: 9, first: a9, second: b9, alt: 'a day out in a garden with friends' },
+    { id: 10, first: a10, second: b10, alt: 'dim sum at a restaurant' },
+    { id: 11, first: a11, second: b11, alt: 'by a whiteboard with a friend' },
+    { id: 12, first: a12, second: b12, alt: 'designing on a laptop' },
+    { id: 13, first: a13, second: b13, alt: 'a big dinner with friends' },
   ],
 }
