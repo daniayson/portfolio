@@ -6,9 +6,11 @@ import useIntroClearance from '../components/about/useIntroClearance'
 import PhotoCard from '../components/about/PhotoCard'
 import PaperImg from '../components/paper/PaperImg'
 import Favorites from '../components/about/Favorites'
+import BeReals from '../components/about/BeReals'
 import { LeftAboutBlocks, RightAboutBlocks, AboutSingleBlock } from '../components/blocks/DecorBlocks'
-import { intro, cardsSection, palette } from '../data/about'
+import { intro, cardsSection, palette, tabs } from '../data/about'
 import { favorites } from '../data/favorites'
+import { bereals } from '../data/bereals'
 import leafSmall from '../assets/about/leaf-small.svg'
 import leafTall from '../assets/about/leaf-tall.svg'
 import './About.css'
@@ -37,7 +39,8 @@ function Leaf({ tall = false }) {
 
 /**
  * About (Figma 342:6317, Tablet 729:2929, Phone 729:3141): introduction with
- * headshot, the flip cards, the favorites carousel, and the colour palette.
+ * headshot, the flip cards, the colour palette, and the browser tab holding the
+ * favorites and BeReal carousels.
  */
 export default function About() {
   const introRef = useRef(null)
@@ -88,8 +91,6 @@ export default function About() {
           </div>
         </section>
 
-        <Favorites {...favorites} />
-
         <section className="about-palette" aria-label="Color palette">
           <div className="about-palette__swatches" aria-hidden="true">
             {palette.swatches.map((c) => (
@@ -111,6 +112,20 @@ export default function About() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="about-tabs" aria-labelledby="about-tabs-title">
+          <div className="about-tabs__bar">
+            <h2 id="about-tabs-title" className="about-tabs__tab">
+              {tabs.title}
+            </h2>
+            <span className="about-tabs__back" aria-hidden="true" />
+            <span className="about-tabs__back about-tabs__back--far" aria-hidden="true" />
+          </div>
+          <div className="about-tabs__panel">
+            <Favorites {...favorites} />
+            <BeReals {...bereals} />
+          </div>
         </section>
       </main>
       <Footer />

@@ -329,10 +329,9 @@
   align-items: center;
   gap: calc(48px + 16 * var(--pp) + 45 * var(--pt)); /* 48 / 64 / 109 */
   padding:
-    calc(56px + 16 * var(--pp) + 57 * var(--pt)) /* 56 / 72 / 129 */
+    calc(56px + 16 * var(--pp) + 58 * var(--pt)) /* 56 / 72 / 130 */
     calc(28px + 36 * var(--pp))
-    calc(80px + 16 * var(--pp) + 74 * var(--pt)); /* 80 / 96 / 170 */
-  padding-right: calc(28px + 36 * var(--pp) + 2 * var(--pt)); /* desktop frame has 2px extra on the right */
+    calc(80px + 16 * var(--pp) + 4 * var(--pt)); /* 80 / 96 / 100 */
 }
 
 .about-palette__swatches {
@@ -428,4 +427,85 @@
     flex: 1 1 0;
     min-width: 0;
   }
+}
+
+/*
+ * ---- "tabs i currently have open:" (Figma "Tabs" 984:6944) ----
+ * A browser tab opening into the panel with the two carousels. The tab has no
+ * bottom edge and covers the panel's top line, so the two are one shape.
+ */
+.about-tabs {
+  --tab-line: 1.5px;
+  --tab-x: calc(16px + 16 * var(--pp) + 18 * var(--pt)); /* 16 / 32 / 50 */
+  --tab-r: calc(18px + 6 * var(--pp) + 6 * var(--pt)); /* 18 / 24 / 30 */
+}
+
+.about-tabs__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: calc(-1 * var(--tab-line)); /* down over the panel's line */
+  padding: calc(20px + 10 * var(--pt)) 0 0 var(--tab-x);
+}
+
+.about-tabs__tab {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  margin: 0;
+  padding:
+    calc(13px + 3 * var(--pp) + 4 * var(--pt)) /* 13 / 16 / 20 */
+    calc(22px + 14 * var(--pp) + 14 * var(--pt)); /* 22 / 36 / 50 */
+  border: var(--tab-line) solid var(--color-ink-muted);
+  border-bottom: 0;
+  border-radius: var(--tab-r) var(--tab-r) 0 0;
+  background-color: var(--color-surface-card);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: calc(18px + 6 * var(--pp) + 6 * var(--pt)); /* 18 / 24 / 30 */
+  line-height: 1.6;
+  color: var(--color-ink-cocoa);
+  white-space: nowrap;
+}
+
+/* 1px into the panel, between the tab's sides: no hairline at the join when it
+   lands on part of a pixel. */
+.about-tabs__tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-surface-card);
+}
+
+/* The tabs behind it: each tucks under the one before and stops at the line. */
+.about-tabs__back {
+  --show: calc(46px + 44 * var(--pp) + 117 * var(--pt)); /* 46 / 90 / 207 */
+  --drop: calc(8px + 3 * var(--pp) + 3 * var(--pt)); /* 8 / 11 / 14 */
+  position: relative;
+  z-index: 1;
+  flex: none;
+  align-self: stretch;
+  width: calc(var(--show) + var(--tab-r));
+  margin: var(--drop) 0 var(--tab-line) calc(-1 * var(--tab-r));
+  border-radius: 0 var(--tab-r) 0 0;
+  background-color: #ebe7df;
+}
+
+.about-tabs__back--far {
+  --show: calc(34px + 46 * var(--pp) + 100 * var(--pt)); /* 34 / 80 / 180 */
+  --drop: calc(17px + 7 * var(--pp) + 8 * var(--pt)); /* 17 / 24 / 32 */
+  z-index: 0;
+  background-color: #e0dbd1;
+}
+
+.about-tabs__panel {
+  border-top: var(--tab-line) solid var(--color-ink-muted);
+  background-color: var(--color-surface-card);
+}
+
+.about-tabs .favorites {
+  padding-top: calc(72px + 24 * var(--pp) + 54 * var(--pt)); /* 72 / 96 / 150 */
+  padding-bottom: 0;
 }

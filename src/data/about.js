@@ -81,3 +81,6 @@ export const palette = {
     { name: 'mango yellow', tilt: '10deg', reason: "creativity that's ripe for the picking!", color: 'var(--color-gold-amber)', icon: colorYellow },
   ],
 }
+
+/** The browser tab above the favorites and BeReals. */
+export const tabs = { title: 'tabs i currently have open:' }

@@ -29,6 +29,9 @@
 :root .projects,
 :root .about,
 :root .about-cards,
+:root .about-tabs__tab,
+:root .about-tabs__back,
+:root .about-tabs__panel,
 :root .photo-card__face,
 :root .case-study,
 :root .csr-card,
@@ -40,6 +43,11 @@
 :root .next-project {
   background-image: var(--paper);
   background-size: var(--paper-size);
+}
+
+/* The grain runs on from the panel into its tab: same left edge, joined at the line. */
+:root .about-tabs__tab {
+  background-position: left calc(-1 * var(--tab-x) - var(--tab-line)) bottom 0;
 }
 
 /* Over the artwork. Clicks pass through (planting sprouts, opening tiles). */
