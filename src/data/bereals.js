@@ -46,6 +46,6 @@ export const bereals = {
     { id: 10, first: a10, second: b10, alt: 'dim sum at a restaurant' },
     { id: 11, first: a11, second: b11, alt: 'by a whiteboard with a friend' },
     { id: 12, first: a12, second: b12, alt: 'designing on a laptop' },
-    { id: 13, first: a13, second: b13, alt: 'a big dinner with friends' },
+    { id: 13, first: b13, second: a13, alt: 'a big dinner with friends' },
   ],
 }
