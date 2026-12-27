@@ -1,0 +1,127 @@
+/* A draggable window onto a big image (ExploreCanvas.jsx moves the image). */
+.explore {
+  --explore-btn: calc(44px - 4 * var(--pp)); /* 44 for fingers / 40 */
+  position: relative;
+  width: 100%;
+  max-width: 944px;
+}
+
+.explore__stage {
+  position: relative;
+  height: calc(340px + 100 * var(--pp) + 140 * var(--pt)); /* 340 / 440 / 580 */
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0d0e12; /* the image's own background, for when it is zoomed right out */
+  cursor: grab;
+  touch-action: none; /* a finger here moves the image, any way */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.explore__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.explore__stage:focus-visible {
+  outline: 3px solid var(--color-green-moss);
+  outline-offset: 3px;
+}
+
+.explore__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.explore__image > * {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.explore__hint {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  height: var(--explore-btn);
+  margin: 0;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--color-surface-card);
+  font-size: var(--csr-15);
+  font-weight: 700;
+  color: var(--color-ink-cocoa);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.explore__hint.is-gone {
+  opacity: 0;
+}
+
+.explore__controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.explore__btn {
+  display: grid;
+  place-items: center;
+  width: var(--explore-btn);
+  height: var(--explore-btn);
+  padding: 0;
+  border: 1.5px solid var(--color-border-sand);
+  border-radius: 50%;
+  background: var(--color-surface-card);
+  color: var(--color-ink-cocoa);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.2s var(--ease-out),
+    scale 0.2s var(--ease-nav);
+}
+
+.explore__btn svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.explore__btn[aria-disabled] {
+  color: var(--color-border-sand);
+  cursor: default;
+}
+
+.explore__btn:not([aria-disabled]):active {
+  scale: 0.94;
+}
+
+@media (hover: hover) {
+  .explore__btn:not([aria-disabled]):hover {
+    background: var(--color-pink-blush);
+  }
+}
+
+.explore__btn:focus-visible {
+  outline: 3px solid var(--color-green-moss);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore__hint,
+  .explore__btn {
+    transition: none;
+  }
+}

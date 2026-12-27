@@ -1,6 +1,7 @@
 import { Rich } from './CaseStudyParts'
 import SafeImage from './SafeImage'
 import MediaVideo from './MediaVideo'
+import ExploreCanvas from './ExploreCanvas'
 import { CampusRecreationSlideshow } from './Slideshow'
 import './sections.css'
 
@@ -123,12 +124,18 @@ function Hmw({ text }) {
   )
 }
 
-function Panel({ pill, media, radius, caption, slideshow }) {
+function Panel({ pill, media, radius, caption, slideshow, explore }) {
   const p = pill && pillOf(pill)
   return (
     <figure className="csr-panel">
       {p && <Pill color={p.color}>{p.text}</Pill>}
-      {slideshow ? <CampusRecreationSlideshow /> : <Media m={media} radius={radius ?? (media.video ? 12 : 10)} />}
+      {slideshow ? (
+        <CampusRecreationSlideshow />
+      ) : explore ? (
+        <ExploreCanvas media={media} />
+      ) : (
+        <Media m={media} radius={radius ?? (media.video ? 12 : 10)} />
+      )}
       {caption && (
         <figcaption className="csr-caption">
           <Rich text={caption} />

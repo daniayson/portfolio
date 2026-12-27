@@ -143,8 +143,8 @@ export default {
         {
           type: 'panel',
           pill: { text: 'Final design system', color: 'pink' },
-          radius: 12,
-          media: { src: designSystem, w: 944, h: 870, alt: 'Final Surf AI design system: colors, type, buttons, cards and testimonials' },
+          explore: true, // drag and zoom around it (ExploreCanvas)
+          media: { src: designSystem, naturalW: 2048, naturalH: 1886, alt: 'Final Surf AI design system: colors, type, buttons, cards and testimonials' },
         },
       ],
     },
