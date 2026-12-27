@@ -10,7 +10,8 @@ import v3Palette from '../../assets/case-studies/surf-ai/v3-palette.avif'
 import v3Hero from '../../assets/case-studies/surf-ai/v3-hero.avif'
 import v3Components from '../../assets/case-studies/surf-ai/v3-components.avif'
 import homepageDemo from '../../assets/case-studies/surf-ai/homepage-demo.avif'
-import designSystem from '../../assets/case-studies/surf-ai/design-system.avif'
+import designSystem from '../../assets/case-studies/surf-ai/design-system-4096.avif'
+import designSystemLarge from '../../assets/case-studies/surf-ai/design-system-6144.avif'
 import team from '../../assets/case-studies/surf-ai/team.avif'
 import targetIcon from '../../assets/case-studies/icons/target.svg'
 import editIcon from '../../assets/case-studies/icons/edit.svg'
@@ -144,7 +145,14 @@ export default {
           type: 'panel',
           pill: { text: 'Final design system', color: 'pink' },
           explore: true, // drag and zoom around it (ExploreCanvas)
-          media: { src: designSystem, naturalW: 2048, naturalH: 1886, alt: 'Final Surf AI design system: colors, type, buttons, cards and testimonials' },
+          // w, h: its size at zoom 1. The files are 2x and 3x that, so it stays sharp zoomed in.
+          media: {
+            src: designSystem,
+            srcSet: `${designSystem} 4096w, ${designSystemLarge} 6144w`,
+            w: 2048,
+            h: 1887,
+            alt: 'Final Surf AI components: buttons, cards, testimonials, carousel, navigation and their states',
+          },
         },
       ],
     },

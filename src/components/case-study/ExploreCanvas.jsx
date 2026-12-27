@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import SafeImage from './SafeImage'
 import './ExploreCanvas.css'
 
-const MAX = 1.5 // zoom, as a share of the image's own pixels
+const MAX = 1.5 // zoom; 1 is the image at media.w x media.h
 const STEP = 1.4 // one press of + or -
 const PAN = 80 // one arrow key press
 const GLIDE_MS = 260 // how slowly a flick runs out
@@ -23,7 +23,7 @@ const ICONS = {
  * Keyboard: arrows move, + and - zoom, 0 shows everything.
  */
 export default function ExploreCanvas({ media, start = 0.9 }) {
-  const { src, alt, naturalW: iw, naturalH: ih } = media
+  const { src, srcSet, alt, w: iw, h: ih } = media
   const stageRef = useRef(null)
   const imageRef = useRef(null)
   const [ui, setUi] = useState({ touched: false, atMin: false, atMax: false })
@@ -243,7 +243,17 @@ export default function ExploreCanvas({ media, start = 0.9 }) {
         onKeyDown={onKeyDown}
       >
         <div ref={imageRef} className="explore__image" style={{ width: iw, height: ih }}>
-          <SafeImage src={src} alt={alt} width={iw} height={ih} loading="lazy" decoding="async" draggable="false" />
+          <SafeImage
+            src={src}
+            srcSet={srcSet}
+            sizes="(max-width: 1023px) 1000px, 3072px" // the large file only on sharp laptop screens
+            alt={alt}
+            width={iw}
+            height={ih}
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
         </div>
       </div>
       <p className={`explore__hint ${ui.touched ? 'is-gone' : ''}`} aria-hidden="true">
