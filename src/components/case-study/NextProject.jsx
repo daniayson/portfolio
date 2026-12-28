@@ -6,8 +6,10 @@ import './case-study.css'
 
 /**
  * Card at the end of a case study that introduces the next one (Figma
- * "Next project card", 940:6619). Only the button is a link. Hovering anywhere
- * on the card turns the button pink and nudges its arrow forward.
+ * "Next project card", 940:6619). The whole card opens the case study, and
+ * hovering anywhere on it turns the button pink and nudges its arrow forward.
+ * The cover link is for the mouse and touch only: the button is the one link
+ * that keyboards and screen readers meet, and the dot cursor hides only there.
  */
 export default function NextProject({ href, name, intro, banner }) {
   return (
@@ -31,6 +33,7 @@ export default function NextProject({ href, name, intro, banner }) {
       <div className="next-project__banner">
         <SafeImage src={banner.src} alt="" width={banner.w} height={banner.h} loading="lazy" decoding="async" />
       </div>
+      <Link className="next-project__cover" href={href} tabIndex={-1} aria-hidden="true" />
     </div>
   )
 }

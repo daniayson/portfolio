@@ -846,6 +846,7 @@
 /* ---- Next project card (940:6619) ----
    Phone / tablet / laptop sizes, interpolated with --pp and --pt. */
 .next-project {
+  position: relative;
   display: flex;
   min-height: calc(300px + 60 * var(--pt));
   overflow: hidden;
@@ -899,7 +900,16 @@
   color: var(--color-ink-cocoa);
 }
 
+/* A link over the whole card; the button sits above it. */
+.next-project__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .next-project__button {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 10px;
