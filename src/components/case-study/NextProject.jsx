@@ -6,8 +6,8 @@ import './case-study.css'
 
 /**
  * Card at the end of a case study that introduces the next one (Figma
- * "Next project card", 940:6619). Only the button is a link, and only the
- * button turns pink on hover.
+ * "Next project card", 940:6619). Only the button is a link. Hovering anywhere
+ * on the card turns the button pink and nudges its arrow forward.
  */
 export default function NextProject({ href, name, intro, banner }) {
   return (

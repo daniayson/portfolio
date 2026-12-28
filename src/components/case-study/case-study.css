@@ -915,8 +915,19 @@
   transition: background-color 200ms var(--ease-out);
 }
 
-.next-project__button:hover {
-  background-color: var(--color-pink-petal);
+.next-project__button svg {
+  transition: transform 280ms var(--ease-out);
+}
+
+/* Pointing anywhere on the card turns the button pink and nudges its arrow. */
+@media (hover: hover) {
+  .next-project:hover .next-project__button {
+    background-color: var(--color-pink-petal);
+  }
+
+  .next-project:hover .next-project__button svg {
+    transform: translateX(5px);
+  }
 }
 
 /* The banner fills its side, whatever height the text needs. */
@@ -1066,6 +1077,7 @@
   .solution-button,
   .takeaway__panel,
   .next-project__button,
+  .next-project__button svg,
   .slideshow__slide,
   .media-video__toggle {
     transition: none;
