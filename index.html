@@ -21,6 +21,28 @@
       html[data-page='about'], html[data-page='work'] { background: #fffcf7; }
       html[data-page='play'] { background: #2f4a17; }
     </style>
+    <!-- Each publish renames the CSS and JS files. A page opened just as that
+         happens can ask for the old names and would show with no styling, so
+         it reloads to get the new version: at once, then once more after 2s.
+         Never more than twice in 30s, so a real outage can't loop. Must stay
+         above the CSS and JS tags. -->
+    <script>
+      addEventListener('error', function (e) {
+        var el = e.target
+        var url = el && (el.tagName === 'LINK' ? el.href : el.tagName === 'SCRIPT' ? el.src : '')
+        if (!url || url.indexOf(location.origin + '/assets/') !== 0 || window.__reloading) return
+        try {
+          var now = Date.now()
+          var tries = JSON.parse(sessionStorage.getItem('asset-reloads') || '[]').filter(function (t) { return now - t < 30000 })
+          if (tries.length >= 2) return
+          sessionStorage.setItem('asset-reloads', JSON.stringify(tries.concat(now)))
+          window.__reloading = true
+          setTimeout(function () { location.reload() }, tries.length ? 2000 : 0)
+        } catch (err) {
+          // No storage to count the tries: don't risk a loop.
+        }
+      }, true)
+    </script>
     <!-- Microsoft Clarity (project zvs6qim4wc). Only on the live site, so
          local previews (localhost) and Vercel preview links aren't recorded. -->
     <script type="text/javascript">
