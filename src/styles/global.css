@@ -52,6 +52,24 @@ body {
   overflow-x: hidden;
 }
 
+/*
+ * Highlighted text: cocoa on pale pink (5:1), whatever the text or surface
+ * colour was. Chrome turns a fully opaque highlight see-through, which goes
+ * muddy on the greens and browns; 99.6% keeps it the pale pink.
+ */
+::selection {
+  background-color: rgb(255 201 211 / 0.996); /* --color-pink-soft */
+  color: #6e5037; /* --color-ink-cocoa */
+  text-shadow: none;
+}
+
+/* Browsers lay the highlight over a picture, so there it is only a tint. */
+img::selection,
+svg::selection,
+video::selection {
+  background-color: rgb(255 201 211 / 0.4);
+}
+
 h1,
 h2,
 h3,
