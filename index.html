@@ -44,9 +44,43 @@
       }, true)
     </script>
     <!-- Microsoft Clarity (project zvs6qim4wc). Only on the live site, so
-         local previews (localhost) and Vercel preview links aren't recorded. -->
+         local previews (localhost) and Vercel preview links aren't recorded.
+         To keep your own visits out, open the site once with ?clarity=off in
+         each browser you use; ?clarity=on undoes it. -->
     <script type="text/javascript">
-      if (/(^|\.)danicaayson\.com$/.test(location.hostname)) {
+      var clarityOff = (function () {
+        var choice = new URLSearchParams(location.search).get('clarity')
+        var asked = choice === 'off' || choice === 'on'
+        var off = choice === 'off'
+        var saved = true
+        try {
+          if (choice === 'off') localStorage.setItem('clarity-off', '1')
+          if (choice === 'on') localStorage.removeItem('clarity-off')
+          off = localStorage.getItem('clarity-off') === '1'
+        } catch (err) {
+          saved = false
+        }
+        if (asked) {
+          // Tidy the address, so a copied link doesn't opt someone else out.
+          var url = new URL(location.href)
+          url.searchParams.delete('clarity')
+          history.replaceState(history.state, '', url)
+          addEventListener('DOMContentLoaded', function () {
+            var note = document.createElement('div')
+            note.setAttribute('role', 'status')
+            note.textContent = !saved
+              ? "This browser blocks storage, so the choice couldn't be saved."
+              : off
+                ? "Your visits in this browser won't be recorded."
+                : 'Visits in this browser can be recorded again.'
+            note.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 20px;border-radius:16px;background:#6e5037;color:#fffcf7;font:16px/1.4 Raleway,system-ui,sans-serif;text-align:center'
+            document.body.appendChild(note)
+            setTimeout(function () { note.remove() }, 6000)
+          })
+        }
+        return off
+      })()
+      if (!clarityOff && /(^|\.)danicaayson\.com$/.test(location.hostname)) {
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
             t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
