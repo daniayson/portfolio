@@ -1,0 +1,41 @@
+.coming-soon {
+  min-width: 0;
+}
+
+.coming-soon__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Beside Mellow, it sits 90px (of 480) below the top of the row, as in Figma. */
+@container page (min-width: 768px) {
+  .coming-soon__art {
+    margin-top: 18.75%;
+  }
+}
+
+.coming-soon__string {
+  fill: none;
+  stroke: var(--color-border-sand);
+  stroke-width: 3.39;
+  stroke-linecap: round;
+}
+
+.coming-soon__paper {
+  fill: var(--color-surface-warm-cream);
+  stroke: var(--color-border-sand);
+  stroke-width: 1.5;
+}
+
+.coming-soon__text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28.62px;
+  fill: var(--color-ink-cocoa);
+}
+
+.coming-soon__accent {
+  fill: var(--color-pink-deep);
+}

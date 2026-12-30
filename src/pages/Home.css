@@ -390,7 +390,7 @@
 
 @container page (min-width: 768px) {
   .projects {
-    padding: calc(56px + 4 * var(--pt)) calc(64px + 136 * var(--pt)) calc(96px + 64 * var(--pt));
+    padding: calc(56px + 4 * var(--pt)) calc(64px + 136 * var(--pt)) calc(96px + 4 * var(--pt));
   }
 
   .projects__inner {

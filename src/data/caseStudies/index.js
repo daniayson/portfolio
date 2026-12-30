@@ -1,11 +1,12 @@
-// Case studies in "Next project" order (Figma prototype: Surf AI → CodeLab → Mellow → Campus Rec → Surf AI).
+// Case studies in "Next project" order (Figma prototype: Surf AI → CodeLab → Mellow → Surf AI).
 import surfAi from './surfAi'
 import codelab from './codelab'
 import mellow from './mellow'
-import campusRec from './campusRec'
 import { caseStudyPath } from '../links'
 
-export const caseStudies = [surfAi, codelab, mellow, campusRec]
+// UC Davis Campus Recreation (./campusRec.js) is off the site for now. Import it and
+// add it here, and to data/projects.js, to bring it back.
+export const caseStudies = [surfAi, codelab, mellow]
 
 export { caseStudyPath }
 

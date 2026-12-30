@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import NavBar from '../components/nav/NavBar'
 import Footer from '../components/footer/Footer'
 import ProjectCard from '../components/project/ProjectCard'
+import ComingSoonTag from '../components/project/ComingSoonTag'
 import { ColorBlock, CreativityBlock, NameBlock } from '../components/blocks/FlipBlock'
 import { LeftHeroBlocks, NameBlocks, RightHeroBlocks } from '../components/blocks/DecorBlocks'
 import useFlipLift from '../components/blocks/useFlipLift'
@@ -219,6 +220,7 @@ function Projects() {
           {projects.map((p) => (
             <ProjectCard key={p.slug} href={caseStudyPath(p.slug)} {...p} />
           ))}
+          <ComingSoonTag />
         </div>
       </div>
     </section>

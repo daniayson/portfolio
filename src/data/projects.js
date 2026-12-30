@@ -6,10 +6,9 @@ import codeLab from '../assets/covers/codelab.avif'
 import codeLabVideo from '../assets/covers/codelab.mp4'
 import mellow from '../assets/covers/mellow.avif'
 import mellowVideo from '../assets/covers/mellow.mp4'
-import campusRec from '../assets/covers/campus-rec.avif'
-import campusRecVideo from '../assets/covers/campus-rec.mp4'
 
-// Order and copy follow the Home frame. `accent` is the image border color.
+// Order and copy follow the Home frame (ComingSoonTag fills the fourth spot).
+// `accent` is the image border color.
 export const projects = [
   {
     slug: 'surf-ai',
@@ -40,15 +39,5 @@ export const projects = [
     image: mellow,
     video: mellowVideo,
     accent: 'var(--color-accent-lavender)',
-  },
-  {
-    slug: 'campus-rec',
-    title: 'UC Davis Campus Recreation',
-    description:
-      'Mobile app redesign focused on improving navigation and usability for students.',
-    tags: ['Mobile Design', 'Design Challenge'],
-    image: campusRec,
-    video: campusRecVideo,
-    accent: 'var(--color-accent-sky)',
   },
 ]
