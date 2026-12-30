@@ -38,39 +38,3 @@
 .project-image__video[data-started] {
   opacity: 1;
 }
-
-.project-image__toggle {
-  position: absolute;
-  right: 28px;
-  bottom: 24px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(36 26 20 / 0.7);
-  color: #fff;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity var(--dur-card) var(--ease-out);
-}
-
-.project-image:hover .project-image__toggle,
-.project-image__toggle:focus-visible,
-.project-image__toggle[data-paused] {
-  opacity: 1;
-}
-
-.project-image__toggle:focus-visible {
-  outline: 2px solid var(--color-pink-deep);
-  outline-offset: 3px;
-}
-
-/* No hover on touch screens: leave the whole cover as one tap target for the case study. */
-@media (hover: none) {
-  .project-image__toggle {
-    display: none;
-  }
-}

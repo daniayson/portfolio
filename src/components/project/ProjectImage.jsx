@@ -3,15 +3,18 @@ import Link from '../link/Link'
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion'
 import './ProjectImage.css'
 
+const canHover = () => window.matchMedia('(hover: hover)').matches
+
 /**
  * "Project Image - <name>": bordered, rounded cover that shrinks to 95%
  * on hover (smart animate 250ms ease-out) and links to the case study.
  *
- * With a `video`, the cover loops silently on top of `image` (its first frame):
- * - It downloads only when the card is near the screen, and plays only while on screen.
- * - Until it plays, or if it can't (low power mode, an error), the still image shows.
+ * With a `video`, the cover animates on top of `image` (its first frame):
+ * - It plays from the start on hover or keyboard focus, and returns to the still after.
+ * - Touch screens have no hover, so there it loops while the card is on screen.
+ * - It downloads only when the card is near the screen, so it's ready to play.
+ * - If it can't play (low power mode, an error), the still image stays.
  * - Reduced motion or data saver: just the still image.
- * - A pause/play button shows on hover, keyboard focus, or while paused (WCAG 2.2.2).
  */
 export default function ProjectImage({ href, image, video, accent, title }) {
   const wrapRef = useRef(null)
@@ -19,12 +22,14 @@ export default function ProjectImage({ href, image, video, accent, title }) {
   const reduced = usePrefersReducedMotion()
   const [near, setNear] = useState(false)
   const [visible, setVisible] = useState(false)
-  const [started, setStarted] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [started, setStarted] = useState(false) // really playing: show it over the still
   const [failed, setFailed] = useState(false)
-  const [paused, setPaused] = useState(false) // paused by the visitor
 
   const allowed = Boolean(video) && !reduced && !failed && !navigator.connection?.saveData
   const showVideo = allowed && near
+  const play = hovered || focused || (visible && !canHover())
 
   useEffect(() => {
     const el = wrapRef.current
@@ -42,13 +47,27 @@ export default function ProjectImage({ href, image, video, accent, title }) {
 
   useEffect(() => {
     const v = videoRef.current
-    if (!v) return
-    if (visible && !paused) v.play().catch(() => {})
-    else v.pause()
-  }, [showVideo, visible, paused])
+    if (!v || !play) return
+    v.play().catch(() => {})
+    return () => {
+      v.pause()
+      setStarted(false)
+      // Rewind once the fade back to the still is over, unless it's playing again.
+      setTimeout(() => {
+        if (v.paused) v.currentTime = 0
+      }, 250)
+    }
+  }, [showVideo, play])
 
   return (
-    <div className="project-image" ref={wrapRef}>
+    <div
+      className="project-image"
+      ref={wrapRef}
+      onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+    >
       <Link className="project-image__link" href={href} style={{ '--accent': accent }}>
         <img src={image} alt={`${title} case study`} width="1600" height="1202" />
         {showVideo && (
@@ -64,29 +83,11 @@ export default function ProjectImage({ href, image, video, accent, title }) {
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
-            onPlaying={() => setStarted(true)}
+            onPlaying={(e) => !e.currentTarget.paused && setStarted(true)}
             onError={() => setFailed(true)}
           />
         )}
       </Link>
-      {showVideo && started && (
-        <button
-          type="button"
-          className="project-image__toggle"
-          data-cursor="grow"
-          data-paused={paused || undefined}
-          aria-label={`${paused ? 'Play' : 'Pause'} ${title} preview`}
-          onClick={() => setPaused((p) => !p)}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-            {paused ? (
-              <path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6Z" />
-            ) : (
-              <path d="M3 1h1.5a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm6.5 0H11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z" />
-            )}
-          </svg>
-        </button>
-      )}
     </div>
   )
 }
