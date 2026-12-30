@@ -9,10 +9,39 @@
   overflow: visible;
 }
 
-/* Beside Mellow, it sits 90px (of 480) below the top of the row, as in Figma. */
+/* Beside Mellow, it is centred on the height of that cover, as in Figma
+   (the drawing is 300 / 480 = 62.5% as tall as it is wide). */
 @container page (min-width: 768px) {
   .coming-soon__art {
-    margin-top: 18.75%;
+    margin-top: calc(var(--project-image-h) / 2 - 31.25% + 1px);
+  }
+}
+
+/* Hover: the tag swings up from the end of its string and settles, with each
+   block turning a little on its own. Read on the drawing's box, which stays
+   put, so the moving tag can't slip out from under the pointer. */
+.coming-soon__swing,
+.coming-soon__block {
+  --spring: linear(0, 0.125, 0.422, 0.769, 1.071, 1.268, 1.344, 1.317, 1.222, 1.102, 0.993, 0.917, 0.883, 0.886, 0.916, 0.957, 0.996, 1.025, 1.039, 1.04, 1.032, 1.018, 1.004, 0.993, 0.987, 0.986, 0.988, 0.993, 1);
+  transition: transform 1000ms var(--spring);
+}
+
+.coming-soon__swing {
+  transform-origin: 12px 165px;
+}
+
+.coming-soon__block {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .coming-soon__art:hover .coming-soon__swing {
+    transform: rotate(-3deg);
+  }
+
+  .coming-soon__art:hover .coming-soon__block {
+    transform: rotate(var(--turn));
   }
 }
 

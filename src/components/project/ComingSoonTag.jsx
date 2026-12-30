@@ -16,40 +16,50 @@ const SPARKLE_FLOWER =
 
 const c = (name) => `var(--color-${name})`
 
-/** A tilted decor block: `size` wide, its shape drawn in a `box`-wide square and clipped to the corners. */
-function Block({ id, matrix, size, box, bg, fg, shape }) {
+/**
+ * A tilted decor block: `size` wide, its shape drawn in a `box`-wide square and
+ * clipped to the corners. `turn` is how far it turns on hover.
+ */
+function Block({ id, matrix, size, box, bg, fg, shape, turn }) {
   const r = (box * 20) / 123
   return (
-    <g transform={`matrix(${matrix}) scale(${size / box})`}>
-      <clipPath id={id}>
-        <rect width={box} height={box} rx={r} />
-      </clipPath>
-      <rect width={box} height={box} rx={r} style={{ fill: bg }} />
-      <path d={shape} clipPath={`url(#${id})`} style={{ fill: fg }} />
+    <g className="coming-soon__block" style={{ '--turn': turn }}>
+      <g transform={`matrix(${matrix}) scale(${size / box})`}>
+        <clipPath id={id}>
+          <rect width={box} height={box} rx={r} />
+        </clipPath>
+        <rect width={box} height={box} rx={r} style={{ fill: bg }} />
+        <path d={shape} clipPath={`url(#${id})`} style={{ fill: fg }} />
+      </g>
     </g>
   )
 }
 
 /**
  * The fourth spot in the project grid: a paper tag saying more projects are on
- * the way. Not a link, since there is nothing to open yet.
+ * the way. It swings a little on hover. Not a link, since there is nothing to open yet.
  */
 export default function ComingSoonTag() {
   return (
     <div className="coming-soon">
-      <svg className="coming-soon__art" viewBox="0 90 480 300" role="img" aria-label="…and more projects coming soon!">
-        <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 8.706 248.566)" d={STRING_BACK} />
-        <path className="coming-soon__paper" transform="matrix(.981 -.192 .227 .974 40.938 210.64)" fillRule="evenodd" d={PAPER} />
-        <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 11.194 260.476)" d={STRING_FRONT} />
-        <Block id="tag-circle-flower" matrix=".965 -.262 .262 .965 374.162 170.222" size={50.1} box={98.739} bg={c('green-moss')} fg={c('green-leaf')} shape={CIRCLE_FLOWER} />
-        <Block id="tag-pointed-flower" matrix=".927 -.375 .375 .927 78.315 333.975" size={55.3} box={100} bg={c('pink-petal')} fg={c('pink-blush')} shape={POINTED_FLOWER} />
-        <g className="coming-soon__text">
-          <text transform="matrix(.978 -.208 .208 .978 107.285 235.261)" y="27">
-            ...&amp; more <tspan className="coming-soon__accent">projects</tspan>
-          </text>
-          <text transform="matrix(.978 -.208 .208 .978 115.531 272.655)" y="27">coming soon!</text>
+      <svg className="coming-soon__art" viewBox="0 0 480 300" role="img" aria-label="…and more projects coming soon!">
+        <g className="coming-soon__swing">
+          {/* The frame has 90px of empty space above the tag. */}
+          <g transform="translate(0 -90)">
+            <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 8.706 248.566)" d={STRING_BACK} />
+            <path className="coming-soon__paper" transform="matrix(.981 -.192 .227 .974 40.938 210.64)" fillRule="evenodd" d={PAPER} />
+            <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 11.194 260.476)" d={STRING_FRONT} />
+            <Block id="tag-circle-flower" matrix=".965 -.262 .262 .965 374.162 170.222" size={50.1} box={98.739} bg={c('green-moss')} fg={c('green-leaf')} shape={CIRCLE_FLOWER} turn="-8deg" />
+            <Block id="tag-pointed-flower" matrix=".927 -.375 .375 .927 78.315 333.975" size={55.3} box={100} bg={c('pink-petal')} fg={c('pink-blush')} shape={POINTED_FLOWER} turn="12deg" />
+            <g className="coming-soon__text">
+              <text transform="matrix(.978 -.208 .208 .978 107.285 235.261)" y="27">
+                ...&amp; more <tspan className="coming-soon__accent">projects</tspan>
+              </text>
+              <text transform="matrix(.978 -.208 .208 .978 115.531 272.655)" y="27">coming soon!</text>
+            </g>
+            <Block id="tag-sparkle-flower" matrix=".953 .303 -.303 .953 361.307 98.326" size={60.4} box={100} bg={c('gold-amber')} fg={c('gold-butter')} shape={SPARKLE_FLOWER} turn="10deg" />
+          </g>
         </g>
-        <Block id="tag-sparkle-flower" matrix=".953 .303 -.303 .953 361.307 98.326" size={60.4} box={100} bg={c('gold-amber')} fg={c('gold-butter')} shape={SPARKLE_FLOWER} />
       </svg>
     </div>
   )
