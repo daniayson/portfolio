@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import SafeImage from './SafeImage'
+import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion'
 
 /** Videos live in /public/videos/<project>/<name>.mp4 (H.264), with an optional .webm. */
 const VIDEO_ROOT = '/videos/'
@@ -19,19 +20,6 @@ function probe(url) {
     )
   }
   return probes.get(url)
-}
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const on = () => setReduced(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return reduced
 }
 
 /**

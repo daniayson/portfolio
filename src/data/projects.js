@@ -1,7 +1,13 @@
-import surfAi from '../assets/figma/project-surfai.png'
-import codeLab from '../assets/figma/project-codelab.png'
-import mellow from '../assets/figma/project-mellow.png'
-import ucDavis from '../assets/figma/project-ucdavis.png'
+// Each cover is a looping video plus a still of its first frame. The still shows until the
+// video plays, so re-export both together from Figma (Cards page, "Cover animations").
+import surfAi from '../assets/covers/surf-ai.avif'
+import surfAiVideo from '../assets/covers/surf-ai.mp4'
+import codeLab from '../assets/covers/codelab.avif'
+import codeLabVideo from '../assets/covers/codelab.mp4'
+import mellow from '../assets/covers/mellow.avif'
+import mellowVideo from '../assets/covers/mellow.mp4'
+import campusRec from '../assets/covers/campus-rec.avif'
+import campusRecVideo from '../assets/covers/campus-rec.mp4'
 
 // Order and copy follow the Home frame. `accent` is the image border color.
 export const projects = [
@@ -12,6 +18,7 @@ export const projects = [
       'Design system and homepage redesign for an AI-native B2B financial intelligence platform.',
     tags: ['B2B Design', 'Design System'],
     image: surfAi,
+    video: surfAiVideo,
     accent: 'var(--color-accent-orchid)',
   },
   {
@@ -21,6 +28,7 @@ export const projects = [
       'Contribution dashboard for tracking, ranking, and recognizing member work.',
     tags: ['Web Design', '0 to 1 project'],
     image: codeLab,
+    video: codeLabVideo,
     accent: 'var(--color-utility-light-gray)',
   },
   {
@@ -30,6 +38,7 @@ export const projects = [
       'Personal finance app targeting young adults to build better financial habits.',
     tags: ['Mobile Design', 'UX Research'],
     image: mellow,
+    video: mellowVideo,
     accent: 'var(--color-accent-lavender)',
   },
   {
@@ -38,7 +47,8 @@ export const projects = [
     description:
       'Mobile app redesign focused on improving navigation and usability for students.',
     tags: ['Mobile Design', 'Design Challenge'],
-    image: ucDavis,
+    image: campusRec,
+    video: campusRecVideo,
     accent: 'var(--color-accent-sky)',
   },
 ]
