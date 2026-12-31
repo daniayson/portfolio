@@ -20,7 +20,7 @@ export default function CaseStudyPage({ slug }) {
 
   useLayoutEffect(() => {
     if (!found) return
-    document.title = `${found.study.title} — ${SITE}`
+    document.title = `${SITE} - ${found.study.title}`
     setMeta('description', found.study.metaDescription)
     if (!location.hash) window.scrollTo(0, 0)
   }, [found])

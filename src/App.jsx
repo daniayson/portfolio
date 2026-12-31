@@ -18,6 +18,7 @@ const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('
 const ComponentPreview = import.meta.env.DEV && lazy(() => import('./pages/dev/ComponentPreview'))
 // The title and description from index.html, put back when leaving a case study.
 const DEFAULT_TITLE = document.title
+const PAGE_TITLES = { play: 'Danica Ayson - Play', about: 'Danica Ayson - About' }
 const HAD_DESCRIPTION = !!document.querySelector('meta[name="description"]')
 
 /** After an in-app navigation: the top of the page (or its #section), or, on back/forward, where you were. */
@@ -70,7 +71,7 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.page = page
     if (page === 'work') return // CaseStudyPage sets its own title and description
-    document.title = DEFAULT_TITLE
+    document.title = PAGE_TITLES[page] ?? DEFAULT_TITLE
     if (!HAD_DESCRIPTION) document.querySelector('meta[name="description"]')?.remove()
   }, [page, path])
   useRouteScroll(route)
