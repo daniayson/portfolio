@@ -172,7 +172,7 @@ export default {
         },
         {
           type: 'annotated',
-          caption: 'Reducing visual clutter',
+          caption: 'Reducing visual clutter.',
           before: {
             media: { src: historyBefore, w: 217, h: 439, alt: 'Original History screen with a different color for every category' },
             notes: [
