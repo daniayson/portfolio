@@ -1088,8 +1088,7 @@
   .takeaway__panel,
   .next-project__button,
   .next-project__button svg,
-  .slideshow__slide,
-  .media-video__toggle {
+  .slideshow__slide {
     transition: none;
   }
 }
@@ -1126,32 +1125,108 @@
   visibility: hidden;
 }
 
-.media-video__toggle {
+/* Pause and replay: bottom right on wide recordings, bottom centre on phone
+   screens (clear of their round corners). */
+.media-video__controls {
   position: absolute;
-  right: 12px;
+  right: 22px; /* room for the Replay label, wider than its button */
   bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgb(36 26 20 / 0.7);
-  color: #fff;
-  cursor: pointer;
+  display: flex;
+  gap: 8px;
   opacity: 0;
-  transition: opacity 200ms var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 }
 
-/* Shown on hover, on keyboard focus, and whenever the video is paused (e.g. reduced motion). */
-.media-video:hover .media-video__toggle,
-.media-video__toggle:focus-visible,
-.media-video[data-state='paused'] .media-video__toggle {
+.csr-media--portrait .media-video__controls {
+  right: 50%;
+  bottom: 5%;
+  translate: 50% 0;
+}
+
+.media-video:hover .media-video__controls,
+.media-video__controls:has(:focus-visible),
+.media-video[data-state='paused'] .media-video__controls {
   opacity: 1;
 }
 
-.media-video__toggle:focus-visible {
+/* No hover on touch screens, so there they always show, a little smaller. */
+@media (hover: none) {
+  .media-video__controls {
+    opacity: 1;
+  }
+  .media-video > .media-video__controls > .media-video__btn {
+    width: 34px;
+    height: 34px;
+  }
+  .csr-media:not(.csr-media--portrait) .media-video__controls {
+    right: 8px;
+    bottom: 8px;
+  }
+}
+
+.media-video__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-canvas);
+  color: var(--color-ink-cocoa);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.22);
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.media-video__btn:focus-visible {
   outline: 2px solid var(--color-pink-deep);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+/* The name, in the same pink pill as the cursor's labels. */
+.media-video__tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: var(--cursor-label-pad-y) var(--cursor-label-pad-x);
+  border-radius: 50px;
+  background: var(--color-pink-petal);
+  font-family: var(--font-sans);
+  font-size: var(--cursor-label-size);
+  font-weight: 700;
+  line-height: var(--cursor-label-lh);
+  color: var(--color-surface-canvas);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity 0.15s var(--ease-out),
+    translate 0.15s var(--ease-out);
+}
+
+.media-video__btn:focus-visible .media-video__tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) {
+  .media-video__btn:hover {
+    background: var(--color-pink-petal);
+    color: var(--color-surface-canvas);
+  }
+  .media-video__btn:hover .media-video__tip {
+    opacity: 1;
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-video__controls,
+  .media-video__btn,
+  .media-video__tip {
+    transition: none;
+  }
 }

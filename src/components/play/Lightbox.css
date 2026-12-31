@@ -1,0 +1,95 @@
+/* Enlarged gallery picture, over the project popup. The picture keeps its
+   shape, fits the screen, and never goes past its real size (so it stays
+   sharp). The x sits beside its top right corner; on narrow screens, above it. */
+.lightbox {
+  --x-size: 44px;
+  --x-gap: 14px;
+  --side: calc(var(--x-size) + var(--x-gap) + 16px);
+  --top: 32px;
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-popup) + 1);
+  display: grid;
+  place-items: center;
+  background: rgb(25 25 28 / 0.78); /* Utility/Charcoal, darker than the popup's dim */
+  animation: popup-dim-in var(--dur-popup-dim) var(--ease-popup) both;
+}
+
+.lightbox.is-closing {
+  animation: popup-dim-out var(--dur-popup-dim) var(--ease-popup) both;
+}
+
+.lightbox__figure {
+  position: relative;
+  animation: lightbox-in var(--dur-popup) var(--ease-popup) both;
+}
+
+.lightbox.is-closing .lightbox__figure {
+  animation: lightbox-out var(--dur-popup-dim) var(--ease-popup) both;
+}
+
+@keyframes lightbox-in {
+  from {
+    transform: scale(0.88);
+  }
+}
+@keyframes lightbox-out {
+  to {
+    transform: scale(0.94);
+  }
+}
+
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--side));
+  max-height: calc(100svh - 2 * var(--top));
+  border-radius: 16px;
+  background: var(--color-surface-canvas); /* behind see-through artwork */
+  box-shadow: var(--shadow-popup);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--x-gap));
+  display: grid;
+  place-items: center;
+  width: var(--x-size);
+  height: var(--x-size);
+  border-radius: 50%;
+  background: var(--color-pink-petal);
+  color: var(--color-surface-canvas);
+  transition: background-color var(--dur-link) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .lightbox__close:hover {
+    background: var(--color-pink-deep);
+  }
+}
+
+.lightbox__close:focus-visible {
+  outline-color: var(--color-gold-butter);
+  border-radius: 50%;
+}
+
+@media (max-width: 767.98px) {
+  .lightbox {
+    --side: 16px;
+    --top: calc(var(--x-size) + var(--x-gap) + 16px);
+  }
+  .lightbox__close {
+    top: calc(-1 * (var(--x-size) + var(--x-gap)));
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__figure,
+  .lightbox.is-closing .lightbox__figure {
+    animation: none;
+  }
+}

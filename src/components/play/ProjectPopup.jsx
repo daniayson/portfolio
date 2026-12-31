@@ -1,13 +1,18 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Tile from './Tile'
+import Lightbox from './Lightbox'
 import './ProjectPopup.css'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const EXIT_FALLBACK_MS = 800 // in case animationend never fires
 
-/** One gallery image at its Figma shape; a gray box until `src` is set. */
+/** Opens a gallery image enlarged: (image, the button that was clicked). */
+const ZoomContext = createContext(() => {})
+
+/** One gallery image at its Figma shape; click to enlarge. A gray box until `src` is set. */
 function GalleryImage({ image }) {
+  const zoom = useContext(ZoomContext)
   const style = { '--w': image.w, '--h': image.h }
   const cls = `popup-img${image.framed ? ' popup-img--framed' : ''}`
   if (!image.src) {
@@ -15,7 +20,15 @@ function GalleryImage({ image }) {
   }
   return (
     <div className={cls} style={style}>
-      <img src={image.src} alt={image.alt} width={image.w} height={image.h} loading="lazy" decoding="async" />
+      <button
+        type="button"
+        className="popup-img__zoom"
+        onClick={(e) => zoom(image, e.currentTarget)}
+        aria-label={`Enlarge picture: ${image.alt}`}
+        data-cursor="grow"
+      >
+        <img src={image.src} alt="" width={image.w} height={image.h} loading="lazy" decoding="async" />
+      </button>
     </div>
   )
 }
@@ -175,6 +188,25 @@ export default function ProjectPopup({ project, open, onClose, onExited }) {
   const exitedRef = useRef(false)
   const downOutside = useRef(false)
 
+  // The enlarged picture; it stays set through its exit animation.
+  const [zoomed, setZoomed] = useState(null)
+  const [zoomOpen, setZoomOpen] = useState(false)
+  const zoomFrom = useRef(null)
+  const openZoom = useCallback((image, button) => {
+    zoomFrom.current = button
+    setZoomed(image)
+    setZoomOpen(true)
+  }, [])
+  const closeZoom = useCallback(() => setZoomOpen(false), [])
+  const clearZoom = useCallback(() => setZoomed(null), [])
+
+  // Picture closed: hand focus back to its thumbnail (the popup is no longer inert).
+  useEffect(() => {
+    if (zoomed || !zoomFrom.current) return
+    zoomFrom.current.focus({ preventScroll: true })
+    zoomFrom.current = null
+  }, [zoomed])
+
   // Lock the page behind it (the gutter keeps the scrollbar's space).
   useLayoutEffect(() => {
     const html = document.documentElement
@@ -187,9 +219,9 @@ export default function ProjectPopup({ project, open, onClose, onExited }) {
     if (open) dialogRef.current?.focus({ preventScroll: true })
   }, [open])
 
-  // Esc closes; Tab stays inside.
+  // Esc closes; Tab stays inside. An enlarged picture handles its own keys.
   useEffect(() => {
-    if (!open) return
+    if (!open || zoomOpen) return
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault()
@@ -213,7 +245,7 @@ export default function ProjectPopup({ project, open, onClose, onExited }) {
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [open, onClose])
+  }, [open, onClose, zoomOpen])
 
   // Closing: wait for the exit animation, with a fallback.
   useEffect(() => {
@@ -244,9 +276,10 @@ export default function ProjectPopup({ project, open, onClose, onExited }) {
   const large = project.galleryImageSize === 'large'
   const titleCls = `popup__title${project.titleSize === 'small' ? ' popup__title--small' : ''}`
 
-  return createPortal(
+  const popup = createPortal(
     <div
       className={`popup${large ? ' popup--large' : ''} ${open ? 'is-open' : 'is-closing'}`}
+      inert={!!zoomed}
       onPointerDown={onPointerDown}
       onClick={onClick}
       onAnimationEnd={(e) => {
@@ -302,5 +335,13 @@ export default function ProjectPopup({ project, open, onClose, onExited }) {
       </div>
     </div>,
     document.body,
+  )
+
+  // Beside the popup, not inside it, so its clicks never reach the popup.
+  return (
+    <>
+      <ZoomContext value={openZoom}>{popup}</ZoomContext>
+      {zoomed && <Lightbox image={zoomed} open={open && zoomOpen} onClose={closeZoom} onExited={clearZoom} />}
+    </>
   )
 }

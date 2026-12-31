@@ -22,6 +22,26 @@ function probe(url) {
   return probes.get(url)
 }
 
+/** A round button over the video; its name pops up above it on hover or keyboard focus. */
+function Control({ label, alt, onClick, children }) {
+  return (
+    <button
+      type="button"
+      className="media-video__btn"
+      data-cursor="hide"
+      aria-label={`${label} video${alt ? `: ${alt}` : ''}`}
+      onClick={onClick}
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        {children}
+      </svg>
+      <span className="media-video__tip" aria-hidden="true">
+        {label}
+      </span>
+    </button>
+  )
+}
+
 /**
  * A looping, muted screen recording (Figma video fill, no controls in the prototype).
  *
@@ -29,7 +49,8 @@ function probe(url) {
  * - Checks for the file and loads it (preload="metadata") only when it nears the viewport.
  * - Plays only while visible, and pauses when scrolled away or when `active` is false.
  * - Reduced motion: no autoplay; the poster shows with a play button.
- * - A small pause/play button shows on hover, keyboard focus, or while paused (WCAG 2.2.2).
+ * - Pause/play and replay buttons show on hover, keyboard focus or while paused (WCAG 2.2.2),
+ *   and always on touch screens. Each one's name pops up above it on hover.
  * - If the video fails, the poster stays.
  *
  * `video`: '<project>/<name>' (no extension). `poster`: imported image URL.
@@ -101,6 +122,13 @@ export default function MediaVideo({
   }, [shouldPlay, hasVideo])
 
   const toggle = () => setUserPlaying(!playing)
+  // From the start, and playing, even if it was paused.
+  const replay = () => {
+    const v = videoRef.current
+    v.currentTime = 0
+    setUserPlaying(true)
+    v.play().catch(() => {})
+  }
 
   return (
     <div
@@ -144,24 +172,18 @@ export default function MediaVideo({
         </video>
       )}
       {hasVideo && (
-        <button
-          type="button"
-          className="media-video__toggle"
-          data-cursor="grow"
-          aria-label={playing ? `Pause video${alt ? `: ${alt}` : ''}` : `Play video${alt ? `: ${alt}` : ''}`}
-          onClick={toggle}
-        >
-          {playing ? (
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-              <rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor" />
-              <rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M3 1.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L4.2.9A.8.8 0 0 0 3 1.6Z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
+        <div className="media-video__controls">
+          <Control label={playing ? 'Pause' : 'Play'} alt={alt} onClick={toggle}>
+            {playing ? (
+              <path d="M5.5 4h2.6v12H5.5zM11.9 4h2.6v12h-2.6z" fill="currentColor" stroke="currentColor" strokeLinejoin="round" />
+            ) : (
+              <path d="M6.5 4.2v11.6l9-5.8z" fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            )}
+          </Control>
+          <Control label="Replay" alt={alt} onClick={replay}>
+            <path d="M4.2 10a5.8 5.8 0 1 0 1.9-4.3L4 7.6M4 3.6v4h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </Control>
+        </div>
       )}
     </div>
   )
