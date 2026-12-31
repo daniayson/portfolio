@@ -451,7 +451,6 @@
 
 .about-tabs__tab {
   position: relative;
-  z-index: 2;
   flex: none;
   margin: 0;
   padding:
@@ -477,27 +476,6 @@
   inset: auto 0 -1px;
   height: 2px;
   background: var(--color-surface-card);
-}
-
-/* The tabs behind it: each tucks under the one before and stops at the line. */
-.about-tabs__back {
-  --show: calc(50px + 50 * var(--pp) + 122 * var(--pt)); /* 50 / 100 / 222 */
-  --drop: calc(8px + 3 * var(--pp) + 3 * var(--pt)); /* 8 / 11 / 14 */
-  position: relative;
-  z-index: 1;
-  flex: none;
-  align-self: stretch;
-  width: calc(var(--show) + var(--tab-r));
-  margin: var(--drop) 0 var(--tab-line) calc(-1 * var(--tab-r));
-  border-radius: 0 var(--tab-r) 0 0;
-  background-color: #ebe7df;
-}
-
-.about-tabs__back--far {
-  --show: calc(50px + 50 * var(--pp) + 130 * var(--pt)); /* 50 / 100 / 230 */
-  --drop: calc(17px + 7 * var(--pp) + 8 * var(--pt)); /* 17 / 24 / 32 */
-  z-index: 0;
-  background-color: #e0dbd1;
 }
 
 .about-tabs__panel {

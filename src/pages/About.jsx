@@ -119,8 +119,6 @@ export default function About() {
             <h2 id="about-tabs-title" className="about-tabs__tab">
               {tabs.title}
             </h2>
-            <span className="about-tabs__back" aria-hidden="true" />
-            <span className="about-tabs__back about-tabs__back--far" aria-hidden="true" />
           </div>
           <div className="about-tabs__panel">
             <Favorites {...favorites} />
