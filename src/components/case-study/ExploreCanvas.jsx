@@ -20,6 +20,8 @@ const ICONS = {
  * A big image seen through a small window: drag to move around it, with a
  * mouse or a finger. Zoom with the buttons, a pinch, ctrl/cmd + scroll or a
  * double click. A plain scroll still moves the page.
+ * The mouse turns into "Drag me!" over it (CustomCursor); touch screens have no
+ * mouse, so they show the same words in the corner until the first drag.
  * Keyboard: arrows move, + and - zoom, 0 shows everything.
  */
 export default function ExploreCanvas({ media, start = 0.9 }) {
@@ -231,6 +233,7 @@ export default function ExploreCanvas({ media, start = 0.9 }) {
         className="explore__stage"
         role="group"
         tabIndex={0}
+        data-cursor-label="Drag me!"
         aria-label="Explorable image. Arrow keys move, plus and minus zoom, zero shows everything."
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -257,7 +260,7 @@ export default function ExploreCanvas({ media, start = 0.9 }) {
         </div>
       </div>
       <p className={`explore__hint ${ui.touched ? 'is-gone' : ''}`} aria-hidden="true">
-        Drag to explore
+        Drag me!
       </p>
       <div className="explore__controls">
         {button('minus', 'Zoom out', () => zoomBy(1 / STEP), ui.atMin)}

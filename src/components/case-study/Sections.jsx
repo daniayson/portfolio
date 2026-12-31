@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Rich } from './CaseStudyParts'
 import SafeImage from './SafeImage'
 import MediaVideo from './MediaVideo'
@@ -235,6 +236,86 @@ function Phones({ items }) {
   )
 }
 
+/**
+ * One phone and a button per screen: a button shows its screen from the start
+ * and opens its description underneath. The last screen stays under the new
+ * one, so the phone never blinks out while the new one fades in.
+ */
+function Switcher({ items }) {
+  const [shots, setShots] = useState([{ i: 0, key: 0 }])
+  const current = shots.at(-1)
+  const show = (i) => {
+    if (i !== current.i) setShots([current, { i, key: current.key + 1 }])
+  }
+  return (
+    <div className="csr-panel csr-switcher">
+      <div className="csr-switcher__screen">
+        {shots.map((s) => {
+          const m = items[s.i].media
+          const on = s === current
+          return (
+            <div key={s.key} className="csr-switcher__shot" inert={!on}>
+              <div className="csr-media csr-media--portrait" style={{ '--w': `${m.w}px`, '--ar': `${m.w} / ${m.h}`, borderRadius: `${(18 / m.w) * 100}% / ${(18 / m.h) * 100}%` }}>
+                <MediaVideo video={m.video} poster={m.src} alt={m.alt} w={m.w} h={m.h} active={on} />
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <ul className="csr-switcher__list" role="list">
+        {items.map((it, i) => (
+          <li key={it.label}>
+            <button type="button" className="csr-switcher__btn" aria-expanded={i === current.i} aria-controls={`screen-${i}-text`} data-cursor="grow" onClick={() => show(i)}>
+              {it.label}
+            </button>
+            <div className="csr-switcher__fold" id={`screen-${i}-text`} data-open={i === current.i || undefined}>
+              <p className="csr-switcher__text">
+                <Rich text={it.text} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/**
+ * Before and after phones with notes pointing at them. With room, the notes sit
+ * beside the phones on lines, at the Figma spots; otherwise they are a list
+ * under each phone. A note's `y` is its height on the phone in %, `reach` how
+ * far its line runs onto the phone, `line` the line's length, `w` its text
+ * width (Figma px at 1440).
+ */
+function Annotated({ before, after, caption }) {
+  const side = (label, { media, notes }) => (
+    <div className={`csr-annotated__col csr-annotated__col--${label.toLowerCase()}`}>
+      <Pill color={PILL_DEFAULT[label]}>{label}</Pill>
+      <div className="csr-annotated__phone">
+        <SafeImage src={media.src} alt={media.alt} width={media.w} height={media.h} loading="lazy" decoding="async" />
+        <ul className="csr-annotated__notes" role="list">
+          {notes.map((n) => (
+            <li key={n.text} style={{ '--y': `${n.y}%`, '--reach': n.reach, '--line': n.line, '--text-w': n.w }}>
+              <span>{n.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+  return (
+    <figure className="csr-panel csr-annotated">
+      <div className="csr-annotated__wrap">
+        <div className="csr-annotated__row">
+          {side('Before', before)}
+          {side('After', after)}
+        </div>
+      </div>
+      <figcaption className="csr-note">{caption}</figcaption>
+    </figure>
+  )
+}
+
 function Stats({ items }) {
   return (
     <div className="csr-grid csr-stats" data-n={items.length}>
@@ -323,6 +404,8 @@ const BLOCKS = {
   pairs: Pairs,
   feature: Feature,
   phones: Phones,
+  switcher: Switcher,
+  annotated: Annotated,
   stats: Stats,
   versions: Versions,
   quotes: Quotes,

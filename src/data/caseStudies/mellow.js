@@ -7,7 +7,8 @@ import filterAfter from '../../assets/case-studies/mellow/filter-after.avif'
 import detailBefore from '../../assets/case-studies/mellow/detail-before.avif'
 import detailAfter from '../../assets/case-studies/mellow/detail-after.avif'
 import branding from '../../assets/case-studies/mellow/branding.avif'
-import reducingClutter from '../../assets/case-studies/mellow/reducing-clutter.avif'
+import historyBefore from '../../assets/case-studies/mellow/history-before.avif'
+import historyAfter from '../../assets/case-studies/mellow/history-after.avif'
 import final1 from '../../assets/case-studies/mellow/final-1.avif'
 import final2 from '../../assets/case-studies/mellow/final-2.avif'
 import final3 from '../../assets/case-studies/mellow/final-3.avif'
@@ -170,10 +171,25 @@ export default {
           ],
         },
         {
-          type: 'panel',
-          pill: { text: 'Reducing visual clutter', color: 'green' },
-          // Figma: 1320 x 822 image, FIT in a 944 x 545 box, so drawn at 875 x 545.
-          media: { src: reducingClutter, w: 875, h: 545, alt: 'Before and after History screens: calmer cards, a weekly summary, outlined tabs and a consistent nav bar' },
+          type: 'annotated',
+          caption: 'Reducing visual clutter',
+          before: {
+            media: { src: historyBefore, w: 217, h: 439, alt: 'Original History screen with a different color for every category' },
+            notes: [
+              { text: 'Overwhelming and too many colors', y: 45.1, reach: 18, line: 62.4, w: 134 },
+              { text: 'Over budget state unclear', y: 77.5, reach: 29, line: 89.1, w: 134 },
+              { text: 'Nav bar icons inconsistent with cards', y: 92.5, reach: 33, line: 75.5, w: 148 },
+            ],
+          },
+          after: {
+            media: { src: historyAfter, w: 217, h: 439, alt: 'Redesigned History screen with a weekly summary, outlined tabs and calmer cards' },
+            notes: [
+              { text: 'Brief summary of activities', y: 18.5, reach: 30.1, line: 89.1, w: 134 },
+              { text: 'Outlined tabs for better viewing', y: 33.8, reach: 35.5, line: 89.1, w: 134 },
+              { text: 'Updated, easier-to-scan cards', y: 49.1, reach: 20.7, line: 89.1, w: 126 },
+              { text: 'Consistent icons and nav bar is flush against screen', y: 92.5, reach: 30.5, line: 89.1, w: 168.5 },
+            ],
+          },
         },
         {
           type: 'quotes',
@@ -193,21 +209,21 @@ export default {
       ],
       blocks: [
         {
-          type: 'phones',
+          type: 'switcher',
           items: [
             {
               media: finalPhone(final1, 'home-search', 'History screen with transaction and deposit tabs and filters'),
-              pill: { text: 'History & search', color: 'pink' },
+              label: 'History & search',
               text: 'Separate tabs for transactions and deposits, with filters.',
             },
             {
               media: finalPhone(final2, 'detail-screen', 'Transaction detail screen updating the budget as the category changes'),
-              pill: { text: 'Detail screen', color: 'green' },
+              label: 'Detail screen',
               text: 'Edit a category and see the budget impact update.',
             },
             {
               media: finalPhone(final3, 'over-budget', 'Over-budget state with a supportive message'),
-              pill: { text: 'Over-budget state', color: 'pink' },
+              label: 'Over-budget state',
               text: 'Supportive wording nudges instead of punishing.',
             },
           ],

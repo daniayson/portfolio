@@ -65,6 +65,13 @@
   opacity: 0;
 }
 
+/* With a mouse, the cursor itself says it. */
+@media (hover: hover) and (pointer: fine) {
+  .explore__hint {
+    display: none;
+  }
+}
+
 .explore__controls {
   position: absolute;
   right: 14px;
