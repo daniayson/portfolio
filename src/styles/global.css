@@ -53,13 +53,13 @@ body {
 }
 
 /*
- * Highlighted text: cocoa on pale pink (5:1), whatever the text or surface
+ * Highlighted text: dark pink on light pink, whatever the text or surface
  * colour was. Chrome turns a fully opaque highlight see-through, which goes
- * muddy on the greens and browns; 99.6% keeps it the pale pink.
+ * muddy on the greens and browns; 99.6% keeps it the light pink.
  */
 ::selection {
-  background-color: rgb(255 201 211 / 0.996); /* --color-pink-soft */
-  color: #6e5037; /* --color-ink-cocoa */
+  background-color: rgb(255 211 220 / 0.996); /* light pink */
+  color: #b02648; /* dark pink: 4.8:1 on the light pink */
   text-shadow: none;
 }
 
