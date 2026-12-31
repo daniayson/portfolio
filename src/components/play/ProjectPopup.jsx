@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { createPortal } from 'react-dom'
 import Tile from './Tile'
 import Lightbox from './Lightbox'
+import MediaVideo from '../case-study/MediaVideo'
 import './ProjectPopup.css'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -29,6 +30,15 @@ function GalleryImage({ image }) {
       >
         <img src={image.src} alt="" width={image.w} height={image.h} loading="lazy" decoding="async" />
       </button>
+    </div>
+  )
+}
+
+/** A looping recording at its own shape, with the case studies' pause and replay buttons. */
+function GalleryVideo({ video, image }) {
+  return (
+    <div className={`popup-img${image.framed ? ' popup-img--framed' : ''}`} style={{ '--w': image.w, '--h': image.h }}>
+      <MediaVideo video={video} poster={image.src} alt={image.alt} w={image.w} h={image.h} />
     </div>
   )
 }
@@ -114,6 +124,8 @@ function GallerySection({ section, large }) {
     // Large galleries: the section's images in one scrolling strip.
     const images = layout === 'rows' ? section.rows.flat() : section.images
     body = <ScrollStrip images={images} label={heading ?? 'Images'} />
+  } else if (layout === 'video') {
+    body = <GalleryVideo video={section.video} image={section.image} />
   } else if (layout === 'bento') {
     body = (
       <div className="popup-bento">

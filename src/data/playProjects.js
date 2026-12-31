@@ -13,6 +13,8 @@
  * with --gallery-image-height / --gallery-item-width.
  *
  * Gallery sections, by `layout`:
+ *   video     a looping recording, full width: `video` is '<project>/<name>' in
+ *             public/videos/ (no extension), `image` its first frame and alt text
  *   bento     HackDavis: `main` (stacked, left) and `side` (tall, right)
  *   carousel  a row that scrolls sideways; optional `hint` ("Scroll this way! →")
  *   rows      `rows`: lines of images, side by side
@@ -85,6 +87,18 @@ export const playProjects = [
     blurb:
       'Leading UI/UX direction for the 2026 hackathon, from the registration site to internal tools, all made in Figma. :-)',
     gallery: [
+      {
+        heading: 'The application hackers fill out.',
+        layout: 'video',
+        video: 'hackdavis/admissions-application',
+        image: img('hackdavis/admissions-application.jpg', 1920, 1246, 'HackDavis application, from entering an email to submitting', { framed: true }),
+      },
+      {
+        heading: 'The dashboard our team reviews them in.',
+        layout: 'video',
+        video: 'hackdavis/admissions-dashboard',
+        image: img('hackdavis/admissions-dashboard.jpg', 1920, 1246, 'Admissions dashboard, sorting applicants and filtering by status', { framed: true }),
+      },
       {
         layout: 'bento',
         main: [
