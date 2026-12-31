@@ -10,6 +10,8 @@ import LoadingScreen from './components/loading/LoadingScreen'
 import PageTransition from './components/transition/PageTransition'
 import { showLoader } from './lib/intro'
 import { useRoute } from './lib/navigation'
+import useScrollReveal from './lib/scrollReveal'
+import './styles/scroll-reveal.css'
 
 // Dev-only previews: /?preview=components and /?preview=case-study
 const preview = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null
@@ -72,6 +74,7 @@ export default function App() {
     if (!HAD_DESCRIPTION) document.querySelector('meta[name="description"]')?.remove()
   }, [page, path])
   useRouteScroll(route)
+  useScrollReveal(path, page !== 'play' && !preview) // after the scroll: it skips what is on screen
   if (preview === 'components') content = <ComponentPreview />
   if (preview === 'case-study') content = <CaseStudyExample />
   return (

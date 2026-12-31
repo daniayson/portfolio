@@ -135,6 +135,12 @@
   --dur-play-tile: 250ms;
   --ease-play-tile: var(--ease-out);
   --ease-bloom: cubic-bezier(0.34, 1.56, 0.64, 1); /* ease-out-back: overshoot, settle */
+  /* Scroll reveals (scroll-reveal.css) */
+  --reveal-step: 80ms; /* between things arriving together */
+  --reveal-sprout-duration: 800ms;
+  --reveal-grow-duration: 700ms;
+  --reveal-bloom-duration: 800ms;
+  --reveal-pop-duration: 500ms;
   /* Play page bloom (all in ms; Play.jsx reads them). Done within ~1.05s. */
   --bloom-pop-duration: 250ms; /* one tile: scale 0 -> 1 */
   --bloom-fade-duration: 100ms; /* ...fading in over its first 0.1s */

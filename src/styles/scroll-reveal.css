@@ -1,0 +1,86 @@
+/*
+ * Scroll reveals. lib/scrollReveal.js marks what is still below the screen with
+ * data-reveal="<kind>", adds data-revealed as it scrolls in, and removes both
+ * once it has arrived, so nothing here is left on the page afterwards.
+ */
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+[data-revealed] {
+  animation-delay: calc(var(--reveal-i, 0) * var(--reveal-step));
+  animation-fill-mode: backwards;
+}
+
+[data-reveal='sprout'][data-revealed] {
+  animation-name: reveal-sprout;
+  animation-duration: var(--reveal-sprout-duration);
+  animation-timing-function: var(--ease-sprout);
+}
+
+[data-reveal='grow'][data-revealed] {
+  animation-name: reveal-grow;
+  animation-duration: var(--reveal-grow-duration);
+  animation-timing-function: var(--ease-sprout);
+}
+
+[data-reveal='bloom'][data-revealed] {
+  animation-name: reveal-bloom;
+  animation-duration: var(--reveal-bloom-duration);
+  animation-timing-function: var(--ease-sprout);
+}
+
+[data-reveal='pop'][data-revealed] {
+  animation-name: reveal-pop;
+  animation-duration: var(--reveal-pop-duration);
+  animation-timing-function: var(--ease-bloom);
+}
+
+/* Up from behind a ground line at the heading's own foot. The clip and the
+   move match, so that line stays still; the slack keeps accents and tails whole. */
+@keyframes reveal-sprout {
+  from {
+    clip-path: inset(-20% -5% 100% -5%);
+    translate: 0 100%;
+  }
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-grow {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes reveal-bloom {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.94;
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+    transform-origin: 50% 100%;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform-origin: 50% 100%;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
