@@ -1,8 +1,9 @@
 import './ComingSoonTag.css'
 
 // Shapes and placement from Figma, Home frame, "Coming soon (no card)" 1038:7443.
-const PAPER =
-  'M65.6 0C56.4 0 51.5 4 51 12.1C42.3 13.7 34.7 18 29.8 24.3C24.9 30.5 23 38.1 24.7 45.5C17.6 47.2 11.3 50.8 6.9 55.8C2.4 60.8 0 66.9 0 73.1C0 79.4 2.4 85.4 6.9 90.4C11.3 95.4 17.6 99.1 24.7 100.8C23 108.1 24.9 115.8 29.8 122C34.7 128.2 42.3 132.6 51 134.2C51.5 142.2 56.4 146.2 65.6 146.2H343.1C353.7 146.2 358.9 141.8 358.9 132.9V13.4C358.9 4.5 353.7 0 343.1 0Z' +
+const PAPER_EDGE =
+  'M65.6 0C56.4 0 51.5 4 51 12.1C42.3 13.7 34.7 18 29.8 24.3C24.9 30.5 23 38.1 24.7 45.5C17.6 47.2 11.3 50.8 6.9 55.8C2.4 60.8 0 66.9 0 73.1C0 79.4 2.4 85.4 6.9 90.4C11.3 95.4 17.6 99.1 24.7 100.8C23 108.1 24.9 115.8 29.8 122C34.7 128.2 42.3 132.6 51 134.2C51.5 142.2 56.4 146.2 65.6 146.2H343.1C353.7 146.2 358.9 141.8 358.9 132.9V13.4C358.9 4.5 353.7 0 343.1 0Z'
+const PAPER_HOLE =
   'M42 73.1C42 79.1 36.2 83.9 29.2 83.9C22.1 83.9 16.4 79.1 16.4 73.1C16.4 67.2 22.1 62.3 29.2 62.3C36.2 62.3 42 67.2 42 73.1Z'
 const STRING_BACK = 'M71.07 40.79C61.29 26.16 37.98-1.81 14.66.09C6.39.73 1.13 5.82 0 12.17'
 const STRING_FRONT = 'M72.85 29.88C53.3 36.24 23.21 34.97 8.17 21.62C1.41 15.26-.85 6.99.28 0'
@@ -47,7 +48,7 @@ export default function ComingSoonTag() {
           {/* The frame has 90px of empty space above the tag. */}
           <g transform="translate(0 -90)">
             <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 8.706 248.566)" d={STRING_BACK} />
-            <path className="coming-soon__paper" transform="matrix(.981 -.192 .227 .974 40.938 210.64)" fillRule="evenodd" d={PAPER} />
+            <path className="coming-soon__paper" transform="matrix(.981 -.192 .227 .974 40.938 210.64)" fillRule="evenodd" d={PAPER_EDGE + PAPER_HOLE} />
             <path className="coming-soon__string" transform="matrix(.981 -.192 .227 .974 11.194 260.476)" d={STRING_FRONT} />
             <Block id="tag-circle-flower" matrix=".965 -.262 .262 .965 374.162 170.222" size={50.1} box={98.739} bg={c('green-moss')} fg={c('green-leaf')} shape={CIRCLE_FLOWER} turn="-8deg" />
             <Block id="tag-pointed-flower" matrix=".927 -.375 .375 .927 78.315 333.975" size={55.3} box={100} bg={c('pink-petal')} fg={c('pink-blush')} shape={POINTED_FLOWER} turn="12deg" />
@@ -59,6 +60,14 @@ export default function ComingSoonTag() {
             </g>
             <Block id="tag-sparkle-flower" matrix=".953 .303 -.303 .953 361.307 98.326" size={60.4} box={100} bg={c('gold-amber')} fg={c('gold-butter')} shape={SPARKLE_FLOWER} turn="10deg" />
           </g>
+        </g>
+        {/* What the pointer has to be over: the tag's resting outline. It stays
+            put, so the moving tag can't slip out from under the pointer. */}
+        <g className="coming-soon__hit" transform="translate(0 -90)">
+          <path transform="matrix(.981 -.192 .227 .974 40.938 210.64)" d={PAPER_EDGE} />
+          <rect transform="matrix(.965 -.262 .262 .965 374.162 170.222)" width="50.1" height="50.1" rx="8.1" />
+          <rect transform="matrix(.927 -.375 .375 .927 78.315 333.975)" width="55.3" height="55.3" rx="9" />
+          <rect transform="matrix(.953 .303 -.303 .953 361.307 98.326)" width="60.4" height="60.4" rx="9.8" />
         </g>
       </svg>
     </div>

@@ -18,8 +18,17 @@
 }
 
 /* Hover: the tag swings up from the end of its string and settles, with each
-   block turning a little on its own. Read on the drawing's box, which stays
-   put, so the moving tag can't slip out from under the pointer. */
+   block turning a little on its own. Only the tag and its blocks set it off
+   (.coming-soon__hit), not the blank space around them. */
+.coming-soon__art {
+  pointer-events: none;
+}
+
+.coming-soon__hit {
+  fill: none;
+  pointer-events: all;
+}
+
 .coming-soon__swing,
 .coming-soon__block {
   --spring: linear(0, 0.125, 0.422, 0.769, 1.071, 1.268, 1.344, 1.317, 1.222, 1.102, 0.993, 0.917, 0.883, 0.886, 0.916, 0.957, 0.996, 1.025, 1.039, 1.04, 1.032, 1.018, 1.004, 0.993, 0.987, 0.986, 0.988, 0.993, 1);
