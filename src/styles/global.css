@@ -59,7 +59,7 @@ body {
  */
 ::selection {
   background-color: rgb(255 211 220 / 0.996); /* light pink */
-  color: #b02648; /* dark pink: 4.8:1 on the light pink */
+  color: #d94a66; /* dark pink */
   text-shadow: none;
 }
 
