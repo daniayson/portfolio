@@ -47,7 +47,7 @@ function Hills({ onPlant }) {
         fill={hill.fill}
         data-hill={hill.key}
         data-cursor-color="green"
-        data-cursor-label={hint ? 'Plant a sprout' : undefined}
+        data-cursor-label={hint ? 'Plant a sprout!' : undefined}
         onPointerLeave={hint ? onLeave : undefined}
         onClick={onPlant}
       />
