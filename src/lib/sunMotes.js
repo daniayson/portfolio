@@ -4,7 +4,7 @@ import { loadGlow, playGlow } from './glowSound'
  * Specks of light leave the footer's sun on every side (more toward the open
  * sky on the right), drift out on a soft breeze and fade. The mouse is a hand
  * through dusty air: specks nearby are carried along and curl around it, then
- * float back, and they often light up, with a tinkle, as it passes.
+ * float back, and they often light up, some with a tinkle, as it passes.
  * Distances are Figma px.
  */
 const SUN = { x: 288.5, y: 285.5, r: 227.4 }
