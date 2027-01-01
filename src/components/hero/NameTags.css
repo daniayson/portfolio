@@ -68,6 +68,11 @@
   border-radius: calc(7.4 * var(--cu));
 }
 
+/* --blocks-up: 1 lifts these two from outside (Home.css). */
+.heading-blocks:not(:hover) .deco-tile__art {
+  transform: translateY(calc(-14 * var(--cu) * var(--blocks-up, 0)));
+}
+
 .heading-blocks {
   position: relative;
   flex: none;

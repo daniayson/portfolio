@@ -160,6 +160,20 @@
   height: calc(72px + 4 * var(--pp) + 11 * var(--pt) + 87 * var(--grow));
 }
 
+/* They also rise when the cover they stand on is hovered: the second project's,
+   or the first's in one column. */
+@container page (min-width: 768px) {
+  .projects__inner:has(.project-card:nth-child(2) .project-image:hover) {
+    --blocks-up: 1;
+  }
+}
+
+@container page (max-width: 767.98px) {
+  .projects__inner:has(.project-card:first-child .project-image:hover) {
+    --blocks-up: 1;
+  }
+}
+
 .projects__heading {
   align-self: flex-start;
   font-family: var(--font-serif);
