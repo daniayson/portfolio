@@ -1,8 +1,10 @@
+import { loadGlow, playGlow } from './glowSound'
+
 /*
  * Specks of light leave the footer's sun on every side (more toward the open
  * sky on the right), drift out on a soft breeze and fade. The mouse is a hand
  * through dusty air: specks nearby are carried along and curl around it, then
- * float back, and they often light up as it passes. Distances are Figma px.
+ * float back, and they often light up, with a soft chime, as it passes. Distances are Figma px.
  */
 const SUN = { x: 288.5, y: 285.5, r: 227.4 }
 const COUNT = 18
@@ -35,6 +37,7 @@ const mote = (at) => ({
   dy: 0,
   vx: 0,
   vy: 0,
+  alpha: 0,
   lit: 0,
   glow: 0,
 })
@@ -70,7 +73,7 @@ export default function startSunMotes(canvas, area) {
       m.x = SUN.x + c * far - s * sway + m.dx
       m.y = SUN.y + s * far + c * sway - m.lift * u * u + m.dy
       const r = m.size * (1 - 0.3 * u) * (1 + 0.15 * m.glow)
-      const alpha = Math.min(1, u / 0.15) * Math.min(1, (1 - u) / 0.4)
+      const alpha = (m.alpha = Math.min(1, u / 0.15) * Math.min(1, (1 - u) / 0.4))
       if (m.glow > 0.01) {
         const halo = ink.createRadialGradient(m.x, m.y, 0, m.x, m.y, r * 4.5)
         halo.addColorStop(0, 'rgba(255,190,60,.6)')
@@ -90,6 +93,14 @@ export default function startSunMotes(canvas, area) {
     })
   }
 
+  // Not faded out, off screen or behind a hill, so a chime always has a light to go with it.
+  function inSight(m) {
+    const b = canvas.getBoundingClientRect()
+    const s = b.width / W
+    const top = document.elementFromPoint(b.left + (m.x - X0) * s, b.top + (m.y - Y0) * s)
+    return m.alpha > 0.25 && !!top && !top.closest('.hills__hill')
+  }
+
   function stir(dt) {
     const speed = Math.min(600, Math.hypot(hand.vx, hand.vy))
     for (const m of air) {
@@ -105,7 +116,10 @@ export default function startSunMotes(canvas, area) {
       m.vy += (near * (hand.vy * 2.6 + (ey / d) * push + (ex / d) * curl) - m.dy * 1.1 - m.vy * 2) * dt
       m.dx += m.vx * dt
       m.dy += m.vy * dt
-      if (near > 0.1 && !m.lit && Math.random() < dt * GLOW_CHANCE) m.lit = 1.5 // seconds
+      if (near > 0.1 && !m.lit && Math.random() < dt * GLOW_CHANCE) {
+        m.lit = 1.5 // seconds
+        if (inSight(m)) playGlow()
+      }
       m.lit = Math.max(0, m.lit - dt)
       const lit = m.lit > 0.5
       m.glow += ((lit ? 1 : 0) - m.glow) * (1 - Math.exp(-dt * (lit ? 7 : 2.2))) // on gently, off slower
@@ -154,6 +168,7 @@ export default function startSunMotes(canvas, area) {
   resized.observe(canvas)
   const io = new IntersectionObserver(([e]) => {
     seen = e.isIntersecting && !still
+    if (seen) loadGlow()
     if (seen && !frame) {
       last = performance.now()
       frame = requestAnimationFrame(run)
