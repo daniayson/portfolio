@@ -87,7 +87,9 @@
       }
     </script>
   </head>
-  <body>
+  <!-- Clarity hides every digit in its recordings unless told the page is safe to
+       show. It still hides whatever a visitor types. -->
+  <body data-clarity-unmask="true">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

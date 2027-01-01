@@ -102,6 +102,12 @@
   height: calc(var(--h) * var(--fu));
 }
 
+/* Clarity recordings can't hold what is drawn on a canvas. Its player adds this
+   tag to the page, and only there do these stand-in specks show. */
+:root:has(style[clarity-custom-styles]) .hills > canvas {
+  background: url('../../assets/hero/replay-specks.svg') 0 0 / 100% 100% no-repeat;
+}
+
 .hills__sun,
 .hills__hill {
   border-radius: 50%;

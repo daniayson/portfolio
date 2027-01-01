@@ -12,7 +12,7 @@ const ORIGIN = { top: [0, 0], bottom: [-700, -1360] }
  * mouse is a wet brush that spreads it. `sheet`: 'top' behind the hero, or
  * 'bottom' beside the last projects, which spills when you scroll down to it.
  * `hold`: ms before the top one spills. `dry`: already painted.
- * Without WebGL 2 it is a few soft washes of the same colours (the CSS).
+ * Without WebGL 2 it is a picture of the same painting (the CSS).
  */
 export default function Watercolor({ sheet, hold = 0, dry = false }) {
   const ref = useRef(null)
@@ -50,7 +50,6 @@ export default function Watercolor({ sheet, hold = 0, dry = false }) {
       canvas.remove()
       return
     }
-    box.dataset.painted = ''
     if (import.meta.env.DEV) box.paint = paint
 
     let size = `${box.clientWidth}x${box.clientHeight}`
@@ -73,7 +72,6 @@ export default function Watercolor({ sheet, hold = 0, dry = false }) {
       seen?.disconnect()
       paint.stop()
       canvas.remove()
-      delete box.dataset.painted
     }
   }, [sheet, hold, dry, restarts])
 
