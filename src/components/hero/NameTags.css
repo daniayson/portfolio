@@ -43,6 +43,63 @@
   top: calc(var(--y) * var(--cu));
   width: calc(var(--size) * var(--cu));
   height: calc(var(--size) * var(--cu));
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: calc(300 * var(--cu));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Small blocks get a bigger place to tap. */
+.deco-tile::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, (var(--size) * var(--cu) - 40px) / 2);
+}
+
+.deco-tile:focus-visible {
+  border-radius: calc(10 * var(--cu));
+}
+
+/* Hops and flips on a click (useBloom.js); the lift on hover is the art's. */
+.deco-tile__flip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.block-petal {
+  position: absolute;
+  z-index: 3;
+  border-radius: 100% 0;
+  pointer-events: none;
+}
+
+/* Touch screens only: with a mouse, the cursor says it. */
+.name-tags__hint {
+  position: absolute;
+  left: 0;
+  bottom: calc(177 * var(--cu));
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-surface-tag);
+  font: 700 14px/1.4 var(--font-sans);
+  color: var(--color-ink-cocoa);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.name-tags__hint.is-gone {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .name-tags__hint {
+    display: none;
+  }
 }
 
 .deco-tile__art {
@@ -59,13 +116,20 @@
   border-radius: calc(14.8 * var(--cu));
 }
 
-/* Pairs rise a little, together. */
-.deco-pair:hover .deco-tile__art {
-  transform: translateY(calc(-14 * var(--cu)));
-}
+/* Pairs rise a little, together; the others on their own. Not on touch screens,
+   where a tapped block would stay up. */
+@media (hover: hover) {
+  .deco-tile:hover .deco-tile__art {
+    transform: translateY(calc(-6 * var(--cu)));
+  }
 
-.deco-pair:hover .deco-tile--soft:first-child .deco-tile__art {
-  border-radius: calc(7.4 * var(--cu));
+  .deco-pair:hover .deco-tile__art {
+    transform: translateY(calc(-14 * var(--cu)));
+  }
+
+  .deco-pair:hover .deco-tile--soft:first-child .deco-tile__art {
+    border-radius: calc(7.4 * var(--cu));
+  }
 }
 
 /* --blocks-up: 1 lifts these two from outside (Home.css). */

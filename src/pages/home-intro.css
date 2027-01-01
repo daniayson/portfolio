@@ -42,7 +42,7 @@
 }
 
 /* Rise. What is still below the screen grows in on scroll instead (data-reveal). */
-.is-intro :is(.home-hero__line, .home-hero__lead, .home-hero__now, .projects__heading, .project-card, .coming-soon):not([data-reveal]) {
+.is-intro :is(.home-hero__line, .name-tags__hint, .home-hero__lead, .home-hero__now, .projects__heading, .project-card, .coming-soon):not([data-reveal]) {
   --from-y: 24px;
   animation:
     intro-fade calc(500ms * var(--ds)) var(--ease-intro-out) var(--start) both,
@@ -52,6 +52,7 @@
 .is-intro .home-hero__line { --t: 200ms; }
 .is-intro .home-hero__lead { --t: 1000ms; }
 .is-intro .home-hero__now { --t: 1300ms; }
+.is-intro .name-tags__hint { --t: 1500ms; }
 .is-intro .projects__heading { --t: 1500ms; }
 .is-intro .project-card { --t: 1600ms; }
 .is-intro .project-card:nth-child(2) { --t: 1700ms; }

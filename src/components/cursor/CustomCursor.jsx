@@ -204,9 +204,13 @@ export default function CustomCursor() {
       update(document.elementFromPoint(pointer.x, pointer.y))
     }
 
+    // A click can change what the thing under the pointer says ("Click me!").
+    const onClick = () => requestAnimationFrame(onScroll)
+
     window.addEventListener('mousemove', onMove, { passive: true })
     document.addEventListener('mouseover', onOver, { passive: true })
     document.addEventListener('mouseout', onOut, { passive: true })
+    document.addEventListener('click', onClick)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('pagehide', save)
 
@@ -258,6 +262,7 @@ export default function CustomCursor() {
       window.removeEventListener('mousemove', onMove)
       document.removeEventListener('mouseover', onOver)
       document.removeEventListener('mouseout', onOut)
+      document.removeEventListener('click', onClick)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('pagehide', save)
       save()
