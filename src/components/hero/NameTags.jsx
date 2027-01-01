@@ -32,7 +32,7 @@ export default function NameTags() {
         </span>
         <Tile src={leaves} x={173.2} y={173.7} size={31.4} t={1220} />
         <Tile src={sparkleFlower} x={204.7} y={143.3} size={61.8} t={1100} />
-        <Tile src={sparkle} x={0} y={160.4} size={44.5} t={1340} className="deco-tile--cut" />
+        <Tile src={sparkle} x={0} y={160.4} size={44.5} t={1340} />
       </div>
     </div>
   )
