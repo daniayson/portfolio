@@ -8,9 +8,8 @@
  * and stops at STOP_AT, so quick clicks stay crisp.
  *
  * Silent (never an error) when the browser blocks audio, the file fails to
- * load, reduced motion is on, or SOUND_ENABLED is false. Pops only ever play
+ * load, reduced motion is on, or SOUND_ENABLED is false. It only ever plays
  * in response to a click or key press, never on page load or loading screens.
- * The footer's glow (glowSound.js) shares this context and switch.
  */
 export const SOUND_ENABLED = true // the one switch for all site sounds
 export const POP_VOLUME = 0.3 // the file peaks loud; 0.3 keeps it soft
@@ -25,30 +24,27 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 let ctx = null
 let buffer = null
 
-/**
- * Fetches a sound and decodes it off-screen (an OfflineAudioContext needs no
- * user gesture and plays nothing). Resolves to null if it can't.
- */
-export async function loadSound(src) {
+// Preloaded once at startup and decoded off-screen (an OfflineAudioContext
+// needs no user gesture and plays nothing), so the first pop isn't late.
+if (SOUND_ENABLED && typeof window !== 'undefined') {
   const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext
-  if (!SOUND_ENABLED || !Offline) return null
-  try {
-    const r = await fetch(src)
-    return r.ok ? await new Offline(1, 1, 48000).decodeAudioData(await r.arrayBuffer()) : null
-  } catch {
-    return null
+  if (Offline) {
+    fetch(SRC)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      .then((data) => new Offline(1, 1, 48000).decodeAudioData(data))
+      .then((decoded) => {
+        buffer = decoded
+      })
+      .catch(() => {})
   }
 }
-
-// Preloaded once at startup, so the first pop isn't late.
-if (typeof window !== 'undefined') loadSound(SRC).then((decoded) => { buffer = decoded })
 
 /**
  * The playback context, created (or resumed) only inside a user gesture: the
  * click that plants, or the click that starts a page transition. Every later
  * pop scheduled from that click plays even after the gesture has ended.
  */
-export function context() {
+function context() {
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext
     if (!Ctx) return null
@@ -59,9 +55,6 @@ export function context() {
     return null
   }
 }
-
-/** The playback context if a click has already started it, else null. */
-export const runningContext = () => (ctx?.state === 'running' ? ctx : null)
 
 /** Dev check: every pop played, as { at (ctx s), rate }. */
 export const popLog = import.meta.env.DEV ? [] : null
