@@ -4,7 +4,8 @@ import { loadGlow, playGlow } from './glowSound'
  * Specks of light leave the footer's sun on every side (more toward the open
  * sky on the right), drift out on a soft breeze and fade. The mouse is a hand
  * through dusty air: specks nearby are carried along and curl around it, then
- * float back, and they often light up, with a faint chime, as it passes. Distances are Figma px.
+ * float back, and they often light up, with a tinkle, as it passes.
+ * Distances are Figma px.
  */
 const SUN = { x: 288.5, y: 285.5, r: 227.4 }
 const COUNT = 18
@@ -39,6 +40,7 @@ const mote = (at) => ({
   vy: 0,
   alpha: 0,
   lit: 0,
+  quiet: false, // lit, but not heard yet
   glow: 0,
 })
 
@@ -93,7 +95,7 @@ export default function startSunMotes(canvas, area) {
     })
   }
 
-  // Not faded out, off screen or behind a hill, so a chime always has a light to go with it.
+  // Not faded out, off screen or behind a hill, so a tinkle always has a light to go with it.
   function inSight(m) {
     const b = canvas.getBoundingClientRect()
     const s = b.width / W
@@ -118,7 +120,12 @@ export default function startSunMotes(canvas, area) {
       m.dy += m.vy * dt
       if (near > 0.1 && !m.lit && Math.random() < dt * GLOW_CHANCE) {
         m.lit = 1.5 // seconds
-        if (inSight(m)) playGlow()
+        m.quiet = true
+      }
+      // One that lights out of sight is heard when it comes into view, if it still glows.
+      if (m.quiet && m.lit > 0.5 && inSight(m)) {
+        m.quiet = false
+        playGlow()
       }
       m.lit = Math.max(0, m.lit - dt)
       const lit = m.lit > 0.5
