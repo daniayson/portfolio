@@ -2,13 +2,13 @@
  * Specks of light leave the footer's sun on every side (more toward the open
  * sky on the right), drift out on a soft breeze and fade. The mouse is a hand
  * through dusty air: specks nearby are carried along and curl around it, then
- * float back, and now and then one of them lights up. Distances are Figma px.
+ * float back, and they often light up as it passes. Distances are Figma px.
  */
 const SUN = { x: 288.5, y: 285.5, r: 227.4 }
-const COUNT = 28
+const COUNT = 18
 const COLORS = ['#f0a000', '#ffca5e', '#f7b52e']
 const REACH = 130 // how far the mouse stirs the air
-const GLOW_CHANCE = 0.3 // per second, for a speck near the mouse
+const GLOW_CHANCE = 1.5 // per second, for a speck near the mouse
 
 /** The canvas in the scene: x, y, w, h. It starts above the scene, in the extra sky tablets have. */
 export const MOTES_BOX = [0, -160, 960, 704]
