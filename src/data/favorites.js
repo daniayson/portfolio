@@ -11,7 +11,7 @@ import betterCallSaul from '../assets/favorites/better-call-saul.avif'
 import jojolion from '../assets/favorites/jojolion.avif'
 import gachiakuta from '../assets/favorites/gachiakuta.avif'
 import hunterXHunter from '../assets/favorites/hunter-x-hunter.avif'
-import actAge from '../assets/favorites/act-age.avif'
+import ichiTheWitch from '../assets/favorites/ichi-the-witch.avif'
 import jujutsuKaisen from '../assets/favorites/jujutsu-kaisen.avif'
 import toraMoyo from '../assets/favorites/tora-moyo.avif'
 import clockwork from '../assets/favorites/clockwork.avif'
@@ -43,7 +43,7 @@ export const favorites = {
         { title: 'JoJolion', src: jojolion, tilt: -1.6 },
         { title: 'Gachiakuta', src: gachiakuta, tilt: 1.8 },
         { title: 'Hunter x Hunter', src: hunterXHunter, tilt: -1.2 },
-        { title: 'Act-Age', src: actAge, tilt: 2 },
+        { title: 'Ichi the Witch', src: ichiTheWitch, tilt: 2 },
         { title: 'Jujutsu Kaisen', src: jujutsuKaisen, tilt: -1.8 },
       ],
     },
