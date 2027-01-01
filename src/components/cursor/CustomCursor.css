@@ -56,6 +56,14 @@
   background: var(--cursor-color-on-green);
 }
 
+.custom-cursor.is-light-green {
+  background: var(--color-green-spring);
+}
+
+.custom-cursor.is-light-pink {
+  background: var(--color-pink-soft);
+}
+
 .custom-cursor.is-text {
   opacity: 0;
 }

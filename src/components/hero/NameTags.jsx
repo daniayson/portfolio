@@ -23,7 +23,12 @@ export default function NameTags() {
   return (
     <div className="name-tags">
       <h1 className="name-tags__name">
-        <span className="name-tag name-tag--danica">danica</span> <span className="name-tag name-tag--ayson">ayson</span>
+        <span className="name-tag name-tag--danica" data-cursor-color="light-green">
+          danica
+        </span>{' '}
+        <span className="name-tag name-tag--ayson" data-cursor-color="light-pink">
+          ayson
+        </span>
       </h1>
       <div aria-hidden="true">
         <span className="deco-pair">

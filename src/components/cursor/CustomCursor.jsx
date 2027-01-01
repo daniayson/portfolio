@@ -16,6 +16,7 @@ const TEXT =
   'input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, [contenteditable=""], [contenteditable="true"], [data-cursor="hide"]'
 // Surfaces that recolour the dot (and label pill): <path data-cursor-color="green">.
 const COLOR_ATTR = 'data-cursor-color'
+const COLORS = ['green', 'light-green', 'light-pink'] // each is a class, is-green and so on
 
 const EDGE = 8 // px kept clear of the window edges by the label pill
 const UNLABEL_MS = 400 // text fade-out + shrink, after which the delay is dropped
@@ -64,8 +65,9 @@ function useMedia(query) {
  *   it: there is no press effect. Only a label pill near a window edge is
  *   clamped inside the window, and it re-centres as soon as the label goes.
  * - Over data-cursor-color="green" (the grass hills) the dot, or its label
- *   pill, turns green, animated with the rest of the morph; the green dot
- *   keeps the normal size.
+ *   pill, turns green, animated with the rest of the morph; a recoloured dot
+ *   keeps the normal size. "light-green" and "light-pink" are for the name
+ *   tags in the hero, whose own colors would swallow the usual ones.
  * - Only on devices with a real mouse. Hides when the mouse leaves the window
  *   or is over a text field. Reduced motion removes the shape animation.
  */
@@ -150,10 +152,10 @@ export default function CustomCursor() {
     // What the cursor looks like over element `el`.
     const update = (el) => {
       const labelled = el?.closest?.(`[${LABEL_ATTR}]`) ?? null
-      const green = el?.closest?.(`[${COLOR_ATTR}]`)?.getAttribute(COLOR_ATTR) === 'green'
+      const color = el?.closest?.(`[${COLOR_ATTR}]`)?.getAttribute(COLOR_ATTR)
       setLabel(labelled)
-      set('is-green', green)
-      set('is-grow', !labelled && !green && !!el?.closest?.(GROW))
+      for (const name of COLORS) set(`is-${name}`, name === color)
+      set('is-grow', !labelled && !color && !!el?.closest?.(GROW))
       set('is-text', !!el?.closest?.(TEXT))
     }
 
