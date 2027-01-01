@@ -134,15 +134,15 @@
 .projects {
   display: flex;
   justify-content: center;
-  padding: calc(56px + 20 * var(--pp) + 15 * var(--pt)) 0 calc(84px + 32 * var(--pp) + 8 * var(--pt));
+  padding: calc(20px + 56 * var(--pp) + 15 * var(--pt)) 0 calc(84px + 32 * var(--pp) + 8 * var(--pt));
   /* "Work" scrolls here (lib/navigation.js): the heading lands 40px under the
      floating nav, whatever room there is above it. */
-  scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height) - 16px - 20 * var(--pp) - 15 * var(--pt));
+  scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height) + 20px - 56 * var(--pp) - 15 * var(--pt));
 }
 
 @container page (max-width: 767.98px) {
   .projects {
-    scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height-mobile) - 16px - 20 * var(--pp));
+    scroll-margin-top: calc(var(--nav-gap-float) + var(--nav-height-mobile) + 20px - 56 * var(--pp));
   }
 }
 
@@ -157,7 +157,7 @@
   align-items: flex-end;
   justify-content: space-between;
   /* Figma: the blocks start above the heading's line, without moving it. */
-  height: calc(72px + 4 * var(--pp) + 11 * var(--pt) + 87 * var(--grow));
+  height: calc(108px - 32 * var(--pp) + 11 * var(--pt) + 87 * var(--grow));
 }
 
 /* They also rise when the cover they stand on is hovered: the second project's,

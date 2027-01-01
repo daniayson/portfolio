@@ -37,15 +37,17 @@ export const soundLog = import.meta.env.DEV ? [] : null
 /**
  * Loads `src` and returns play(delayMs = 0), to call from a click handler.
  * Plays the file from `from` to `to` (s), fading out over the last `fade` s.
+ * `loadAfter` (ms) keeps the loading out of the way of Home's build-in.
  */
-export function createSound({ src, volume, from = 0, to, fade }) {
+export function createSound({ src, volume, from = 0, to, fade, loadAfter = 0 }) {
   let buffer = null
 
   // Preloaded at startup and decoded off-screen (an OfflineAudioContext needs
   // no user gesture and plays nothing), so the first one isn't late.
   const Offline = typeof window !== 'undefined' && (window.OfflineAudioContext || window.webkitOfflineAudioContext)
   if (SOUND_ENABLED && Offline) {
-    fetch(src)
+    new Promise((go) => (loadAfter ? setTimeout(go, loadAfter) : go()))
+      .then(() => fetch(src))
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then((data) => new Offline(1, 1, 48000).decodeAudioData(data))
       .then((decoded) => {

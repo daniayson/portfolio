@@ -60,8 +60,10 @@ export default function useBloom(blocks) {
 
     busy.current.add(i)
     const el = art(i)
+    // Only while it flips: always on, it makes the blocks' load-in choppy.
+    const depth = `perspective(${(300 * el.offsetWidth) / blocks[i].size}px)`
     // From wherever it is, so quick clicks run on into each other.
-    const away = el.animate([{ transform: 'translateY(-22%) rotateY(90deg) scale(1.08)' }], { duration: 150, easing: 'ease-in', fill: 'forwards' })
+    const away = el.animate([{ transform: `${depth} translateY(-22%) rotateY(90deg) scale(1.08)` }], { duration: 150, easing: 'ease-in', fill: 'forwards' })
     await away.finished
     busy.current.delete(i)
     if (!tiles.current[i]) return // left the page
@@ -69,8 +71,8 @@ export default function useBloom(blocks) {
     burst(tiles.current[i], PATTERNS[next].petals, blocks[i].size)
     el.animate(
       [
-        { transform: 'translateY(-22%) rotateY(-90deg) scale(1.08)', easing: 'ease-out' },
-        { transform: 'translateY(-26%) rotateY(0deg) scale(1.22)', offset: 0.38, easing: 'ease-in' },
+        { transform: `${depth} translateY(-22%) rotateY(-90deg) scale(1.08)`, easing: 'ease-out' },
+        { transform: `${depth} translateY(-26%) rotateY(0deg) scale(1.22)`, offset: 0.38, easing: 'ease-in' },
         { transform: 'scale(1.1, 0.88)', offset: 0.68, easing: 'ease-out' },
         { transform: 'none' },
       ],
