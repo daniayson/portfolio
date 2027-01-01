@@ -255,8 +255,16 @@ function Switcher({ items }) {
           const on = s === current
           return (
             <div key={s.key} className="csr-switcher__shot" inert={!on}>
-              <div className="csr-media csr-media--portrait" style={{ '--w': `${m.w}px`, '--ar': `${m.w} / ${m.h}`, borderRadius: `${(18 / m.w) * 100}% / ${(18 / m.h) * 100}%` }}>
-                <MediaVideo video={m.video} poster={m.src} alt={m.alt} w={m.w} h={m.h} active={on} />
+              <div
+                className={`csr-media csr-media--portrait ${m.mask ? 'csr-media--cutout' : ''}`}
+                style={{
+                  '--w': `${m.w}px`,
+                  '--ar': `${m.w} / ${m.h}`,
+                  '--mask': m.mask && `url("${m.mask}")`,
+                  borderRadius: m.mask ? undefined : `${(18 / m.w) * 100}% / ${(18 / m.h) * 100}%`,
+                }}
+              >
+                <MediaVideo video={m.video} poster={m.src} alt={m.alt} w={m.w} h={m.h} fit={m.mask ? 'contain' : undefined} active={on} />
               </div>
             </div>
           )

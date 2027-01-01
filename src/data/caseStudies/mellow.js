@@ -12,6 +12,7 @@ import historyAfter from '../../assets/case-studies/mellow/history-after.avif'
 import final1 from '../../assets/case-studies/mellow/final-1.avif'
 import final2 from '../../assets/case-studies/mellow/final-2.avif'
 import final3 from '../../assets/case-studies/mellow/final-3.avif'
+import phoneMask from '../../assets/case-studies/mellow/phone-mask.png'
 import showcase from '../../assets/case-studies/mellow/showcase.avif'
 import warningTriangleIcon from '../../assets/case-studies/icons/warning-triangle.svg'
 import calendarIcon from '../../assets/case-studies/icons/calendar.svg'
@@ -19,7 +20,8 @@ import gridIcon from '../../assets/case-studies/icons/grid.svg'
 import heartIcon from '../../assets/case-studies/icons/heart.svg'
 
 const pairPhone = (src, alt) => ({ src, w: 200, h: 411, alt })
-const finalPhone = (src, name, alt) => ({ src, video: `mellow/${name}`, alt, w: 280, h: 569 })
+// `mask`: the phone's outline, so the recording's background doesn't show around it.
+const finalPhone = (src, name, alt) => ({ src, video: `mellow/${name}`, alt, w: 280, h: 569, mask: phoneMask })
 
 export default {
   slug: 'mellow',

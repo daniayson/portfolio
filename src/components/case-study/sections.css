@@ -186,6 +186,14 @@
   mix-blend-mode: darken;
 }
 
+/* A phone recording cut to the phone's outline (MP4 has no transparency). The
+   mask is the recording's size and fits the same way, so the edges line up. */
+.csr-media--cutout .media-video__poster,
+.csr-media--cutout .media-video__video {
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+
 .csr-media > img,
 .csr-media > .img-missing {
   display: block;
