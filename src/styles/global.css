@@ -19,12 +19,7 @@
  * there mirror these; keep them in step).
  */
 :root {
-  --page-bg: var(--color-surface-warm-cream); /* Home: the hero's cream */
-}
-
-:root[data-page='about'],
-:root[data-page='work'] {
-  --page-bg: var(--color-surface-canvas); /* About (Figma 342:6317), case studies */
+  --page-bg: var(--color-surface-canvas); /* Home, About (Figma 342:6317), case studies */
 }
 
 :root[data-page='play'] {

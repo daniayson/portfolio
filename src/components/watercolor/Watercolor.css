@@ -1,0 +1,48 @@
+/* --wu: one Figma px of paint (Home.css). The sheets sit on .home-sheet's paper,
+   under everything on the page. */
+.watercolor {
+  position: absolute;
+  z-index: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply; /* paint is transparent: the paper shows through */
+  pointer-events: none;
+}
+
+.watercolor canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.watercolor__unit {
+  position: absolute;
+  width: calc(100 * var(--wu));
+  height: 0;
+}
+
+/* From the very top of the page, behind the nav. */
+.watercolor--top {
+  inset: 0 0 auto;
+  height: calc(1060 * var(--wu));
+}
+
+/* Down to the footer, on the right. */
+.watercolor--bottom {
+  right: 0;
+  bottom: 0;
+  width: calc(740 * var(--wu));
+  height: calc(560 * var(--wu));
+}
+
+/* No WebGL 2: still washes of the same paints. */
+.watercolor--top:not([data-painted]) {
+  background:
+    radial-gradient(circle calc(440 * var(--wu)) at calc(100% - 205 * var(--wu)) 0, #fff4d6 60%, transparent),
+    radial-gradient(circle calc(260 * var(--wu)) at calc(90 * var(--wu)) calc(530 * var(--wu)), #fff4d6 50%, transparent);
+}
+
+.watercolor--bottom:not([data-painted]) {
+  background:
+    radial-gradient(circle calc(130 * var(--wu)) at calc(100% - 15 * var(--wu)) calc(400 * var(--wu)), #e3f0cf 40%, transparent),
+    radial-gradient(circle calc(290 * var(--wu)) at calc(100% - 180 * var(--wu)) calc(490 * var(--wu)), #fff4d6 50%, transparent);
+}

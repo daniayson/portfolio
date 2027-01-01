@@ -1,0 +1,97 @@
+/*
+ * Home's build-in. Times are on the Figma "Loading - Home" timeline, from the
+ * moment the loading sheet starts to lift; they play faster here: every delay
+ * times --intro-delay-scale, every duration times --intro-duration-scale
+ * (tokens.css). --intro-delay holds everything under the loader on a first
+ * visit and is 0 otherwise. Home.jsx drops .is-intro once it is done.
+ *
+ *    ms  element
+ *     0  nav, and the watercolor starts to spill
+ *   200  line
+ *   600  "ayson", then "danica" at 750: drop in
+ *  1000  "a product designer…", then the line under it at 1300: rise
+ *  1100  little blocks pop, one after another, to 1340
+ *  1300  blocks by the heading slide in from the right
+ *  1500  "my design work", then the projects, 1600 to 1900 (= lib/intro.js)
+ */
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-from {
+  from {
+    translate: var(--from-x, 0px) var(--from-y, 0px);
+    scale: var(--from-s, 1);
+  }
+}
+
+.home-sheet.is-intro,
+.home-sheet.is-intro *,
+.navbar.is-intro {
+  --ds: var(--intro-duration-scale, 1);
+  --start: calc(var(--intro-delay, 0ms) + var(--t, 0ms) * var(--intro-delay-scale, 1));
+}
+
+.navbar.is-intro {
+  --from-y: var(--intro-nav-shift);
+  animation:
+    intro-fade var(--intro-nav-duration) var(--ease-intro-out) var(--start) both,
+    intro-from var(--intro-nav-duration) var(--ease-intro-out) var(--start) both;
+}
+
+/* Rise. What is still below the screen grows in on scroll instead (data-reveal). */
+.is-intro :is(.home-hero__line, .home-hero__lead, .home-hero__now, .projects__heading, .project-card, .coming-soon):not([data-reveal]) {
+  --from-y: 24px;
+  animation:
+    intro-fade calc(500ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-from calc(500ms * var(--ds)) var(--ease-intro-out) var(--start) both;
+}
+
+.is-intro .home-hero__line { --t: 200ms; }
+.is-intro .home-hero__lead { --t: 1000ms; }
+.is-intro .home-hero__now { --t: 1300ms; }
+.is-intro .projects__heading { --t: 1500ms; }
+.is-intro .project-card { --t: 1600ms; }
+.is-intro .project-card:nth-child(2) { --t: 1700ms; }
+.is-intro .project-card:nth-child(3) { --t: 1800ms; }
+.is-intro .coming-soon { --t: 1900ms; }
+
+.is-intro .name-tag {
+  --t: 600ms;
+  --from-y: -50px;
+  animation:
+    intro-fade calc(300ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-from calc(600ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+.is-intro .name-tag--danica { --t: 750ms; }
+
+.is-intro .name-tags .deco-tile {
+  --from-s: 0;
+  transform-origin: 50% 100%;
+  animation:
+    intro-fade calc(150ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-from calc(450ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+.is-intro .heading-blocks {
+  --t: 1300ms;
+  --from-x: 260px;
+  animation:
+    intro-fade calc(300ms * var(--ds)) var(--ease-intro-out) var(--start) both,
+    intro-from calc(800ms * var(--ds)) var(--ease-intro-pop) var(--start) both;
+}
+
+/* Reduced motion: no loader; the page just fades in, already painted. */
+@media (prefers-reduced-motion: reduce) {
+  .home-sheet.is-intro *,
+  .navbar.is-intro {
+    animation: none !important;
+  }
+
+  .home-sheet.is-intro {
+    animation: intro-fade 400ms ease both;
+  }
+}

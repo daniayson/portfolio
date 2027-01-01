@@ -1,0 +1,80 @@
+/* All sizes are Figma px times --cu, the group's own unit (Home.css). */
+.name-tags {
+  position: relative;
+  flex: none;
+  width: calc(504 * var(--cu));
+  height: calc(205 * var(--cu));
+}
+
+.name-tag {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: calc(105.2 * var(--cu));
+  border-radius: calc(30 * var(--cu));
+  background: var(--paper-art) 0 0 / var(--paper-size), var(--tag-bg);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: calc(63.3 * var(--cu));
+  line-height: calc(62 * var(--cu));
+  color: var(--color-surface-canvas);
+}
+
+.name-tag--danica {
+  --tag-bg: var(--color-green-moss);
+  left: calc(22.3 * var(--cu));
+  top: calc(122.8 * var(--cu));
+  width: calc(262.3 * var(--cu));
+  transform-origin: 0 0;
+  rotate: -27.37deg;
+}
+
+.name-tag--ayson {
+  --tag-bg: var(--color-pink-petal);
+  left: calc(266.5 * var(--cu));
+  top: calc(99.9 * var(--cu));
+  width: calc(237.3 * var(--cu));
+}
+
+/* A tile never moves, so it can't slip out from under the mouse: its art does. */
+.deco-tile {
+  position: absolute;
+  left: calc(var(--x) * var(--cu));
+  top: calc(var(--y) * var(--cu));
+  width: calc(var(--size) * var(--cu));
+  height: calc(var(--size) * var(--cu));
+}
+
+.deco-tile__art {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(10 * var(--cu));
+  transition:
+    transform var(--dur-block) var(--ease-in-out),
+    border-radius var(--dur-block) var(--ease-in-out);
+}
+
+.deco-tile--soft .deco-tile__art {
+  border-radius: calc(14.8 * var(--cu));
+}
+
+.deco-tile--cut .deco-tile__art {
+  border-radius: 0;
+}
+
+/* Pairs rise a little, together. */
+.deco-pair:hover .deco-tile__art {
+  transform: translateY(calc(-14 * var(--cu)));
+}
+
+.deco-pair:hover .deco-tile--soft:first-child .deco-tile__art {
+  border-radius: calc(7.4 * var(--cu));
+}
+
+.heading-blocks {
+  position: relative;
+  flex: none;
+  width: calc(174.75 * var(--cu));
+  height: calc(99.86 * var(--cu));
+}

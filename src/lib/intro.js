@@ -69,10 +69,10 @@ export function heroIntroDelay() {
 
 /**
  * How long the hero build takes, from the CSS speed variables: the last
- * element (the pill) starts at Figma 1700ms and runs Figma 500ms.
+ * element (the last project) starts at Figma 1900ms and runs Figma 500ms.
  */
 export function heroIntroMs() {
   const root = getComputedStyle(document.documentElement)
   const scale = (name) => parseFloat(root.getPropertyValue(name)) || 1
-  return Math.ceil(1700 * scale('--intro-delay-scale') + 500 * scale('--intro-duration-scale'))
+  return Math.ceil(1900 * scale('--intro-delay-scale') + 500 * scale('--intro-duration-scale'))
 }

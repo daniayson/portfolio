@@ -32,7 +32,7 @@ const RULES = [
   { kind: 'sprout', at: '.footer__heading', with: '.footer__text' },
   { kind: 'grow', at: '.footer__body', with: '.footer__text' },
   { kind: 'pop', at: '.footer .social-link', with: '.footer__text' },
-  { kind: 'pop', at: '.footer .mask-tile', with: '.footer__decor' },
+  { kind: 'pop', at: '.footer .sprout', with: '.hills' },
 ]
 
 const MAX_STEPS = 6 // the last of a big group doesn't keep you waiting

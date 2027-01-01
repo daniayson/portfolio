@@ -1,22 +1,28 @@
+/* --fu: one Figma px of the scene: 0.45 on phones, 0.62 at 768, 1 at 1440, and
+   on with the window past that, so the hills always fill the left. */
 .footer {
-  display: flex;
+  --fu: calc(0.45px + 0.17 * var(--pp) + 0.38 * var(--pt) + var(--over) + 0.45 * var(--under));
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  padding-top: var(--space-9);
+  overflow: hidden;
   background: var(--color-surface-warm-cream);
   border-top: 1.5px solid var(--color-border-sand);
 }
 
-.footer__content {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-}
-
+/* Above the scene, which reaches under it on wider windows; only the links
+   take the pointer, so the hills and the sun's specks still feel it. */
 .footer__text {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  min-width: 0;
   gap: 9px;
+  pointer-events: none;
+}
+
+.footer__text :is(h2, p, a) {
+  pointer-events: auto;
 }
 
 .footer__heading {
@@ -31,61 +37,162 @@
   color: var(--color-green-moss);
 }
 
-/* Desktop (1440) / tablet (768): blocks bottom-left, text top-right */
 @container page (min-width: 768px) {
   .footer {
-    height: 324px;
-    align-items: flex-end;
-    padding-right: calc(64px + 36 * var(--pt));
-  }
-
-  .footer__content {
-    align-items: flex-start;
-    justify-content: space-between;
+    height: calc(400px + 144 * var(--pt) + 544 * var(--over));
   }
 
   .footer__text {
-    flex: 1;
     align-items: flex-end;
+    padding: calc(56px + 118 * var(--pt) + 174 * var(--over)) calc(64px - 14 * var(--pt) + 50 * var(--over)) 0 0;
     text-align: right;
   }
 
   .footer__heading {
-    font-size: calc(29px + 1 * var(--pt));
-    line-height: calc(38px + 1 * var(--pt));
+    font-size: calc(28px + 2 * var(--pt) + 30 * var(--over));
+    line-height: 1.3;
   }
 
   .footer__body {
-    font-size: calc(18px + 2 * var(--pt));
-    line-height: calc(32px + 3 * var(--pt));
+    font-size: calc(17px + 3 * var(--pt) + 20 * var(--over));
+    line-height: 1.75;
   }
 }
 
-/* Phone (390): text block, then blocks below */
 @container page (max-width: 767.98px) {
-  .footer__content {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: var(--space-8);
-  }
-
-  .footer__decor {
-    --bu: calc(1px + 1 * var(--under));
-  }
-
   .footer__text {
-    width: 100%;
-    padding: 0 calc(28px + 36 * var(--pp) + 28 * var(--under));
+    padding: 40px calc(28px + 36 * var(--pp) + 28 * var(--under)) 0;
     row-gap: 10px;
   }
 
   .footer__heading {
-    font-size: calc(26px + 3 * var(--pp));
-    line-height: calc(39px - 1 * var(--pp));
+    font-size: calc(26px + 3 * var(--pp) + 26 * var(--under));
+    line-height: 1.4;
   }
 
   .footer__body {
     font-size: calc(16px + 2 * var(--pp));
-    line-height: calc(28px + 4 * var(--pp));
+    line-height: 1.75;
+  }
+}
+
+/* ---------------- The scene ---------------- */
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: calc(1104 * var(--fu));
+  height: calc(544 * var(--fu));
+}
+
+@container page (max-width: 767.98px) {
+  .hills {
+    position: relative;
+    margin-top: 12px;
+  }
+}
+
+/* Everything in it is placed in Figma px. */
+.hills > :is(.hills__sun, .hills__hill, canvas) {
+  position: absolute;
+  left: calc(var(--x) * var(--fu));
+  top: calc(var(--y) * var(--fu));
+  width: calc(var(--w) * var(--fu));
+  height: calc(var(--h) * var(--fu));
+}
+
+.hills__sun,
+.hills__hill {
+  border-radius: 50%;
+  background: var(--paper) 0 0 / var(--paper-size), var(--fill);
+}
+
+/* A round button: only the grass takes clicks, not its corners. */
+.hills__hill {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hills__hill:focus-visible {
+  outline: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px var(--color-green-moss);
+}
+
+.hills canvas,
+.hills__plants {
+  pointer-events: none;
+}
+
+.hills__plants {
+  position: absolute;
+  inset: 0;
+}
+
+/* Leaves stand on the spot, flowers lie on it. */
+.sprout {
+  position: absolute;
+  left: calc(var(--x) * var(--fu));
+  top: calc(var(--y) * var(--fu));
+  width: calc(var(--w) * var(--fu));
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  transition:
+    rotate 0.45s var(--ease-sprout),
+    opacity 0.2s;
+}
+
+.sprout--flower {
+  translate: -50% -50%;
+  transform-origin: 50% 50%;
+}
+
+.sprout.is-leaving {
+  opacity: 0;
+}
+
+.sprout svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: inherit;
+}
+
+/* Planted by you: grows up out of the ground, overshoots, squashes, settles. */
+.sprout.is-new svg {
+  animation:
+    sprout-pop var(--dur-sprout-pop) both,
+    sprout-fade 200ms ease-out both;
+}
+
+@keyframes sprout-pop {
+  0% {
+    transform: scale(0);
+    animation-timing-function: var(--ease-sprout);
+  }
+  55% {
+    transform: scale(1.15);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scale(1.02, 0.92);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sprout-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout.is-new svg {
+    animation: sprout-fade 200ms ease-out both;
   }
 }

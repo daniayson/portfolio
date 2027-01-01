@@ -5,8 +5,8 @@
  *   --paper-text   fainter: case studies and About, where people read
  *
  * It sits on each surface's background, under the text, so photos and
- * project images always stay clean. The hero and the Play garden have it over
- * all their artwork; everywhere else each decor block and drawn SVG carries its
+ * project images always stay clean. The Play garden has it over
+ * all its artwork; everywhere else each decor block and drawn SVG carries its
  * own (--paper-shape, at the end), so it moves with them.
  *
  * ":root" in front makes these win over each component's own `background`.
@@ -26,7 +26,6 @@
 :root .navbar,
 :root .navbar .navbar__menu,
 :root .footer,
-:root .projects,
 :root .about,
 :root .about-cards,
 :root .about-tabs__tab,
@@ -54,7 +53,6 @@
   position: relative;
 }
 
-.hero::after,
 .garden::after {
   content: '';
   position: absolute;
@@ -109,15 +107,12 @@
 
 /*
  * Decor blocks and drawn SVGs. --paper-shape is off where a sheet already
- * covers the artwork, so nothing gets the texture twice. The nav sits above
- * the hero's sheet, so its logo keeps its own.
+ * covers the artwork, so nothing gets the texture twice.
  */
-:root,
-.hero .navbar {
+:root {
   --paper-shape: var(--paper-art);
 }
 
-.hero,
 .garden,
 .loader,
 .page-transition {

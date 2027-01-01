@@ -56,10 +56,6 @@
 }
 
 /* Hover details that differ per cluster in Figma */
-.left-hero-blocks:hover .left-hero-blocks__diamond {
-  border-radius: calc(10 * var(--bu, 1px));
-}
-
 .left-about-blocks:hover .left-about-blocks__sparkle {
   border-radius: calc(20 * var(--bu, 1px));
 }
